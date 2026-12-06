@@ -163,9 +163,9 @@ section { padding: clamp(3rem, 8vw, 6rem) 0; }
 .home-services .divCard { background: linear-gradient(135deg, #102d4b 0%, #0b2742 100%); border-color: #1b3d5d; }
 .home-services .divCard h3 { color: #fff; }
 .home-services .divCard p { color: #cfd8e4; }
-.home-services .divCard .ic, .home-services .divCard a { color: #5db3ff; }
+.home-services .divCard .ic, .home-services .divCard a { color: var(--paper); }
 .divCard:hover { border-color: var(--line-2); box-shadow: var(--shadow); transform: translateY(-2px); }
-.divCard .ic { width: 48px; height: 48px; margin-bottom: 1rem; color: var(--blue); }
+.divCard .ic { width: 48px; height: 48px; margin-bottom: 1rem; color: var(--paper); }
 .divCard h3 { font-size: 1.3rem; margin-bottom: .5rem; }
 .divCard p { color: var(--muted); font-size: .95rem; }
 .divCard a { display: inline-flex; align-items: center; gap: .4rem; margin-top: 1rem; font-size: .9rem; font-weight: 500; color: var(--blue); }

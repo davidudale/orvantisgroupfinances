@@ -7,6 +7,10 @@ export default function Header({
   setShowMobileMenu,
   regionLabel,
   setShowRegionDialog,
+currentUser,
+onSignOut,
+signingOut,
+authActionError,
 }) {
   const renderNavItems = () => MAIN_NAV.map((item) => {
     const childItems = (item.dropdown || item.sub || []).filter((id) => id !== item.id);
@@ -57,12 +61,23 @@ export default function Header({
         </svg>
         <span>{regionLabel || 'Global'}</span>
       </button>
-      <a className="login-link" href="#login" onClick={(event) => { event.preventDefault(); go('login'); }}>
-        Login
-      </a>
-      <a className="register-link" href="#register" onClick={(event) => { event.preventDefault(); go('register'); }}>
-        REGISTER
-      </a>
+      {currentUser ? (
+        <>
+          <a className="client-portal-link" href="#clientmain">Client Portal</a>
+          <span className="user-name" title={currentUser.displayName || currentUser.email}>
+            {currentUser.displayName || currentUser.email}
+          </span>
+          <button className="logout-button" type="button" onClick={onSignOut} disabled={signingOut}>
+            {signingOut ? 'Signing out…' : 'Log out'}
+          </button>
+        </>
+      ) : (
+        <>
+          <a className="login-link" href="#login" onClick={(event) => { event.preventDefault(); go('login'); }}>Login</a>
+          <a className="register-link" href="#register" onClick={(event) => { event.preventDefault(); go('register'); }}>REGISTER</a>
+        </>
+      )}
+      {authActionError && <span className="auth-action-error" role="alert">{authActionError}</span>}
     </div>
   );
 
@@ -77,6 +92,11 @@ export default function Header({
             <ul className="nav">{renderNavItems()}</ul>
           </nav>
           {renderActions()}
+          {currentUser && (
+            <span className="mobile-user-name" title={currentUser.displayName || currentUser.email}>
+              {currentUser.displayName || currentUser.email}
+            </span>
+          )}
           <button
             className="burger"
             type="button"

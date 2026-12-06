@@ -1,4 +1,7 @@
-export default function LandingViews({ activeView, C, heroImage, siteImages, DIV, WHO, ART, FAQ, CLIENTS, REGIONS, LEADERS, ICONS, ICON_ORDER, filteredLeaders, deptFilter, setDeptFilter, search, setSearch, setProfile, setShowRegionDialog, enquiryDepartment, setEnquiryDepartment, investorType, setInvestorType, formStatus, submitForm, poster, divCard, artCard, go }) {
+import ClientLogin from './ClientLogin.jsx';
+import AccountRequestForm from './AccountRequestForm.jsx';
+
+export default function LandingViews({ activeView, C, heroImage, siteImages, DIV, WHO, ART, FAQ, CLIENTS, REGIONS, LEADERS, ICONS, ICON_ORDER, filteredLeaders, deptFilter, setDeptFilter, search, setSearch, setProfile, setShowRegionDialog, enquiryDepartment, setEnquiryDepartment, investorType, setInvestorType, formStatus, submitForm, poster, divCard, artCard, go, onAccountCreated }) {
   return (
           <main id="main">
             {/* HOME */}
@@ -34,6 +37,39 @@ export default function LandingViews({ activeView, C, heroImage, siteImages, DIV
                 <div className="wrap">
                   <span className="eyebrow">Who We Serve</span><h2>Solutions for Every Investor Type</h2>
                   <div className="divs" id="homeWho">{WHO.map(divCard)}</div>
+                </div>
+              </section>
+              <section className="stats-section" aria-label="Orvantis at a glance">
+                <div className="wrap stats-grid">
+                  <article className="stat-item">
+                    <svg viewBox="0 0 120 120" role="img" aria-label="Professional consultants">
+                      <g fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
+                        <circle cx="60" cy="25" r="12" /><path d="M41 67V57c0-12 8-20 19-20s19 8 19 20v10M22 37a10 10 0 1 0 0-20 10 10 0 0 0 0 20Zm76 0a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM7 65V52c0-9 6-15 15-15s15 6 15 15v13m61 0V52c0-9 6-15 15-15s15 6 15 15v13M7 65h106" />
+                        <circle cx="60" cy="83" r="18" fill="#203f8c" /><path d="m51 83 6 6 12-13" />
+                      </g>
+                    </svg>
+                    <p className="stat-number">10+</p>
+                    <h3>Professional Consultants</h3>
+                  </article>
+                  <article className="stat-item">
+                    <svg viewBox="0 0 120 120" role="img" aria-label="Awards">
+                      <g fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M60 12 70 18l12 1 6 10 10 7-1 12 5 12-7 10-3 12-12 4-9 9-11-4-12 4-8-9-12-4-3-12-8-10 5-12-1-12 10-7 6-10 12-1Z" />
+                        <circle cx="60" cy="54" r="24" /><path d="m60 39 5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2Z M41 78l-9 30 14-8 8 14 7-23m18-13 9 30-14-8-8 14-7-23" />
+                      </g>
+                    </svg>
+                    <p className="stat-number">7+</p>
+                    <h3>Awards</h3>
+                  </article>
+                  <article className="stat-item">
+                    <svg viewBox="0 0 120 120" role="img" aria-label="Happy clients">
+                      <g fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
+                        <circle cx="54" cy="63" r="39" /><path d="m38 55 5 2m22-2 5-2M39 74c5 8 13 12 22 12s17-4 22-12H39Z M80 20c-8-9-22 2-17 11l17 17 17-17c5-9-9-20-17-11Z" />
+                      </g>
+                    </svg>
+                    <p className="stat-number">2,000+</p>
+                    <h3>Happy Clients</h3>
+                  </article>
                 </div>
               </section>
               <section className="navy">
@@ -386,35 +422,13 @@ export default function LandingViews({ activeView, C, heroImage, siteImages, DIV
                   <p>Secure access to your Orvantis account.</p>
                 </div>
               </div>
-              <section>
-                <div className="wrap two2">
-                  <div className="pane">
-                    <span className="badge">Portal opening soon</span>
-                    <h2>Login</h2>
-                    <p style={{ color: 'var(--muted)' }}>The secure client portal is not live yet. Login will be enabled when the portal launches.</p>
-                    <form onSubmit={e => e.preventDefault()}>
-                      <div className="f"><label htmlFor="le">Email</label><input id="le" type="email" disabled /></div>
-                      <div className="f"><label htmlFor="lp">Password</label><input id="lp" type="password" disabled /></div>
-                      <div><button className="btn" type="button" disabled style={{ opacity: 0.5 }}>Login</button></div>
-                    </form>
-                  </div>
-                  <div className="pane dk">
-                    <h2>Create Account</h2>
-                    <p style={{ color: '#aab6c6' }}>Request an account now. We will email you a secure link to finish setting it up when the portal opens. Never send passwords by email or through this form.</p>
-                    <form id="acct" name="account-request" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" noValidate onSubmit={e => submitForm(e, 'account-request')}>
-                      <input type="hidden" name="form-name" value="account-request" />
-                      <input className="hp" name="bot-field" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-                      <div className="f"><label htmlFor="a1">Full Name</label><input id="a1" name="name" type="text" required autoComplete="name" /><div className="err" /></div>
-                      <div className="f"><label htmlFor="a2">Email</label><input id="a2" name="email" type="email" required autoComplete="email" /><div className="err" /></div>
-                      <div className="f"><label htmlFor="a3">Organization</label><input id="a3" name="organization" type="text" autoComplete="organization" /><div className="err" /></div>
-                      <div className="f"><label htmlFor="at">Investor Type</label><select id="at" name="investor_type" value={investorType} onChange={event => setInvestorType(event.target.value)}><option value="">Select an investor type</option>{WHO.map(d => <option key={d.id} value={d.investorType}>{d.title}</option>)}</select><div className="err" /></div>
-                      <div className="f"><label className="chk"><input type="checkbox" name="consent" required /><span>I consent to Orvantis Financial Group using my details to respond to this request, in line with the Privacy Policy.</span></label><div className="err" /></div>
-                      <div><button className="btn" type="submit">Request Account</button></div>
-                      <div className="ok" role="status">{formStatus['account-request']}</div>
-                    </form>
-                  </div>
-                </div>
-              </section>
+              <ClientLogin>
+                <span className="login-kicker">New to Orvantis?</span>
+                <h2>Request an account</h2>
+                <p className="login-intro">Share your details and our team will contact you about secure account access.</p>
+                <AccountRequestForm WHO={WHO} investorType={investorType} setInvestorType={setInvestorType} contactEmail={C.email} onAccountCreated={onAccountCreated} />
+                <p className="login-portal-note">Submitting a request does not automatically create a sign-in account.</p>
+              </ClientLogin>
             </div>
     
             {/* LEGAL */}

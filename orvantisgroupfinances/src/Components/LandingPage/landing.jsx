@@ -5,6 +5,8 @@ import NewsletterBand from './LandingComponent/NewsletterBand.jsx';
 import SiteFooter from './LandingComponent/SiteFooter.jsx';
 import LandingDialogs from './LandingComponent/LandingDialogs.jsx';
 import ChatAssistant from './LandingComponent/ChatAssistant.jsx';
+import { onAuthStateChanged, signOut } from 'firebase/auth';
+import { auth } from '../Auth/firebase.js';
 import gabrielNoah from '../../assets/gabriel-noah.jpg';
 import tonyAksel from '../../assets/tony-aksel.jpg';
 import christopherEverett from '../../assets/christopher-everett.jpg';
@@ -25,7 +27,7 @@ const C = {
   heroP: 'Building a diversified financial group focused on strategic investments, responsible financial practices, and sustainable long-term value creation.',
   introP: 'Orvantis Financial Group is a diversified financial holding company with specialized businesses across investment management, private equity, wealth management, financial advisory, capital partnerships and responsible lending.',
   philP: 'We believe lasting value comes from disciplined financial thinking, responsible business practices, innovation and partnerships built to last.',
-  aboutP: 'Orvantis Financial Group is a diversified financial holding company headquartered in Turkey, with branches and partners across Europe, Asia, the Middle East, Canada and the United States. We are building a group with an international outlook, a disciplined approach to capital and a commitment to responsible, transparent business.',
+  aboutP: 'Orvantis Financial Group is a diversified financial holding company headquartered in Turkey, with branches and partners across Europe, Asia, the Middle East, Canada and the United States. We are building a group with an international outlook, a disciplined approach to capital and a commitment to responsible, transparent business.Orvantis financial group is focused on providing financial solutions for individuals and businesses through increased access to funding, provision of requisite expertise for portfolio management and creating a profitable haven for investors amongst other services. As a growing yet reputable financial service provider, we are dedicated to simplifying the cumbersome process associated with accessing loan facilities occasioned by innumerable environmental risk factors. To this end, we have perfected a trajectory which portrays a divergence from the popular ‘one-size-fit-all’ financial packages to a customer-tailored approach. We are however positioned towards achieving same following the deployment of cutting edge technologies with an assemblage of highly skilled/experienced personnel whose penchant for industry analysis and projections is unparalleled. Our forte lies in the fact that we reconcile the different needs of all our clients by transforming low-risk and highly liquid investment into loans which are profitable to all stakeholders. Our scale with 10,000 real estate assets, NGO collaborations and 300+ portfolio companies enables to invest in dynamic sectors positioned for long term growth. We have helped millions of investors, businesses and individuals pursue their goals while giving back to the communities.',
   vis: 'To become a globally respected financial group recognized for integrity, innovation, strategic excellence, and sustainable value creation.',
   mis: 'To develop responsible financial businesses and strategic investment opportunities that empower clients, strengthen enterprises, and contribute to long-term economic growth.',
   departments: ['General Corporate Enquiries', 'Investment Management', 'Private Equity', 'Wealth Management', 'Financial Advisory', 'Capital Partnerships', 'Loan Services', 'Media and Communications', 'Careers', 'Other'],
@@ -47,7 +49,7 @@ const DIV = [
   { id: 'asset-management', title: 'Asset Management', department: 'Investment Management', img: 'https://images.unsplash.com/photo-1590283603030-2c4f37c5e5c3?w=1200&q=80', blurb: 'Disciplined investment management and portfolio strategies for institutions, intermediaries and private clients.', lead: 'Integrated investment solutions designed to help clients pursue their long-term financial goals.', headline: 'Investment solutions built around your objectives', overview: 'Orvantis Asset Management is the group’s investment management arm, designed to deliver disciplined portfolio strategies for institutions, intermediaries and private clients.', focus: ['Diversified portfolio construction across asset classes', 'Risk-aware allocation and ongoing monitoring', 'Transparent reporting and clear communication'], services: [['Public Markets Investing', 'Diversified strategies across equities, fixed income and multi-asset portfolios, built around client objectives.'], ['Alternative Investments', 'Access to private-market opportunities that can complement traditional portfolios.'], ['Portfolio Solutions', 'Customized allocation and risk frameworks for institutions and private clients.'], ['Real Estate Investment', 'Income-focused property investment designed to diversify portfolios and build long-term value.'], ['Responsible Investing', 'Governance and risk awareness integrated into every stage of the investment process.']], steps: [['Research', 'Independent analysis of markets, sectors and individual opportunities.'], ['Construction', 'Portfolios shaped around goals, time horizon and risk tolerance.'], ['Risk Management', 'Continuous monitoring of exposures, liquidity and downside risk.'], ['Review & Reporting', 'Regular, clear reporting and reviews as objectives evolve.']], served: ['Institutional investors', 'Financial intermediaries', 'Private clients'], note: 'Capital is at risk. Nothing here is an offer or investment advice.' },
   { id: 'private-equity', title: 'Private Equity', department: 'Private Equity', img: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1200&q=80', blurb: 'Private-market investment and strategic business opportunities.', lead: 'Long-term private-market investing alongside management teams building lasting businesses.', headline: 'Patient capital for businesses with potential', overview: 'Orvantis Private Equity pursues private-market investments and strategic business opportunities, working alongside management teams to build lasting value.', focus: ['Selective, long-term investments', 'Active partnership with management', 'Disciplined entry and exit planning'], services: [['Growth Capital', 'Funding for established businesses with clear expansion plans.'], ['Strategic Investments', 'Partnerships that bring capital and long-term support to promising enterprises.'], ['Value Creation', 'Operational and strategic guidance to strengthen performance.']], served: ['Institutional investors', 'Founders and business owners', 'Strategic partners'], note: 'Capital is at risk.' },
   { id: 'wealth-management', title: 'Wealth Management', department: 'Wealth Management', img: 'https://images.unsplash.com/photo-1579621970795-f87f9a54cddb?w=1200&q=80', blurb: 'Private client financial planning and wealth services.', lead: 'Personal financial planning built on trust, discretion and long-term relationships.', headline: 'Wealth planning that fits your life', overview: 'Orvantis Wealth Management provides private client financial planning and wealth services built on trust, discretion and long-term relationships.', focus: ['Goals-based financial planning', 'Personalized portfolio guidance', 'Ongoing review as life and markets change'], services: [['Financial Planning', 'Clear plans aligned with personal and family goals.'], ['Portfolio Guidance', 'Diversified approaches matched to risk tolerance.'], ['Wealth Preservation', 'Thoughtful strategies to protect and pass on wealth.']], served: ['Individuals and families', 'Professionals and entrepreneurs'], note: 'Capital is at risk.' },
-  { id: 'financial-advisory', title: 'Financial Advisory', department: 'Financial Advisory', img: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&q=80', blurb: 'Corporate financial advisory and strategic financial solutions.', lead: 'Practical corporate financial advice for businesses and institutions.', headline: 'Advice that supports sound decisions', overview: 'Orvantis Financial Advisory offers corporate financial advisory and strategic financial solutions to businesses and institutions.', focus: ['Strategic and financial planning support', 'Transaction and partnership guidance', 'Practical, independent-minded advice'], services: [['Corporate Finance Advice', 'Support with funding decisions and capital structure.'], ['Strategic Solutions', 'Guidance on growth, restructuring and partnerships.'], ['Business Planning', 'Financial plans and models that support sound decisions.']], served: ['Businesses and corporates', 'Institutions', 'Entrepreneurs'] },
+  { id: 'financial-advisory', title: 'Financial Advisory', department: 'Financial Advisory', img: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&q=80', blurb: 'Corporate financial advisory and strategic financial solutions.', lead: 'Practical corporate financial advice for businesses and institutions.', headline: 'Advice that supports sound decisions', overview: 'Driven by the desire to see our customers grow and reduce their proclivity for errors, we provide financial advisory services for small, medium and large-scale enterprise that spans through feasibility studies, business plans, market analysis, project monitoring& evaluation and economic analysis.', focus: ['Strategic and financial planning support', 'Transaction and partnership guidance', 'Practical, independent-minded advice'], services: [['Corporate Finance Advice', 'Support with funding decisions and capital structure.'], ['Strategic Solutions', 'Guidance on growth, restructuring and partnerships.'], ['Business Planning', 'Financial plans and models that support sound decisions.']], served: ['Businesses and corporates', 'Institutions', 'Entrepreneurs'] },
   { id: 'capital-partners', title: 'Capital Partners', department: 'Capital Partnerships', img: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&q=80', blurb: 'Strategic capital investments and financing opportunities.', lead: 'Strategic capital and financing alongside trusted partners.', headline: 'Capital with a partnership mindset', overview: 'Orvantis Capital Partners focuses on strategic capital investments and financing opportunities alongside trusted partners.', focus: ['Co-investment with aligned partners', 'Structured financing opportunities', 'Cross-border opportunity sourcing'], services: [['Strategic Capital', 'Long-term capital for businesses with clear potential.'], ['Financing Solutions', 'Flexible structures that fit the opportunity.'], ['Partner Network', 'Relationships across Europe, Asia, the Middle East, Canada and the United States.']], served: ['Strategic partners', 'Institutional investors', 'Businesses seeking capital'], note: 'Capital is at risk.' },
 ];
 
@@ -169,6 +171,9 @@ const SITE_IMAGES = {
 const validEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 
 export default function LandingPage() {
+  const [currentUser, setCurrentUser] = useState(null);
+  const [signingOut, setSigningOut] = useState(false);
+  const [authActionError, setAuthActionError] = useState('');
   const [activeView, setActiveView] = useState(() => {
     const initialView = (window.location.hash || '#home').slice(1);
     return isValidView(initialView) ? initialView : 'home';
@@ -195,6 +200,23 @@ export default function LandingPage() {
   const [formStatus, setFormStatus] = useState({});
   const [enquiryDepartment, setEnquiryDepartment] = useState('');
   const [investorType, setInvestorType] = useState('');
+
+  useEffect(() => onAuthStateChanged(auth, (user) => {
+    setCurrentUser(user ? { ...user } : null);
+    setAuthActionError('');
+  }), []);
+
+  const handleSignOut = async () => {
+    setSigningOut(true);
+    setAuthActionError('');
+    try {
+      await signOut(auth);
+    } catch {
+      setAuthActionError('Unable to sign out. Please try again.');
+    } finally {
+      setSigningOut(false);
+    }
+  };
 
   const go = (id) => {
     const nextView = isValidView(id) ? id : 'home';
@@ -337,6 +359,10 @@ export default function LandingPage() {
         setShowMobileMenu={setShowMobileMenu}
         regionLabel={regionLabel}
         setShowRegionDialog={setShowRegionDialog}
+        currentUser={currentUser}
+        onSignOut={handleSignOut}
+        signingOut={signingOut}
+        authActionError={authActionError}
       />
       <LandingViews
         activeView={activeView}
@@ -363,6 +389,7 @@ export default function LandingPage() {
         setEnquiryDepartment={setEnquiryDepartment}
         investorType={investorType}
         setInvestorType={setInvestorType}
+        onAccountCreated={(user) => setCurrentUser({ ...user })}
         formStatus={formStatus}
         submitForm={submitForm}
         poster={poster}

@@ -1,0 +1,73 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function ownsUser(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function hasValidLoanDetails(data, userId, applicationId) {
+      return data.applicantName is string
+        && data.applicantName.size() >= 2
+        && data.applicantName.size() <= 100
+        && data.address is string
+        && data.address.size() >= 5
+        && data.address.size() <= 300
+        && data.phone is string
+        && data.phone.size() >= 7
+        && data.phone.size() <= 22
+        && data.phone.matches('.*[0-9].*')
+        && data.email is string
+        && data.email.size() >= 5
+        && data.email.size() <= 254
+        && data.idDocumentPath is string
+        && data.idDocumentPath.matches('^users/' + userId + '/loanApplications/' + applicationId + '/identity/[^/]+$')
+        && data.idDocumentName is string
+        && data.idDocumentName.size() >= 1
+        && data.idDocumentName.size() <= 150
+        && data.loanType is string
+        && data.loanType in ['Business Loan', 'Working Capital', 'Project Finance', 'Personal Loan', 'Other']
+        && data.amount is number
+        && data.amount > 0
+        && data.amount <= 1000000000000
+        && data.currency in ['USD', 'NGN', 'GBP', 'EUR']
+        && data.purpose is string
+        && data.purpose.size() >= 10
+        && data.purpose.size() <= 600
+        && data.termMonths is int
+        && data.termMonths >= 1
+        && data.termMonths <= 360;
+    }
+
+    match /users/{userId}/loanApplications/{applicationId} {
+      allow read: if ownsUser(userId);
+
+      allow create: if ownsUser(userId)
+        && request.resource.data.keys().hasAll([
+          'applicantName', 'address', 'phone', 'email', 'idDocumentPath', 'idDocumentName',
+          'loanType', 'amount', 'currency', 'purpose', 'termMonths', 'status', 'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'applicantName', 'address', 'phone', 'email', 'idDocumentPath', 'idDocumentName',
+          'loanType', 'amount', 'currency', 'purpose', 'termMonths', 'status', 'createdAt', 'updatedAt'
+        ])
+        && hasValidLoanDetails(request.resource.data, userId, applicationId)
+        && request.resource.data.status == 'Pending'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+
+      allow update: if ownsUser(userId)
+        && resource.data.status == 'Pending'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'applicantName', 'address', 'phone', 'email', 'idDocumentPath', 'idDocumentName',
+          'loanType', 'amount', 'currency', 'purpose', 'termMonths', 'updatedAt'
+        ])
+        && hasValidLoanDetails(request.resource.data, userId, applicationId)
+        && request.resource.data.status == resource.data.status
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time;
+
+      allow delete: if ownsUser(userId) && resource.data.status == 'Pending';
+    }
+  }
+}
