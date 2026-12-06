@@ -1,0 +1,484 @@
+export default function LandingViews({ activeView, C, heroImage, siteImages, DIV, WHO, ART, FAQ, CLIENTS, REGIONS, LEADERS, ICONS, ICON_ORDER, filteredLeaders, deptFilter, setDeptFilter, search, setSearch, setProfile, setShowRegionDialog, enquiryDepartment, setEnquiryDepartment, investorType, setInvestorType, formStatus, submitForm, poster, divCard, artCard, go }) {
+  return (
+          <main id="main">
+            {/* HOME */}
+            <div className="view" data-v="home" hidden={activeView !== 'home'}>
+              <div className="hero" id="heroBg" style={{ backgroundImage: `linear-gradient(180deg, rgba(5, 18, 34, .65), rgba(5, 18, 34, .9)), url(${heroImage})` }}>
+                <div className="wrap">
+                  <svg className="logo in" viewBox="0 0 336 76" role="img" aria-label="Orvantis Financial Group"><use href="#logo" /></svg>
+                  <h1 className="in">CAPITAL. STRATEGY. OPPORTUNITY.</h1>
+                  <p className="in" id="heroP">{C.heroP}</p>
+                  <div className="btns in">
+                    <a className="btn" href="#about" onClick={e => { e.preventDefault(); go('about'); }}>Discover Orvantis</a>
+                    <a className="btn ghost" href="#what-we-do" onClick={e => { e.preventDefault(); go('what-we-do'); }}>Explore What We Do</a>
+                  </div>
+                </div>
+              </div>
+              <section className="mist home-services">
+                <div className="wrap">
+                  <span className="eyebrow">What We Do</span><h2>A Different Perspective on Financial Growth.</h2>
+                  <p style={{ maxWidth: '62ch', fontSize: '1.1rem', margin: '1.5rem 0 3rem' }} id="introP">{C.introP}</p>
+                  <div className="posters" id="posters">{DIV.slice(0, 3).map(poster)}</div>
+                  <div className="divs" id="homeDivs" style={{ marginTop: '1.2rem' }}>{DIV.map(divCard)}</div>
+                </div>
+              </section>
+              <section className="dark">
+                <div className="wrap split reveal">
+                  <div><span className="eyebrow">Our Approach</span><h2>Creating Value Beyond Capital.</h2></div>
+                  <div><p id="philP" style={{ fontSize: '1.15rem' }}>{C.philP}</p>
+                    <a className="btn ghost" href="#about" onClick={e => { e.preventDefault(); go('about'); }}>Who We Are</a>
+                  </div>
+                </div>
+              </section>
+              <section className="mist">
+                <div className="wrap">
+                  <span className="eyebrow">Who We Serve</span><h2>Solutions for Every Investor Type</h2>
+                  <div className="divs" id="homeWho">{WHO.map(divCard)}</div>
+                </div>
+              </section>
+              <section className="navy">
+                <div className="wrap" style={{ textAlign: 'center' }}>
+                  <h2>Let’s Build What Comes Next.</h2>
+                  <p style={{ maxWidth: '56ch', margin: '1.5rem auto 0', fontSize: '1.1rem', color: '#cfd8e4' }}>
+                    Contact Orvantis Financial Group for a detailed discussion of your needs, strategic partnerships, and business opportunities.
+                  </p>
+                  <div className="btns" style={{ justifyContent: 'center' }}>
+                    <a className="btn" href="#enquiries" onClick={e => { e.preventDefault(); go('enquiries'); }}>Make an Enquiry</a>
+                  </div>
+                </div>
+              </section>
+            </div>
+    
+            {/* WHAT WE DO */}
+            <div className="view" data-v="what-we-do" hidden={activeView !== 'what-we-do'}>
+              <div className="band">
+                <div className="wrap"><span className="eyebrow">What We Do</span><h1>What We Do</h1>
+                  <p>Six businesses, one disciplined approach to capital, strategy and opportunity.</p>
+                </div>
+              </div>
+              <section><div className="wrap"><div className="divs" id="wwd">{DIV.map(divCard)}</div></div></section>
+            </div>
+    
+            {/* WHO WE SERVE */}
+            <div className="view" data-v="who-we-serve" hidden={activeView !== 'who-we-serve'}>
+              <div className="band">
+                <div className="wrap"><span className="eyebrow">Who We Serve</span><h1>Select Your Investor Type</h1>
+                  <p>Tell us who you are and we will point you to the right team and solutions.</p>
+                </div>
+              </div>
+              <section><div className="wrap"><div className="divs" id="who">{WHO.map(divCard)}</div></div></section>
+            </div>
+    
+            {/* INSIGHTS */}
+            <div className="view" data-v="insights" hidden={activeView !== 'insights'}>
+              <div className="band">
+                <div className="wrap"><span className="eyebrow">Insights</span><h1>Perspectives That Shape Tomorrow.</h1>
+                  <p>Financial insights, investment perspectives, corporate announcements and research.</p>
+                </div>
+              </div>
+              <section><div className="wrap"><div className="arts" id="arts" style={{ marginTop: 0 }}>{ART.map(artCard)}</div></div></section>
+            </div>
+    
+            {/* ABOUT US */}
+            <div className="view" data-v="about" hidden={activeView !== 'about'}>
+              <div className="band">
+                <div className="wrap"><span className="eyebrow">About Us</span><h1>About Us</h1>
+                  <p>A diversified financial holding company headquartered in Turkey, with branches and partners across Europe, Asia, the Middle East, Canada and the United States.</p>
+                </div>
+              </div>
+              <div className="wrap" data-tabs>
+                <div className="tabs">
+                  {[['about', 'About Us'], ['leadership', 'Leadership'], ['history', 'Our History'], ['clients', 'Clients'], ['locations', 'Locations']].map(([id, label]) => (
+                    <button key={id} onClick={() => go(id)}>{label}</button>
+                  ))}
+                </div>
+              </div>
+              <section>
+                <div className="wrap split">
+                  <div><span className="eyebrow">Who We Are</span><h2>Driven by Integrity. Built for the Long Term.</h2></div>
+                  <div><p id="aboutP">{C.aboutP}</p></div>
+                </div>
+              </section>
+              <section className="navy">
+                <div className="wrap">
+                  <span className="eyebrow">Vision &amp; Mission</span><h2>Where We Are Heading</h2>
+                  <div className="vm"><div><h3>Our Vision</h3><p id="vis">{C.vis}</p></div><div><h3>Our Mission</h3><p id="mis">{C.mis}</p></div></div>
+                </div>
+              </section>
+              <section className="dark">
+                <div className="wrap">
+                  <span className="eyebrow">Corporate Values</span><h2>What We Stand For</h2>
+                  <div className="vals" id="vals">
+                    {C.values.map((title, i) => (
+                      <div key={title} className="val">
+                        <div className="ic">{ICONS[ICON_ORDER[i % 6]]}</div>
+                        <h3>{title}</h3>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </section>
+              <section>
+                <div className="wrap"><span className="eyebrow">Our Teams</span><h2>People at Work</h2></div>
+              </section>
+              <div className="gal" id="gal1">
+                {siteImages.about.map(image => <img key={image.src} src={image.src} alt={image.alt} loading="lazy" />)}
+              </div>
+            </div>
+    
+            {/* LEADERSHIP */}
+            <div className="view" data-v="leadership" hidden={activeView !== 'leadership'}>
+              <div className="band">
+                <div className="wrap"><span className="eyebrow">About Us</span><h1>Leadership</h1>
+                  <p>Driven by people. Defined by excellence. Meet the leaders guiding Orvantis Financial Group.</p>
+                </div>
+              </div>
+              <div className="wrap" data-tabs>
+                <div className="tabs">
+                  {[['about', 'About Us'], ['leadership', 'Leadership'], ['history', 'Our History'], ['clients', 'Clients'], ['locations', 'Locations']].map(([id, label]) => (
+                    <button key={id} onClick={() => go(id)}>{label}</button>
+                  ))}
+                </div>
+              </div>
+              <section>
+                <div className="wrap">
+                  <div className="tools" id="tools" role="group" aria-label="Filter by department">
+                    {['All', ...new Set(LEADERS.map(l => l.dept))].map(d => (
+                      <button key={d} aria-pressed={deptFilter === d} onClick={() => setDeptFilter(d)}>{d}</button>
+                    ))}
+                    <input type="search" placeholder="Search profiles…" style={{ padding: '.6rem 1rem', font: 'inherit', border: '1px solid var(--line)', borderRadius: '999px', background: 'var(--paper-2)', color: 'var(--ink)', maxWidth: 260, marginLeft: 'auto' }} value={search} onChange={e => setSearch(e.target.value.toLowerCase())} />
+                  </div>
+                  <div className="people" id="ppl">
+                    {filteredLeaders.map(l => (
+                      <article key={l.id} className="person" tabIndex={0} onClick={() => setProfile(l)} onKeyDown={e => { if (e.key === 'Enter') setProfile(l); }}>
+                        <img src={l.img} alt={l.name} loading="lazy" />
+                        <div className="c"><span className="dept">{l.dept}</span><h3>{l.name}</h3><p>{l.role}</p></div>
+                      </article>
+                    ))}
+                  </div>
+                  <p id="none" className={filteredLeaders.length === 0 ? 'show' : ''}>No profiles match your search.</p>
+                </div>
+              </section>
+            </div>
+    
+            {/* HISTORY */}
+            <div className="view" data-v="history" hidden={activeView !== 'history'}>
+              <div className="band">
+                <div className="wrap"><span className="eyebrow">About Us</span><h1>Our History</h1>
+                  <p>The story of how Orvantis Financial Group is being built.</p>
+                </div>
+              </div>
+              <div className="wrap" data-tabs>
+                <div className="tabs">
+                  {[['about', 'About Us'], ['leadership', 'Leadership'], ['history', 'Our History'], ['clients', 'Clients'], ['locations', 'Locations']].map(([id, label]) => (
+                    <button key={id} onClick={() => go(id)}>{label}</button>
+                  ))}
+                </div>
+              </div>
+              <section>
+                <div className="wrap" style={{ maxWidth: 820 }}>
+                  <span className="badge">Draft: milestones to be supplied</span>
+                  <div className="tl" id="tl">{C.history.map(([date, title, description]) => <article className="tl-item" key={title}><b>{date}</b><h3>{title}</h3><p>{description}</p></article>)}</div>
+                </div>
+              </section>
+            </div>
+    
+            {/* CLIENTS */}
+            <div className="view" data-v="clients" hidden={activeView !== 'clients'}>
+              <div className="band">
+                <div className="wrap"><span className="eyebrow">About Us</span><h1>Clients &amp; Past Engagements</h1>
+                  <p>The clients we serve and the work we have delivered.</p>
+                </div>
+              </div>
+              <div className="wrap" data-tabs>
+                <div className="tabs">
+                  {[['about', 'About Us'], ['leadership', 'Leadership'], ['history', 'Our History'], ['clients', 'Clients'], ['locations', 'Locations']].map(([id, label]) => (
+                    <button key={id} onClick={() => go(id)}>{label}</button>
+                  ))}
+                </div>
+              </div>
+              <section>
+                <div className="wrap">
+                  <span className="eyebrow">Clients We Serve</span><h2>Who We Work With</h2>
+                  <div className="divs" id="cl">
+                    {CLIENTS.map((x, i) => (
+                      <div key={x.title} className="divCard">
+                        <div className="ic">{ICONS[ICON_ORDER[i % 6]]}</div>
+                        <h3>{x.title}</h3><p>{x.blurb}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </section>
+              <section className="mist">
+                <div className="wrap">
+                  <span className="badge">Draft: engagements to be supplied</span>
+                  <span className="eyebrow" style={{ display: 'block' }}>Past Engagements</span><h2>Selected Projects</h2>
+                  <div className="divs" id="eng">{C.engagements.map(([title, sector, description], index) => <article className="divCard" key={`${title}-${index}`}><div className="ic">{ICONS[ICON_ORDER[index % ICON_ORDER.length]]}</div><span className="badge">{sector}</span><h3>{title}</h3><p>{description}</p></article>)}</div>
+                  <div className="gal" id="gal2">
+                    {siteImages.projects.map(image => <img key={image.src} src={image.src} alt={image.alt} loading="lazy" />)}
+                  </div>
+                </div>
+              </section>
+            </div>
+    
+            {/* LOCATIONS */}
+            <div className="view" data-v="locations" hidden={activeView !== 'locations'}>
+              <div className="band">
+                <div className="wrap"><span className="eyebrow">About Us</span><h1>Global Locations</h1>
+                  <p>Headquartered in Turkey, with branches and partners across five regions.</p>
+                </div>
+              </div>
+              <div className="wrap" data-tabs>
+                <div className="tabs">
+                  {[['about', 'About Us'], ['leadership', 'Leadership'], ['history', 'Our History'], ['clients', 'Clients'], ['locations', 'Locations']].map(([id, label]) => (
+                    <button key={id} onClick={() => go(id)}>{label}</button>
+                  ))}
+                </div>
+              </div>
+              <section>
+                <div className="wrap">
+                  <div className="split">
+                    <div><span className="eyebrow">Headquarters</span><h2>Turkey</h2></div>
+                    <div>
+                      <p id="hq">{C.hq}</p>
+                      <p>Email: <a id="mail1" href={`mailto:${C.email}`} style={{ color: 'var(--blue)' }}>{C.email}</a></p>
+                      <button className="btn line" type="button" data-rg onClick={() => setShowRegionDialog(true)}>Select Your Region</button>
+                    </div>
+                  </div>
+                  <div className="divs" id="regs" style={{ marginTop: '3rem' }}>
+                    {REGIONS.map((x, i) => (
+                      <div key={x.id} className="divCard">
+                        <div className="ic">{ICONS[ICON_ORDER[i % 6]]}</div>
+                        <h3>{x.title}</h3><p>{x.blurb}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </section>
+            </div>
+    
+            {/* CAREERS */}
+            <div className="view" data-v="careers" hidden={activeView !== 'careers'}>
+              <div className="band">
+                <div className="wrap"><span className="eyebrow">Careers</span><h1>Working at Orvantis</h1>
+                  <p>Rigorous thinking, integrity and professional growth go together here.</p>
+                </div>
+              </div>
+              <section>
+                <div className="wrap split">
+                  <div><h2>Build a Career for Us</h2></div>
+                  <div>
+                    <p>Our workplace philosophy centers on responsibility, collaboration and long-term development, with room to grow professionally alongside the group.</p>
+                    <h3 style={{ fontSize: '1.6rem', margin: '1.8rem 0 .6rem' }}>Open vacancies</h3>
+                    <p style={{ color: '#566174' }}>No vacancies are currently listed. To be considered for future roles, send your CV and a short introduction.</p>
+                    <a className="btn line" id="cvLink" href={`mailto:${C.email}?subject=${encodeURIComponent('CV Submission')}`}>Send Your CV</a>
+                  </div>
+                </div>
+              </section>
+            </div>
+    
+            {/* ENQUIRIES */}
+            <div className="view" data-v="enquiries" hidden={activeView !== 'enquiries'}>
+              <div className="band">
+                <div className="wrap"><span className="eyebrow">Enquiries</span><h1>Connect With ORVANTIS.</h1>
+                  <p>We welcome enquiries from businesses, institutions, prospective partners, professionals, and other interested parties.</p>
+                </div>
+              </div>
+              <section className="dark">
+                <div className="wrap cols">
+                  <div>
+                    <div className="detail" style={{ marginTop: 0 }}>
+                      <div><b>Email</b><a id="mail" href={`mailto:${C.email}`}>{C.email}</a></div>
+                      <div><b>Headquarters</b><span id="hq2">{C.hq}</span></div>
+                      <div><b>Presence</b><span id="pres">{C.presence}</span></div>
+                      <div><b>Telephone</b><span id="tel">{C.phone}</span></div>
+                    </div>
+                    <p style={{ marginTop: '2rem' }}><a href="#faq" style={{ color: '#5db3ff' }} onClick={e => { e.preventDefault(); go('faq'); }}>Read our FAQ</a></p>
+                  </div>
+                  <form id="enq" name="enquiry" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" noValidate onSubmit={e => submitForm(e, 'enquiry')}>
+                    <input type="hidden" name="form-name" value="enquiry" />
+                    <input className="hp" name="bot-field" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+                    <div className="two">
+                      <div className="f"><label htmlFor="q1">Full Name</label><input id="q1" name="name" type="text" required autoComplete="name" /><div className="err" /></div>
+                      <div className="f"><label htmlFor="q2">Company or Organization</label><input id="q2" name="company" type="text" autoComplete="organization" /><div className="err" /></div>
+                    </div>
+                    <div className="two">
+                      <div className="f"><label htmlFor="q3">Business Email</label><input id="q3" name="email" type="email" required autoComplete="email" /><div className="err" /></div>
+                      <div className="f"><label htmlFor="q4">Phone Number</label><input id="q4" name="phone" type="tel" autoComplete="tel" /><div className="err" /></div>
+                    </div>
+                    <div className="two">
+                      <div className="f"><label htmlFor="q5">Country</label><input id="q5" name="country" type="text" autoComplete="country-name" /><div className="err" /></div>
+                      <div className="f"><label htmlFor="dp">Department of Interest</label><select id="dp" name="department" value={enquiryDepartment} onChange={event => setEnquiryDepartment(event.target.value)}><option value="">Select a department</option>{C.departments.map(department => <option key={department} value={department}>{department}</option>)}</select><div className="err" /></div>
+                    </div>
+                    <div className="f"><label htmlFor="q6">Subject of Enquiry</label><input id="q6" name="subject" type="text" required /><div className="err" /></div>
+                    <div className="f"><label htmlFor="q7">Message</label><textarea id="q7" name="message" required /><div className="err" /></div>
+                    <div className="f"><label className="chk"><input type="checkbox" name="consent" required /><span>I consent to Orvantis Financial Group using my details to respond to this request, in line with the Privacy Policy.</span></label><div className="err" /></div>
+                    <div><button className="btn" type="submit">Send Enquiry</button></div>
+                    <div className="ok" role="status">{formStatus.enquiry}</div>
+                  </form>
+                </div>
+              </section>
+            </div>
+    
+            {/* FAQ */}
+            <div className="view" data-v="faq" hidden={activeView !== 'faq'}>
+              <div className="band">
+                <div className="wrap"><span className="eyebrow">FAQ</span><h1>Frequently Asked Questions</h1></div>
+              </div>
+              <section>
+                <div className="wrap" style={{ maxWidth: 860 }}>
+                  <div id="faqs">
+                    {FAQ.map(group => (
+                      <section className="faq-group" key={group.category}>
+                        <h2>{group.category}</h2>
+                        {group.items.map(item => (
+                          <details key={item.q} className="faq-item">
+                            <summary>{item.q}</summary>
+                            <p>{item.a}</p>
+                          </details>
+                        ))}
+                      </section>
+                    ))}
+                  </div>
+                  <p style={{ marginTop: '2.5rem' }}>Didn’t find the answer you were looking for? <a href="#enquiries" style={{ color: 'var(--blue)' }} onClick={e => { e.preventDefault(); go('enquiries'); }}>Contact our team.</a></p>
+                </div>
+              </section>
+            </div>
+    
+            {/* REGISTER */}
+            <div className="view" data-v="register" hidden={activeView !== 'register'}>
+              <div className="band">
+                <div className="wrap"><span className="eyebrow">Register</span><h1>Register Your Interest</h1>
+                  <p>Tell us about yourself and the team will be in touch about the solutions that fit you.</p>
+                </div>
+              </div>
+              <section>
+                <div className="wrap" style={{ maxWidth: 760 }}>
+                  <form id="reg" name="registration" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" noValidate onSubmit={e => submitForm(e, 'registration')}>
+                    <input type="hidden" name="form-name" value="registration" />
+                    <input className="hp" name="bot-field" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+                    <div className="two">
+                      <div className="f"><label htmlFor="r1">Full Name</label><input id="r1" name="name" type="text" required autoComplete="name" /><div className="err" /></div>
+                      <div className="f"><label htmlFor="r2">Email</label><input id="r2" name="email" type="email" required autoComplete="email" /><div className="err" /></div>
+                    </div>
+                    <div className="two">
+                      <div className="f"><label htmlFor="r3">Organization</label><input id="r3" name="organization" type="text" autoComplete="organization" /><div className="err" /></div>
+                      <div className="f"><label htmlFor="rt">Investor Type</label><select id="rt" name="investor_type" value={investorType} onChange={event => setInvestorType(event.target.value)}><option value="">Select an investor type</option>{WHO.map(d => <option key={d.id} value={d.investorType}>{d.title}</option>)}</select><div className="err" /></div>
+                    </div>
+                    <div className="two">
+                      <div className="f"><label htmlFor="rr">Region</label><select id="rr" name="region" defaultValue="">{REGIONS.map(d => <option key={d.id} value={d.title}>{d.title}</option>)}</select><div className="err" /></div>
+                      <div className="f"><label htmlFor="r4">Country</label><input id="r4" name="country" type="text" autoComplete="country-name" /><div className="err" /></div>
+                    </div>
+                    <div className="f"><label htmlFor="ri">Area of Interest</label><select id="ri" name="interest" defaultValue="">{DIV.map(d => <option key={d.id} value={d.title}>{d.title}</option>)}</select><div className="err" /></div>
+                    <div className="f"><label className="chk"><input type="checkbox" name="consent" required /><span>I consent to Orvantis Financial Group using my details to respond to this request, in line with the Privacy Policy.</span></label><div className="err" /></div>
+                    <div><button className="btn" type="submit">Register</button></div>
+                    <div className="ok" role="status">{formStatus.registration}</div>
+                  </form>
+                </div>
+              </section>
+            </div>
+    
+            {/* LOGIN */}
+            <div className="view" data-v="login" hidden={activeView !== 'login'}>
+              <div className="band">
+                <div className="wrap"><span className="eyebrow">Client Portal</span><h1>Login &amp; Create Account</h1>
+                  <p>Secure access to your Orvantis account.</p>
+                </div>
+              </div>
+              <section>
+                <div className="wrap two2">
+                  <div className="pane">
+                    <span className="badge">Portal opening soon</span>
+                    <h2>Login</h2>
+                    <p style={{ color: 'var(--muted)' }}>The secure client portal is not live yet. Login will be enabled when the portal launches.</p>
+                    <form onSubmit={e => e.preventDefault()}>
+                      <div className="f"><label htmlFor="le">Email</label><input id="le" type="email" disabled /></div>
+                      <div className="f"><label htmlFor="lp">Password</label><input id="lp" type="password" disabled /></div>
+                      <div><button className="btn" type="button" disabled style={{ opacity: 0.5 }}>Login</button></div>
+                    </form>
+                  </div>
+                  <div className="pane dk">
+                    <h2>Create Account</h2>
+                    <p style={{ color: '#aab6c6' }}>Request an account now. We will email you a secure link to finish setting it up when the portal opens. Never send passwords by email or through this form.</p>
+                    <form id="acct" name="account-request" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" noValidate onSubmit={e => submitForm(e, 'account-request')}>
+                      <input type="hidden" name="form-name" value="account-request" />
+                      <input className="hp" name="bot-field" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+                      <div className="f"><label htmlFor="a1">Full Name</label><input id="a1" name="name" type="text" required autoComplete="name" /><div className="err" /></div>
+                      <div className="f"><label htmlFor="a2">Email</label><input id="a2" name="email" type="email" required autoComplete="email" /><div className="err" /></div>
+                      <div className="f"><label htmlFor="a3">Organization</label><input id="a3" name="organization" type="text" autoComplete="organization" /><div className="err" /></div>
+                      <div className="f"><label htmlFor="at">Investor Type</label><select id="at" name="investor_type" value={investorType} onChange={event => setInvestorType(event.target.value)}><option value="">Select an investor type</option>{WHO.map(d => <option key={d.id} value={d.investorType}>{d.title}</option>)}</select><div className="err" /></div>
+                      <div className="f"><label className="chk"><input type="checkbox" name="consent" required /><span>I consent to Orvantis Financial Group using my details to respond to this request, in line with the Privacy Policy.</span></label><div className="err" /></div>
+                      <div><button className="btn" type="submit">Request Account</button></div>
+                      <div className="ok" role="status">{formStatus['account-request']}</div>
+                    </form>
+                  </div>
+                </div>
+              </section>
+            </div>
+    
+            {/* LEGAL */}
+            <div className="view" data-v="legal" hidden={activeView !== 'legal'}>
+              <div className="band">
+                <div className="wrap"><span className="eyebrow">Legal</span><h1>Legal &amp; Disclosures</h1></div>
+              </div>
+              <section>
+                <div className="wrap legalv" style={{ maxWidth: 820 }}>
+                  <p>Placeholders: the final documents below are to be supplied before launch.</p>
+                  <h3>Privacy Policy</h3><p>To be provided.</p>
+                  <h3>Terms of Use</h3><p>To be provided.</p>
+                  <h3>Cookie Policy</h3><p>To be provided.</p>
+                  <h3>Regulatory Disclosures</h3><p>Regulatory and region-specific disclosures will be published here.</p>
+                </div>
+              </section>
+            </div>
+            {DIV.map(division => (
+              <div className="view" data-v={division.id} hidden={activeView !== division.id} key={division.id}>
+                <div className="band">
+                  <div className="wrap">
+                    <span className="eyebrow">What We Do</span>
+                    <h1>{division.title}</h1>
+                    <p>{division.lead}</p>
+                    <div className="btns">
+                      <button className="btn" type="button" onClick={() => { setEnquiryDepartment(division.department); go('enquiries'); }}>Enquire Now</button>
+                      <button className="btn ghost" type="button" onClick={() => go('register')}>Register Interest</button>
+                    </div>
+                  </div>
+                </div>
+                <section>
+                  <div className="wrap split">
+                    <div><span className="eyebrow">Overview</span><h2>{division.headline}</h2></div>
+                    <div><p>{division.overview}</p><ul className="list">{division.focus.map(point => <li key={point}>{point}</li>)}</ul></div>
+                  </div>
+                </section>
+                <section className="mist">
+                  <div className="wrap"><span className="eyebrow">Capabilities</span><h2>What we offer</h2>
+                    <div className="divs">{division.services.map(([title, description], index) => (
+                      <article className="divCard" key={title}><div className="ic">{ICONS[ICON_ORDER[index % ICON_ORDER.length]]}</div><h3>{title}</h3><p>{description}</p></article>
+                    ))}</div>
+                  </div>
+                </section>
+                {division.steps && (
+                  <section className="process-section">
+                    <div className="wrap">
+                      <span className="eyebrow">{division.id === 'loans' ? 'How It Works' : 'Our Approach'}</span>
+                      <h2>{division.id === 'loans' ? 'A simple, transparent process' : 'How it works'}</h2>
+                      <div className="steps process-grid">
+                        {division.steps.map(([title, description], index) => <article key={title}><i>{String(index + 1).padStart(2, '0')}</i><h3>{title}</h3><p>{description}</p></article>)}
+                      </div>
+                    </div>
+                  </section>
+                )}
+                <section className="navy"><div className="wrap split"><div><span className="eyebrow">Who It Serves</span><h2>Built for you</h2></div><div><ul className="list">{division.served.map(group => <li key={group}>{group}</li>)}</ul><button className="btn" type="button" onClick={() => { setEnquiryDepartment(division.department); go('enquiries'); }}>Speak to our team</button>{division.note && <p className="note">{division.note}</p>}</div></div></section>
+              </div>
+            ))}
+            {WHO.map(audience => (
+              <div className="view" data-v={`who-${audience.id}`} hidden={activeView !== `who-${audience.id}`} key={audience.id}>
+                <div className="band"><div className="wrap"><span className="eyebrow">Who We Serve</span><h1>{audience.title}</h1><p>{audience.lead}</p><div className="btns"><button className="btn" type="button" onClick={() => { setInvestorType(audience.investorType); go('register'); }}>Register Interest</button><button className="btn ghost" type="button" onClick={() => go('enquiries')}>Make an Enquiry</button></div></div></div>
+                <section><div className="wrap split"><div><span className="eyebrow">You May Represent or Be</span><h2>Is this you?</h2></div><div><ul className="list">{audience.audience.map(item => <li key={item}>{item}</li>)}</ul></div></div></section>
+                <section className="mist"><div className="wrap"><span className="eyebrow">How We Can Help</span><h2>Relevant Businesses</h2><div className="divs">{audience.related.map((id, index) => { const division = DIV.find(item => item.id === id); return division ? <article className="divCard" key={id}><div className="ic">{ICONS[ICON_ORDER[index % ICON_ORDER.length]]}</div><h3>{division.title}</h3><p>{division.blurb}</p><a href={`#${id}`} onClick={event => { event.preventDefault(); go(id); }}>Explore</a></article> : null; })}</div></div></section>
+              </div>
+            ))}
+          </main>
+  );
+}

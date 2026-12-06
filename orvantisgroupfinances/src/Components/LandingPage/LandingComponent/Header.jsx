@@ -1,0 +1,107 @@
+export default function Header({
+  MAIN_NAV,
+  NAV_CHILD_LABELS,
+  activeView,
+  go,
+  showMobileMenu,
+  setShowMobileMenu,
+  regionLabel,
+  setShowRegionDialog,
+}) {
+  const renderNavItems = () => MAIN_NAV.map((item) => {
+    const childItems = (item.dropdown || item.sub || []).filter((id) => id !== item.id);
+    const hasDropdown = childItems.length > 0;
+
+    return (
+      <li className={hasDropdown ? 'has-dropdown' : undefined} key={item.id}>
+        <a
+          href={`#${item.id}`}
+          aria-current={item.id === activeView || item.sub?.includes(activeView) || item.dropdown?.includes(activeView) || (item.id === 'who-we-serve' && activeView.startsWith('who-')) ? 'page' : undefined}
+          aria-haspopup={hasDropdown ? 'true' : undefined}
+          onClick={(event) => {
+            event.preventDefault();
+            go(item.id);
+          }}
+        >
+          {item.label}
+          {hasDropdown && <span className="nav-chevron" aria-hidden="true">⌄</span>}
+        </a>
+        {hasDropdown && (
+          <ul className="nav-dropdown">
+            {childItems.map((id) => (
+              <li key={id}>
+                <a
+                  href={`#${id}`}
+                  aria-current={activeView === id ? 'page' : undefined}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    go(id);
+                  }}
+                >
+                  {NAV_CHILD_LABELS[id] || id}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </li>
+    );
+  });
+
+  const renderActions = (mobile = false) => (
+    <div className={`header-actions${mobile ? ' mobile-actions' : ''}`}>
+      <button className="rgbtn" type="button" onClick={() => setShowRegionDialog(true)}>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+        </svg>
+        <span>{regionLabel || 'Global'}</span>
+      </button>
+      <a className="login-link" href="#login" onClick={(event) => { event.preventDefault(); go('login'); }}>
+        Login
+      </a>
+      <a className="register-link" href="#register" onClick={(event) => { event.preventDefault(); go('register'); }}>
+        REGISTER
+      </a>
+    </div>
+  );
+
+  return (
+    <>
+      <header id="hd">
+        <div className="wrap bar">
+          <a className="brand" href="#home" onClick={(event) => { event.preventDefault(); go('home'); }} aria-label="Orvantis Financial Group home">
+            <svg viewBox="0 0 336 76" role="img" aria-hidden="true"><use href="#logo" /></svg>
+          </a>
+          <nav className="desktop-nav" aria-label="Main navigation">
+            <ul className="nav">{renderNavItems()}</ul>
+          </nav>
+          {renderActions()}
+          <button
+            className="burger"
+            type="button"
+            aria-label={showMobileMenu ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={showMobileMenu}
+            aria-controls="menu"
+            onClick={() => setShowMobileMenu((open) => !open)}
+          >
+            <i /><i />
+          </button>
+        </div>
+      </header>
+
+      {showMobileMenu && (
+        <button
+          className="menu-backdrop"
+          type="button"
+          aria-label="Close navigation menu"
+          onClick={() => setShowMobileMenu(false)}
+        />
+      )}
+      <nav id="menu" aria-label="Mobile navigation" className={showMobileMenu ? 'open' : ''} inert={!showMobileMenu}>
+        <ul className="nav">{renderNavItems()}</ul>
+        {renderActions(true)}
+      </nav>
+    </>
+  );
+}
