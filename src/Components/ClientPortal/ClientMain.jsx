@@ -2,6 +2,7 @@ import { useState } from 'react'
 import ClientHeader from './ClientHeader.jsx'
 import ClientSidebar from './ClientSidebar.jsx'
 import LoanApplications from './LoanApplications.jsx'
+import ClientOverview from './ClientOverview.jsx'
 
 const ClientMain = ({ user, onSignOut }) => {
   const [activeSection, setActiveSection] = useState('overview')
@@ -64,21 +65,7 @@ const ClientMain = ({ user, onSignOut }) => {
       return <LoanApplications user={user} />
     }
 
-    return (
-      <>
-        <span className="client-page-kicker">Secure client access</span>
-        <h1>Welcome{user.displayName ? `, ${user.displayName}` : ''}</h1>
-        <p className="client-page-intro">You are signed in to your Orvantis account.</p>
-        <div className="client-overview-card">
-          <span className="client-overview-label">Account email</span>
-          <strong>{user.email}</strong>
-          <span className={`client-verification ${user.emailVerified ? 'verified' : ''}`}>
-            {user.emailVerified ? 'Email verified' : 'Email verification pending'}
-          </span>
-        </div>
-        <p className="client-portal-note">Your secure portal is ready for account services. Documents and additional features will appear here as they become available.</p>
-      </>
-    )
+    return <ClientOverview user={user} />
   }
 
   return (

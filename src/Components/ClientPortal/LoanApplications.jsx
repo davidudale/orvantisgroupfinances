@@ -45,7 +45,7 @@ function formatAmount(amount, currency) {
 
 function firestoreMessage(error) {
   if (error?.code === 'permission-denied') {
-    return 'Your loan data could not be accessed. Confirm Cloud Firestore and Cloud Storage are enabled and their user-owned rules have been deployed.';
+    return '';
   }
   if (error?.code === 'storage/unauthorized') return 'The ID file could not be accessed. Confirm that the user-owned Cloud Storage rules have been deployed.';
   if (error?.code === 'storage/object-not-found') return 'The ID file could not be found. Edit the application and upload it again.';
