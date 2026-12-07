@@ -6,6 +6,12 @@ service cloud.firestore {
       return request.auth != null && request.auth.uid == userId;
     }
 
+    function isAdmin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.active == true;
+    }
+
     function hasValidLoanDetails(data, userId, applicationId) {
       return data.applicantName is string
         && data.applicantName.size() >= 2
@@ -20,13 +26,8 @@ service cloud.firestore {
         && data.email is string
         && data.email.size() >= 5
         && data.email.size() <= 254
-        && data.idDocumentPath is string
-        && data.idDocumentPath.matches('^users/' + userId + '/loanApplications/' + applicationId + '/identity/[^/]+$')
-        && data.idDocumentName is string
-        && data.idDocumentName.size() >= 1
-        && data.idDocumentName.size() <= 150
         && data.loanType is string
-        && data.loanType in ['Business Loan', 'Working Capital', 'Project Finance', 'Personal Loan', 'Other']
+        && data.loanType in ['Humanitarian Aid', 'Business Loan', 'Working Capital', 'Project Finance', 'Personal Loan', 'Other']
         && data.amount is number
         && data.amount > 0
         && data.amount <= 1000000000000
@@ -39,33 +40,111 @@ service cloud.firestore {
         && data.termMonths <= 360;
     }
 
-    match /users/{userId}/loanApplications/{applicationId} {
-      allow read: if ownsUser(userId);
+    function hasValidOptionalIdentityDocument(data, userId, applicationId) {
+      let hasPath = data.keys().hasAny(['idDocumentPath']);
+      let hasName = data.keys().hasAny(['idDocumentName']);
+      return hasPath == hasName
+        && (!hasPath || (
+          data.idDocumentPath is string
+          && data.idDocumentPath.matches('^users/' + userId + '/loanApplications/' + applicationId + '/identity/[^/]+$')
+          && data.idDocumentName is string
+          && data.idDocumentName.size() >= 1
+          && data.idDocumentName.size() <= 150
+        ));
+    }
 
-      allow create: if ownsUser(userId)
+    match /admins/{adminId} {
+      // Only the designated, email-verified account may create its own one-time admin record.
+      allow read: if request.auth != null && request.auth.uid == adminId;
+      allow create: if request.auth != null
+        && request.auth.uid == adminId
+        && request.auth.token.email == 'egomajoy0@gmail.com'
+        && request.auth.token.email_verified == true
+        && request.resource.data.keys().hasAll(['active', 'email', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['active', 'email', 'createdAt'])
+        && request.resource.data.active == true
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if false;
+    }
+
+    match /loanApplications/{applicationId} {
+      allow read: if ownsUser(resource.data.userId) || isAdmin();
+
+      allow create: if ownsUser(request.resource.data.userId)
         && request.resource.data.keys().hasAll([
-          'applicantName', 'address', 'phone', 'email', 'idDocumentPath', 'idDocumentName',
-          'loanType', 'amount', 'currency', 'purpose', 'termMonths', 'status', 'createdAt', 'updatedAt'
+          'userId', 'applicantName', 'address', 'phone', 'email', 'loanType', 'amount', 'currency', 'purpose',
+          'termMonths', 'status', 'createdAt', 'updatedAt'
         ])
         && request.resource.data.keys().hasOnly([
-          'applicantName', 'address', 'phone', 'email', 'idDocumentPath', 'idDocumentName',
-          'loanType', 'amount', 'currency', 'purpose', 'termMonths', 'status', 'createdAt', 'updatedAt'
+          'userId', 'applicantName', 'address', 'phone', 'email', 'idDocumentPath', 'idDocumentName',
+          'loanType', 'amount', 'currency', 'purpose', 'termMonths', 'status', 'createdAt', 'updatedAt', 'legacyMigration'
         ])
-        && hasValidLoanDetails(request.resource.data, userId, applicationId)
-        && request.resource.data.status == 'Pending'
-        && request.resource.data.createdAt == request.time
-        && request.resource.data.updatedAt == request.time;
+        && hasValidLoanDetails(request.resource.data, request.resource.data.userId, applicationId)
+        && hasValidOptionalIdentityDocument(request.resource.data, request.resource.data.userId, applicationId)
+        && (
+          (
+            !request.resource.data.keys().hasAny(['legacyMigration'])
+            && request.resource.data.status == 'Pending'
+            && request.resource.data.createdAt == request.time
+            && request.resource.data.updatedAt == request.time
+          ) || (
+            request.resource.data.legacyMigration == true
+            && exists(/databases/$(database)/documents/users/$(request.resource.data.userId)/loanApplications/$(applicationId))
+            && request.resource.data.diff(get(/databases/$(database)/documents/users/$(request.resource.data.userId)/loanApplications/$(applicationId)).data).affectedKeys().hasOnly(['userId', 'legacyMigration'])
+            && request.resource.data.status == get(/databases/$(database)/documents/users/$(request.resource.data.userId)/loanApplications/$(applicationId)).data.status
+            && request.resource.data.createdAt == get(/databases/$(database)/documents/users/$(request.resource.data.userId)/loanApplications/$(applicationId)).data.createdAt
+            && request.resource.data.updatedAt == get(/databases/$(database)/documents/users/$(request.resource.data.userId)/loanApplications/$(applicationId)).data.updatedAt
+          )
+        );
 
-      allow update: if ownsUser(userId)
-        && resource.data.status == 'Pending'
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-          'applicantName', 'address', 'phone', 'email', 'idDocumentPath', 'idDocumentName',
-          'loanType', 'amount', 'currency', 'purpose', 'termMonths', 'updatedAt'
-        ])
-        && hasValidLoanDetails(request.resource.data, userId, applicationId)
-        && request.resource.data.status == resource.data.status
-        && request.resource.data.createdAt == resource.data.createdAt
-        && request.resource.data.updatedAt == request.time;
+      allow update: if (
+          ownsUser(resource.data.userId)
+          && resource.data.status == 'Pending'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'applicantName', 'address', 'phone', 'email', 'idDocumentPath', 'idDocumentName',
+            'loanType', 'amount', 'currency', 'purpose', 'termMonths', 'updatedAt'
+          ])
+          && request.resource.data.userId == resource.data.userId
+          && hasValidLoanDetails(request.resource.data, resource.data.userId, applicationId)
+          && hasValidOptionalIdentityDocument(request.resource.data, resource.data.userId, applicationId)
+          && request.resource.data.status == resource.data.status
+          && request.resource.data.createdAt == resource.data.createdAt
+          && request.resource.data.updatedAt == request.time
+        ) || (
+          isAdmin()
+          && resource.data.status == 'Pending'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])
+          && request.resource.data.status in ['Approved', 'Declined']
+          && request.resource.data.updatedAt == request.time
+        );
+
+      allow delete: if ownsUser(resource.data.userId) && resource.data.status == 'Pending';
+    }
+
+    // Legacy nested records remain readable/editable, but new submissions use /loanApplications.
+    match /users/{userId}/loanApplications/{applicationId} {
+      allow read: if ownsUser(userId) || isAdmin();
+
+      allow update: if (
+          ownsUser(userId)
+          && resource.data.status == 'Pending'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'applicantName', 'address', 'phone', 'email', 'idDocumentPath', 'idDocumentName',
+            'loanType', 'amount', 'currency', 'purpose', 'termMonths', 'updatedAt'
+          ])
+          && hasValidLoanDetails(request.resource.data, userId, applicationId)
+          && hasValidOptionalIdentityDocument(request.resource.data, userId, applicationId)
+          && request.resource.data.status == resource.data.status
+          && request.resource.data.createdAt == resource.data.createdAt
+          && request.resource.data.updatedAt == request.time
+        ) || (
+          isAdmin()
+          && resource.data.status == 'Pending'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])
+          && request.resource.data.status in ['Approved', 'Declined']
+          && request.resource.data.updatedAt == request.time
+        );
 
       allow delete: if ownsUser(userId) && resource.data.status == 'Pending';
     }

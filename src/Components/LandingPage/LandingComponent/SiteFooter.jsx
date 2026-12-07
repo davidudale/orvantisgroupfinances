@@ -16,7 +16,7 @@ export default function SiteFooter({ go, DIV, setCookieVisible }) {
                 ].map(c => (
                   <div key={c.title} className="col">
                     <h4>{c.title}</h4>
-                <ul>{c.links.map(([label, id]) => <li key={label}><a href={`#${id}`} onClick={e => { e.preventDefault(); go(id); }}>{label}</a></li>)}{c.title === 'Legal' && <li><button className="footer-link" type="button" onClick={() => setCookieVisible(true)}>Manage Cookies</button></li>}</ul>
+                <ul>{c.links.map(([label, id]) => <li key={label}><a href={`#${id}`} onClick={e => { e.preventDefault(); go(id); }}>{label}</a></li>)}{c.title === 'Resources' && <li><a href="#admin-login">Admin Portal</a></li>}{c.title === 'Legal' && <li><button className="footer-link" type="button" onClick={() => setCookieVisible(true)}>Manage Cookies</button></li>}</ul>
                   </div>
                 ))}
                 <div className="copy">

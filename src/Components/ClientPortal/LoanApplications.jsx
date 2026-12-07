@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   collection,
   deleteDoc,
@@ -9,6 +9,7 @@ import {
   serverTimestamp,
   setDoc,
   updateDoc,
+  where,
 } from 'firebase/firestore';
 import { deleteObject, getBlob, ref, uploadBytes } from 'firebase/storage';
 import { db, storage } from '../Auth/firebase.js';
@@ -25,7 +26,7 @@ const EMPTY_DRAFT = {
   termMonths: '',
 };
 
-const LOAN_TYPES = ['Business Loan', 'Working Capital', 'Project Finance', 'Personal Loan', 'Other'];
+const LOAN_TYPES = ['Humanitarian Aid', 'Business Loan'];
 const CURRENCIES = ['USD', 'NGN', 'GBP', 'EUR'];
 const MAX_ID_SIZE = 5 * 1024 * 1024;
 const ALLOWED_ID_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
@@ -45,12 +46,18 @@ function formatAmount(amount, currency) {
 
 function firestoreMessage(error) {
   if (error?.code === 'permission-denied') {
-    return '';
+    return 'Firestore rejected the loan record. Confirm that Cloud Firestore is enabled and the current firestore.rules have been deployed.';
   }
-  if (error?.code === 'storage/unauthorized') return 'The ID file could not be accessed. Confirm that the user-owned Cloud Storage rules have been deployed.';
+  if (error?.code === 'storage/unauthorized') return 'The ID upload was rejected. Confirm that Cloud Storage is enabled and the current storage.rules have been deployed.';
+  if (error?.code === 'storage/bucket-not-found' || error?.code === 'storage/project-not-found') {
+    return 'The ID upload service is not set up yet. Create or enable the Firebase Storage bucket for this project.';
+  }
+  if (error?.code === 'storage/quota-exceeded') return 'Firebase Storage has reached its quota. Please contact support.';
   if (error?.code === 'storage/object-not-found') return 'The ID file could not be found. Edit the application and upload it again.';
   if (error?.code === 'unavailable') return 'The loan service is temporarily unavailable. Check your connection and try again.';
-  return 'We could not complete that loan request. Please try again.';
+  const code = error?.code ? ` (${error.code})` : '';
+  const detail = error?.message ? ` ${error.message}` : '';
+  return `We could not complete that loan request${code}.${detail}`;
 }
 
 export default function LoanApplications({ user }) {
@@ -67,26 +74,86 @@ export default function LoanApplications({ user }) {
   const [deletingId, setDeletingId] = useState(null);
   const [confirmDeleteId, setConfirmDeleteId] = useState(null);
   const [downloadingId, setDownloadingId] = useState(null);
+  const migratingIds = useRef(new Set());
   const applicationsRef = useMemo(
+    () => collection(db, 'loanApplications'),
+    [],
+  );
+  const legacyApplicationsRef = useMemo(
     () => collection(db, 'users', user.uid, 'loanApplications'),
     [user.uid],
   );
 
   useEffect(() => {
     setLoading(true);
-    return onSnapshot(
-      query(applicationsRef, orderBy('createdAt', 'desc')),
+    let rootApplications = [];
+    let legacyApplications = [];
+    let rootLoaded = false;
+    let legacyLoaded = false;
+    let legacyDocuments = [];
+    const publishApplications = () => {
+      const migratedIds = new Set(rootApplications.filter((application) => application.legacyMigration && application.userId === user.uid).map((application) => application.id));
+      const visibleLegacy = legacyApplications.filter((application) => !migratedIds.has(application.id));
+      const combined = [...rootApplications, ...visibleLegacy]
+        .sort((left, right) => (right.createdAt?.toMillis?.() || 0) - (left.createdAt?.toMillis?.() || 0));
+      setApplications(combined);
+      if (rootLoaded && legacyLoaded) setLoading(false);
+    };
+    const migrateLegacyApplications = async (legacyDocuments) => {
+      for (const legacyDocument of legacyDocuments) {
+        if (migratingIds.current.has(legacyDocument.id)) continue;
+        if (rootApplications.some((application) => application.id === legacyDocument.id)) continue;
+        migratingIds.current.add(legacyDocument.id);
+        try {
+          const rootDocument = doc(applicationsRef, legacyDocument.id);
+          await setDoc(rootDocument, {
+            ...legacyDocument.data(),
+            userId: user.uid,
+            legacyMigration: true,
+          });
+        } catch (migrationError) {
+          setActionError(firestoreMessage(migrationError));
+        } finally {
+          migratingIds.current.delete(legacyDocument.id);
+        }
+      }
+    };
+    const unsubscribeRoot = onSnapshot(
+      query(applicationsRef, where('userId', '==', user.uid)),
       (snapshot) => {
-        setApplications(snapshot.docs.map((item) => ({ id: item.id, ...item.data() })));
+        rootApplications = snapshot.docs.map((item) => ({ id: item.id, ref: item.ref, ...item.data() }));
+        rootLoaded = true;
+        publishApplications();
         setActionError('');
-        setLoading(false);
+        if (legacyLoaded) void migrateLegacyApplications(legacyDocuments);
       },
       (error) => {
         setActionError(firestoreMessage(error));
-        setLoading(false);
+        rootLoaded = true;
+        publishApplications();
       },
     );
-  }, [applicationsRef]);
+    const unsubscribeLegacy = onSnapshot(
+      query(legacyApplicationsRef, orderBy('createdAt', 'desc')),
+      (snapshot) => {
+        legacyDocuments = snapshot.docs;
+        legacyApplications = snapshot.docs.map((item) => ({ id: item.id, ref: item.ref, ...item.data() }));
+        legacyLoaded = true;
+        publishApplications();
+        setLoading(false);
+        if (rootLoaded) void migrateLegacyApplications(snapshot.docs);
+      },
+      (error) => {
+        setActionError(firestoreMessage(error));
+        legacyLoaded = true;
+        publishApplications();
+      },
+    );
+    return () => {
+      unsubscribeRoot();
+      unsubscribeLegacy();
+    };
+  }, [applicationsRef, legacyApplicationsRef, user.uid]);
 
   const updateDraft = (event) => {
     const { name, value } = event.target;
@@ -139,8 +206,6 @@ export default function LoanApplications({ user }) {
     if (!CURRENCIES.includes(draft.currency)) nextErrors.currency = 'Choose a supported currency.';
     if (draft.purpose.trim().length < 10) nextErrors.purpose = 'Describe the loan purpose in at least 10 characters.';
     if (!Number.isInteger(termMonths) || termMonths < 1 || termMonths > 360) nextErrors.termMonths = 'Enter a term from 1 to 360 months.';
-    const existingApplication = applications.find((application) => application.id === editingId);
-    if ((!editingId || !existingApplication?.idDocumentPath) && !identityFile) nextErrors.identityFile = 'Upload a valid photo ID or PDF.';
     if (identityFile && !ALLOWED_ID_TYPES.includes(identityFile.type)) nextErrors.identityFile = 'Upload a JPG, PNG, WebP image, or PDF.';
     if (identityFile && identityFile.size > MAX_ID_SIZE) nextErrors.identityFile = 'The ID file must be 5 MB or smaller.';
     if (identityFile && identityFile.name.length > 150) nextErrors.identityFile = 'The ID file name must be 150 characters or fewer.';
@@ -168,51 +233,61 @@ export default function LoanApplications({ user }) {
     };
 
     let uploadedPath = '';
+    let attachmentUploaded = false;
     let recordSaved = false;
-    const applicationRef = editingId ? doc(applicationsRef, editingId) : doc(applicationsRef);
+    const existing = editingId ? applications.find((application) => application.id === editingId) : null;
+    const applicationRef = editingId ? existing?.ref : doc(applicationsRef);
     try {
-      if (identityFile) {
-        const safeFileName = identityFile.name.replace(/[^a-zA-Z0-9._-]/g, '_').slice(-100) || 'identity-document';
-        uploadedPath = `users/${user.uid}/loanApplications/${applicationRef.id}/identity/${Date.now()}-${Math.random().toString(36).slice(2, 8)}-${safeFileName}`;
-        await uploadBytes(ref(storage, uploadedPath), identityFile, { contentType: identityFile.type });
-      }
-
       if (editingId) {
-        const existing = applications.find((application) => application.id === editingId);
         if (!existing || existing.status !== 'Pending') {
           throw new Error('Only pending applications can be edited.');
         }
         await updateDoc(applicationRef, {
           ...details,
-          idDocumentPath: uploadedPath || existing.idDocumentPath,
-          idDocumentName: identityFile?.name || existing.idDocumentName,
           updatedAt: serverTimestamp(),
         });
-        recordSaved = true;
-        if (uploadedPath && existing.idDocumentPath) {
-          try { await deleteObject(ref(storage, existing.idDocumentPath)); } catch { /* Keep the saved replacement if an old file is already missing. */ }
-        }
-        setNotice('Loan application updated.');
       } else {
-        if (!uploadedPath) throw new Error('Upload a valid ID file before submitting.');
         await setDoc(applicationRef, {
           ...details,
-          idDocumentPath: uploadedPath,
-          idDocumentName: identityFile.name,
+          userId: user.uid,
           status: 'Pending',
           createdAt: serverTimestamp(),
           updatedAt: serverTimestamp(),
         });
-        recordSaved = true;
-        setNotice('Loan application submitted.');
       }
+      recordSaved = true;
+
+      let attachmentWarning = '';
+      if (identityFile) {
+        try {
+          const safeFileName = identityFile.name.replace(/[^a-zA-Z0-9._-]/g, '_').slice(-100) || 'identity-document';
+          uploadedPath = `users/${user.uid}/loanApplications/${applicationRef.id}/identity/${Date.now()}-${Math.random().toString(36).slice(2, 8)}-${safeFileName}`;
+          await uploadBytes(ref(storage, uploadedPath), identityFile, { contentType: identityFile.type });
+          attachmentUploaded = true;
+          await updateDoc(applicationRef, {
+            idDocumentPath: uploadedPath,
+            idDocumentName: identityFile.name,
+            updatedAt: serverTimestamp(),
+          });
+          if (existing?.idDocumentPath) {
+            try { await deleteObject(ref(storage, existing.idDocumentPath)); } catch { /* Keep the saved replacement if an old file is already missing. */ }
+          }
+        } catch (attachmentError) {
+          if (attachmentUploaded) {
+            try { await deleteObject(ref(storage, uploadedPath)); } catch { /* Best-effort cleanup if file metadata could not be saved. */ }
+          }
+          attachmentWarning = `The loan application was saved, but the optional ID upload failed. ${firestoreMessage(attachmentError)}`;
+        }
+      }
+
+      setNotice(attachmentWarning || (editingId ? 'Loan application updated and saved to Firestore.' : 'Loan application submitted and saved to Firestore.'));
       setFormOpen(false);
       setEditingId(null);
       setDraft(EMPTY_DRAFT);
       setIdentityFile(null);
       setFieldErrors({});
     } catch (error) {
-      if (uploadedPath && !recordSaved) {
+      if (uploadedPath && attachmentUploaded && !recordSaved) {
         try { await deleteObject(ref(storage, uploadedPath)); } catch { /* Best-effort cleanup for a failed save. */ }
       }
       setActionError(error.message === 'Only pending applications can be edited.' ? error.message : firestoreMessage(error));
@@ -227,7 +302,7 @@ export default function LoanApplications({ user }) {
     setNotice('');
     setDeletingId(application.id);
     try {
-      await deleteDoc(doc(applicationsRef, application.id));
+      await deleteDoc(application.ref);
       setNotice('Loan application deleted.');
       setConfirmDeleteId(null);
       if (application.idDocumentPath) {
@@ -308,7 +383,7 @@ export default function LoanApplications({ user }) {
                 {fieldErrors.address && <span className="field-error">{fieldErrors.address}</span>}
               </div>
               <div className="f loan-purpose-field">
-                <label htmlFor="loan-identity-file">Upload ID <span className="optional-label">(JPG, PNG, WebP, or PDF; up to 5 MB)</span></label>
+                <label htmlFor="loan-identity-file">Upload ID <span className="optional-label">(optional; JPG, PNG, WebP, or PDF up to 5 MB)</span></label>
                 {editingId && applications.find((application) => application.id === editingId)?.idDocumentName && (
                   <span className="loan-current-file">Current file: {applications.find((application) => application.id === editingId).idDocumentName}</span>
                 )}

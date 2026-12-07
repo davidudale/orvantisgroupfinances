@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { collection, onSnapshot, orderBy, query } from 'firebase/firestore';
+import { collection, onSnapshot, orderBy, query, where } from 'firebase/firestore';
 import { db } from '../Auth/firebase.js';
 
 function toDate(timestamp) {
@@ -32,25 +32,60 @@ export default function ClientOverview({ user }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const userApplications = useMemo(
+    () => collection(db, 'loanApplications'),
+    [],
+  );
+  const legacyUserApplications = useMemo(
     () => collection(db, 'users', user.uid, 'loanApplications'),
     [user.uid],
   );
 
   useEffect(() => {
     setLoading(true);
-    return onSnapshot(
-      query(userApplications, orderBy('createdAt', 'desc')),
+    let rootApplications = [];
+    let legacyApplications = [];
+    let rootLoaded = false;
+    let legacyLoaded = false;
+    const publishApplications = () => {
+      const migratedIds = new Set(rootApplications
+        .filter((application) => application.legacyMigration && application.userId === user.uid)
+        .map((application) => application.id));
+      const visibleLegacy = legacyApplications.filter((application) => !migratedIds.has(application.id));
+      setApplications([...rootApplications, ...visibleLegacy]
+        .sort((left, right) => (toDate(right.createdAt)?.getTime() || 0) - (toDate(left.createdAt)?.getTime() || 0)));
+      if (rootLoaded && legacyLoaded) setLoading(false);
+    };
+    const unsubscribeRoot = onSnapshot(
+      query(userApplications, where('userId', '==', user.uid)),
       (snapshot) => {
-        setApplications(snapshot.docs.map((application) => ({ id: application.id, ...application.data() })));
+        rootApplications = snapshot.docs.map((application) => ({ id: application.id, ...application.data() }));
         setError('');
-        setLoading(false);
+        rootLoaded = true;
+        publishApplications();
       },
-      () => {
-        setError('');
-        setLoading(false);
+      (snapshotError) => {
+        setError(snapshotError?.code === 'permission-denied' ? 'You do not have permission to read your loan applications.' : 'Could not load your loan applications.');
+        rootLoaded = true;
+        publishApplications();
       },
     );
-  }, [userApplications]);
+    const unsubscribeLegacy = onSnapshot(
+      query(legacyUserApplications, orderBy('createdAt', 'desc')),
+      (snapshot) => {
+        legacyApplications = snapshot.docs.map((application) => ({ id: application.id, ...application.data() }));
+        legacyLoaded = true;
+        publishApplications();
+      },
+      () => {
+        legacyLoaded = true;
+        publishApplications();
+      },
+    );
+    return () => {
+      unsubscribeRoot();
+      unsubscribeLegacy();
+    };
+  }, [legacyUserApplications, user.uid, userApplications]);
 
   const metrics = useMemo(() => {
     const statuses = { Pending: 0, Approved: 0, Declined: 0, Other: 0 };
