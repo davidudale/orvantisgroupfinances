@@ -284,7 +284,7 @@ export default function LoanApplications({ user }) {
         }
       }
 
-      setNotice(attachmentWarning || (editingId ? 'Loan application updated and saved to Firestore.' : 'Loan application submitted and saved to Firestore.'));
+      setNotice(attachmentWarning || (editingId ? 'Loan application updated' : 'Loan application submitted successfully'));
       setFormOpen(false);
       setEditingId(null);
       setDraft(EMPTY_DRAFT);
@@ -396,7 +396,7 @@ export default function LoanApplications({ user }) {
                 <input id="loan-application-status" type="text" value={editingId ? (applications.find((application) => application.id === editingId)?.status || 'Pending') : 'Pending'} readOnly aria-readonly="true" />
                 <span className="loan-character-count">Status is updated by the Orvantis team.</span>
               </div>
-              <div className="f loan-purpose-field">
+              {/*<div className="f loan-purpose-field">
                 <label htmlFor="loan-identity-file">Upload ID <span className="optional-label">(optional; JPG, PNG, WebP, or PDF up to 5 MB)</span></label>
                 {editingId && applications.find((application) => application.id === editingId)?.idDocumentName && (
                   <span className="loan-current-file">Current file: {applications.find((application) => application.id === editingId).idDocumentName}</span>
@@ -410,7 +410,7 @@ export default function LoanApplications({ user }) {
                   aria-invalid={Boolean(fieldErrors.identityFile)}
                 />
                 {fieldErrors.identityFile && <span className="field-error">{fieldErrors.identityFile}</span>}
-              </div>
+              </div>*/}
             </div>
           </fieldset>
 

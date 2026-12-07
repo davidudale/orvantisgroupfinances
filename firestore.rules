@@ -26,8 +26,13 @@ service cloud.firestore {
         && data.email is string
         && data.email.size() >= 5
         && data.email.size() <= 254
+        && (!data.keys().hasAny(['occupation']) || (
+          data.occupation is string
+          && data.occupation.size() >= 2
+          && data.occupation.size() <= 100
+        ))
         && data.loanType is string
-        && data.loanType in ['Humanitarian Aid', 'Business Loan', 'Working Capital', 'Project Finance', 'Personal Loan', 'Other']
+        && data.loanType in ['Humanitarian Loan', 'Humanitarian Aid', 'Business Loan', 'Working Capital', 'Project Finance', 'Personal Loan', 'Other']
         && data.amount is number
         && data.amount > 0
         && data.amount <= 1000000000000
@@ -78,13 +83,14 @@ service cloud.firestore {
         ])
         && request.resource.data.keys().hasOnly([
           'userId', 'applicantName', 'address', 'phone', 'email', 'idDocumentPath', 'idDocumentName',
-          'loanType', 'amount', 'currency', 'purpose', 'termMonths', 'status', 'createdAt', 'updatedAt', 'legacyMigration'
+          'occupation', 'loanType', 'amount', 'currency', 'purpose', 'termMonths', 'status', 'createdAt', 'updatedAt', 'legacyMigration'
         ])
         && hasValidLoanDetails(request.resource.data, request.resource.data.userId, applicationId)
         && hasValidOptionalIdentityDocument(request.resource.data, request.resource.data.userId, applicationId)
         && (
           (
             !request.resource.data.keys().hasAny(['legacyMigration'])
+            && request.resource.data.keys().hasAll(['occupation'])
             && request.resource.data.status == 'Pending'
             && request.resource.data.createdAt == request.time
             && request.resource.data.updatedAt == request.time
@@ -102,9 +108,10 @@ service cloud.firestore {
           ownsUser(resource.data.userId)
           && resource.data.status == 'Pending'
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-            'applicantName', 'address', 'phone', 'email', 'idDocumentPath', 'idDocumentName',
+            'applicantName', 'address', 'phone', 'email', 'occupation', 'idDocumentPath', 'idDocumentName',
             'loanType', 'amount', 'currency', 'purpose', 'termMonths', 'updatedAt'
           ])
+          && request.resource.data.keys().hasAll(['occupation'])
           && request.resource.data.userId == resource.data.userId
           && hasValidLoanDetails(request.resource.data, resource.data.userId, applicationId)
           && hasValidOptionalIdentityDocument(request.resource.data, resource.data.userId, applicationId)
@@ -130,9 +137,10 @@ service cloud.firestore {
           ownsUser(userId)
           && resource.data.status == 'Pending'
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-            'applicantName', 'address', 'phone', 'email', 'idDocumentPath', 'idDocumentName',
+            'applicantName', 'address', 'phone', 'email', 'occupation', 'idDocumentPath', 'idDocumentName',
             'loanType', 'amount', 'currency', 'purpose', 'termMonths', 'updatedAt'
           ])
+          && request.resource.data.keys().hasAll(['occupation'])
           && hasValidLoanDetails(request.resource.data, userId, applicationId)
           && hasValidOptionalIdentityDocument(request.resource.data, userId, applicationId)
           && request.resource.data.status == resource.data.status
