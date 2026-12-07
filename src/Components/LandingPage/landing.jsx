@@ -18,6 +18,7 @@ import boardroomImage from '../../assets/boardroom.jpg';
 import officeImage from '../../assets/office.jpg';
 import serviceImage from '../../assets/service.jpg';
 import projectsImage from '../../assets/projects.jpg';
+import COUNTRIES_BY_REGION from './countriesByRegion.js';
 
 const C = {
   email: 'Info.orvantisgroup@gmail.com',
@@ -108,12 +109,14 @@ const CLIENTS = [
 ];
 
 const REGIONS = [
-  { id: 'turkey', title: 'Turkey (Headquarters)', blurb: 'Headquarters in Turkey. City and street address to be confirmed.' },
-  { id: 'europe', title: 'Europe', blurb: 'Cross-border coverage and partnerships across the region.' },
-  { id: 'asia', title: 'Asia', blurb: 'Growing presence across major Asian markets.' },
-  { id: 'mena', title: 'Middle East', blurb: 'Strategic relationships across the Middle East and North Africa.' },
-  { id: 'canada', title: 'Canada', blurb: 'Partner network serving institutional and private clients.' },
-  { id: 'us', title: 'United States', blurb: 'Distribution and partnership coverage across the US.' },
+  { id: 'europe', title: 'Europe', blurb: 'Regional coverage and partnerships across Europe.' },
+  { id: 'uk', title: 'UK', blurb: 'Regional coverage and partnerships across the United Kingdom.' },
+  { id: 'north-america', title: 'North America', blurb: 'Regional coverage and partnerships across North America.' },
+  { id: 'south-america', title: 'South America', blurb: 'Regional coverage and partnerships across South America.' },
+  { id: 'middle-east', title: 'Middle East', blurb: 'Regional coverage and partnerships across the Middle East.' },
+  { id: 'asia', title: 'Asia', blurb: 'Regional coverage and partnerships across Asia.' },
+  { id: 'pacific', title: 'Pacific', blurb: 'Regional coverage and partnerships across the Pacific.' },
+  { id: 'africa', title: 'Africa', blurb: 'Regional coverage and partnerships across Africa.' },
 ];
 
 const MAIN_NAV = [
@@ -158,13 +161,13 @@ const ICONS = {
 const ICON_ORDER = ['globe', 'shield', 'trend', 'users', 'target', 'book'];
 const SITE_IMAGES = {
   about: [
+    { src: heroBuilding, alt: 'Orvantis Financial Group headquarters' },
     { src: boardroomImage, alt: 'Orvantis boardroom' },
-    { src: officeImage, alt: 'Orvantis office' },
     { src: serviceImage, alt: 'Orvantis client service team' },
   ],
   projects: [
     { src: projectsImage, alt: 'Orvantis project team reviewing financial performance' },
-    { src: serviceImage, alt: 'Orvantis client service team' },
+    { src: officeImage, alt: 'Orvantis team working in the office' },
   ],
 };
 
@@ -184,7 +187,8 @@ export default function LandingPage() {
   const [showRegionDialog, setShowRegionDialog] = useState(false);
   const [regionLabel, setRegionLabel] = useState(() => {
     try {
-      return localStorage.getItem('oreg') || 'Global';
+      const savedRegion = localStorage.getItem('oreg');
+      return REGIONS.some(region => region.title === savedRegion) ? savedRegion : 'Global';
     } catch {
       return 'Global';
     }
@@ -200,6 +204,8 @@ export default function LandingPage() {
   const [formStatus, setFormStatus] = useState({});
   const [enquiryDepartment, setEnquiryDepartment] = useState('');
   const [investorType, setInvestorType] = useState('');
+  const [registrationRegion, setRegistrationRegion] = useState('');
+  const [registrationCountry, setRegistrationCountry] = useState('');
 
   useEffect(() => onAuthStateChanged(auth, (user) => {
     setCurrentUser(user ? { ...user } : null);
@@ -367,7 +373,7 @@ export default function LandingPage() {
       <LandingViews
         activeView={activeView}
         C={C}
-        heroImage={heroBuilding}
+        heroImage={boardroomImage}
         siteImages={SITE_IMAGES}
         DIV={DIV}
         WHO={WHO}
@@ -375,6 +381,7 @@ export default function LandingPage() {
         FAQ={FAQ}
         CLIENTS={CLIENTS}
         REGIONS={REGIONS}
+        COUNTRIES_BY_REGION={COUNTRIES_BY_REGION}
         LEADERS={LEADERS}
         ICONS={ICONS}
         ICON_ORDER={ICON_ORDER}
@@ -389,6 +396,10 @@ export default function LandingPage() {
         setEnquiryDepartment={setEnquiryDepartment}
         investorType={investorType}
         setInvestorType={setInvestorType}
+        registrationRegion={registrationRegion}
+        setRegistrationRegion={setRegistrationRegion}
+        registrationCountry={registrationCountry}
+        setRegistrationCountry={setRegistrationCountry}
         onAccountCreated={(user) => setCurrentUser({ ...user })}
         formStatus={formStatus}
         submitForm={submitForm}

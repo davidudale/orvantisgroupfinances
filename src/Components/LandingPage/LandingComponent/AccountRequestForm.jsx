@@ -29,8 +29,8 @@ function getAuthError(error) {
   }
 }
 
-export default function AccountRequestForm({ WHO, investorType, setInvestorType, contactEmail, onAccountCreated }) {
-  const [fields, setFields] = useState({ name: '', email: '', organization: '', password: '', confirmPassword: '', consent: false });
+export default function AccountRequestForm({ contactEmail, onAccountCreated }) {
+  const [fields, setFields] = useState({ name: '', email: '', password: '', confirmPassword: '', consent: false });
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('');
   const [statusType, setStatusType] = useState('success');
@@ -50,7 +50,6 @@ export default function AccountRequestForm({ WHO, investorType, setInvestorType,
 
     if (cleanName.length < 2) nextErrors.name = 'Enter your full name.';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) nextErrors.email = 'Enter a valid email address.';
-    if (!investorType) nextErrors.investorType = 'Select an investor type.';
     PASSWORD_RULES.forEach((rule) => {
       if (!rule.test(fields.password)) nextErrors.password = 'Your password does not meet all the requirements.';
     });
@@ -97,8 +96,6 @@ export default function AccountRequestForm({ WHO, investorType, setInvestorType,
       'form-name': 'account-request',
       name: fields.name.trim(),
       email: fields.email.trim(),
-      organization: fields.organization.trim(),
-      investor_type: investorType,
       consent: 'on',
     });
 
@@ -112,15 +109,17 @@ export default function AccountRequestForm({ WHO, investorType, setInvestorType,
       if (!response.ok) throw new Error('Request form submission failed');
       setStatusType(verificationSent ? 'success' : 'warning');
       setStatus(`Your account has been created. ${verificationSent ? 'A verification link has been sent to your email.' : `We could not send a verification email; please contact ${contactEmail} before signing in.`} Your account request has been sent to our team.`);
-      setFields({ name: '', email: '', organization: '', password: '', confirmPassword: '', consent: false });
-      setInvestorType('');
+      setFields({ name: '', email: '', password: '', confirmPassword: '', consent: false });
     } catch {
       setStatusType('warning');
-      setStatus(`Your Firebase account was created${verificationSent ? ' and a verification link was sent' : ''}, but we could not send your account request to the team. Please contact ${contactEmail} and include your name, email, organization, and investor type. Your password was not sent.`);
+      setStatus(`Your Firebase account was created${verificationSent ? ' and a verification link was sent' : ''}, but we could not send your account request to the team. Please contact ${contactEmail} and include your name and email. Your password was not sent.`);
       setFields((current) => ({ ...current, password: '', confirmPassword: '' }));
     } finally {
       setBusy(false);
     }
+
+    // Firebase account creation succeeded; open the authenticated client portal.
+    window.location.hash = '#clientmain';
   };
 
   return (
@@ -137,18 +136,7 @@ export default function AccountRequestForm({ WHO, investorType, setInvestorType,
         <input id="account-email" name="email" type="email" autoComplete="email" inputMode="email" maxLength={254} value={fields.email} onChange={updateField} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'account-email-error' : undefined} />
         {errors.email && <span className="field-error" id="account-email-error">{errors.email}</span>}
       </div>
-      <div className="f">
-        <label htmlFor="account-organization">Organization <span className="optional-label">(optional)</span></label>
-        <input id="account-organization" name="organization" type="text" autoComplete="organization" maxLength={120} value={fields.organization} onChange={updateField} />
-      </div>
-      <div className="f">
-        <label htmlFor="account-investor-type">Investor type</label>
-        <select id="account-investor-type" name="investor_type" value={investorType} onChange={(event) => { setInvestorType(event.target.value); setErrors((current) => ({ ...current, investorType: '' })); }} aria-invalid={Boolean(errors.investorType)} aria-describedby={errors.investorType ? 'account-investor-error' : undefined}>
-          <option value="">Select an investor type</option>
-          {WHO.map((item) => <option key={item.id} value={item.investorType}>{item.title}</option>)}
-        </select>
-        {errors.investorType && <span className="field-error" id="account-investor-error">{errors.investorType}</span>}
-      </div>
+     
       <div className="f">
         <label htmlFor="account-password">Create password</label>
         <input id="account-password" name="password" type="password" autoComplete="new-password" maxLength={128} value={fields.password} onChange={updateField} aria-invalid={Boolean(errors.password)} aria-describedby="password-requirements" />
@@ -174,7 +162,7 @@ export default function AccountRequestForm({ WHO, investorType, setInvestorType,
       <button className="btn login-submit" type="submit" disabled={busy}>
         {busy ? 'Creating account…' : 'Create account and submit request'}
       </button>
-      <p className="login-security-note">Your password is used only by Firebase Authentication. It is never included in the account request sent to Orvantis.</p>
+      {/*<p className="login-security-note">Your password is used only by Firebase Authentication. It is never included in the account request sent to Orvantis.</p>*/}
     </form>
   );
 }

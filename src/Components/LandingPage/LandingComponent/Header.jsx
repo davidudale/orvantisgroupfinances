@@ -74,7 +74,7 @@ authActionError,
       ) : (
         <>
           <a className="login-link" href="#login" onClick={(event) => { event.preventDefault(); go('login'); }}>Login</a>
-          <a className="register-link" href="#register" onClick={(event) => { event.preventDefault(); go('register'); }}>REGISTER</a>
+          <a className="register-link" href="#login" onClick={(event) => { event.preventDefault(); go('login'); }}>Register Now</a>
         </>
       )}
       {authActionError && <span className="auth-action-error" role="alert">{authActionError}</span>}

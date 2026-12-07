@@ -19,6 +19,7 @@ const EMPTY_DRAFT = {
   address: '',
   phone: '',
   email: '',
+  occupation: '',
   loanType: '',
   amount: '',
   currency: 'USD',
@@ -26,7 +27,7 @@ const EMPTY_DRAFT = {
   termMonths: '',
 };
 
-const LOAN_TYPES = ['Humanitarian Aid', 'Business Loan'];
+const LOAN_TYPES = ['Humanitarian Loan', 'Business Loan'];
 const CURRENCIES = ['USD', 'NGN', 'GBP', 'EUR'];
 const MAX_ID_SIZE = 5 * 1024 * 1024;
 const ALLOWED_ID_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
@@ -179,6 +180,7 @@ export default function LoanApplications({ user }) {
       address: application.address || '',
       phone: application.phone || '',
       email: application.email || user.email || '',
+      occupation: application.occupation || '',
       loanType: application.loanType || '',
       amount: String(application.amount ?? ''),
       currency: application.currency || 'USD',
@@ -201,6 +203,7 @@ export default function LoanApplications({ user }) {
     if (draft.address.trim().length < 5 || draft.address.trim().length > 300) nextErrors.address = 'Enter a valid address (5–300 characters).';
     if (!/^\+?[0-9 ()-]{7,22}$/.test(draft.phone.trim()) || phoneDigits < 7) nextErrors.phone = 'Enter a valid phone number with at least 7 digits.';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(draft.email.trim())) nextErrors.email = 'Enter a valid email address.';
+    if (draft.occupation.trim().length < 2 || draft.occupation.trim().length > 100) nextErrors.occupation = 'Enter your occupation.';
     if (!LOAN_TYPES.includes(draft.loanType)) nextErrors.loanType = 'Choose a loan type.';
     if (!Number.isFinite(amount) || amount <= 0 || amount > 1000000000000) nextErrors.amount = 'Enter an amount greater than zero.';
     if (!CURRENCIES.includes(draft.currency)) nextErrors.currency = 'Choose a supported currency.';
@@ -225,6 +228,7 @@ export default function LoanApplications({ user }) {
       address: draft.address.trim(),
       phone: draft.phone.trim(),
       email: draft.email.trim(),
+      occupation: draft.occupation.trim(),
       loanType: draft.loanType,
       amount: Number(draft.amount),
       currency: draft.currency,
@@ -381,6 +385,16 @@ export default function LoanApplications({ user }) {
                 <label htmlFor="loan-applicant-address">Residential or business address</label>
                 <input id="loan-applicant-address" name="address" type="text" autoComplete="street-address" maxLength="300" value={draft.address} onChange={updateDraft} aria-invalid={Boolean(fieldErrors.address)} />
                 {fieldErrors.address && <span className="field-error">{fieldErrors.address}</span>}
+              </div>
+              <div className="f">
+                <label htmlFor="loan-applicant-occupation">Occupation</label>
+                <input id="loan-applicant-occupation" name="occupation" type="text" autoComplete="organization-title" maxLength="100" value={draft.occupation} onChange={updateDraft} aria-invalid={Boolean(fieldErrors.occupation)} />
+                {fieldErrors.occupation && <span className="field-error">{fieldErrors.occupation}</span>}
+              </div>
+              <div className="f">
+                <label htmlFor="loan-application-status">Status</label>
+                <input id="loan-application-status" type="text" value={editingId ? (applications.find((application) => application.id === editingId)?.status || 'Pending') : 'Pending'} readOnly aria-readonly="true" />
+                <span className="loan-character-count">Status is updated by the Orvantis team.</span>
               </div>
               <div className="f loan-purpose-field">
                 <label htmlFor="loan-identity-file">Upload ID <span className="optional-label">(optional; JPG, PNG, WebP, or PDF up to 5 MB)</span></label>

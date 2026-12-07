@@ -57,7 +57,7 @@ export default function AdminLogin({ user, adminCheckReady, adminAccess }) {
       <a className="admin-login-brand" href="#home">ORVANTIS <span>ADMIN ACCESS</span></a>
       <section className="admin-login-card" aria-labelledby="admin-login-title">
         <span className="client-page-kicker">Restricted area</span>
-        <h3 id="admin-login-title" className='adminName'>Admin sign in</h3>
+        <h1 id="admin-login-title">Admin sign in</h1>
         <p>Sign in with an account authorized for the administrator portal.</p>
         <form className="admin-login-form" onSubmit={handleSubmit}>
           <label htmlFor="admin-email">Email address</label>
