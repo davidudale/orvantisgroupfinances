@@ -8,6 +8,7 @@ import {
   signOut,
 } from 'firebase/auth';
 import { auth } from '../../Auth/firebase.js';
+import PasswordInput from '../../Basics/PasswordInput.jsx';
 
 function authErrorMessage(error) {
   switch (error?.code) {
@@ -133,10 +134,9 @@ export default function ClientLogin({ children }) {
               </div>
               <div className="f">
                 <label htmlFor="client-login-password">Password</label>
-                <input
+                <PasswordInput
                   id="client-login-password"
                   name="password"
-                  type="password"
                   autoComplete="current-password"
                   required
                   value={password}

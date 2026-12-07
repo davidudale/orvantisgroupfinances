@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { browserLocalPersistence, createUserWithEmailAndPassword, sendEmailVerification, setPersistence, updateProfile } from 'firebase/auth';
-import { auth } from '../../Auth/firebase.js';
+import { doc, serverTimestamp, setDoc } from 'firebase/firestore';
+import { auth, db } from '../../Auth/firebase.js';
+import PasswordInput from '../../Basics/PasswordInput.jsx';
 
 const PASSWORD_RULES = [
   { label: 'At least 8 characters', test: (value) => value.length >= 8 },
@@ -82,6 +84,20 @@ export default function AccountRequestForm({ contactEmail, onAccountCreated }) {
     } catch {
       // A display name is helpful but does not affect whether the account was created.
     }
+
+    let profileSaved = true;
+    try {
+      await setDoc(doc(db, 'users', userCredential.user.uid), {
+        uid: userCredential.user.uid,
+        fullName: fields.name.trim(),
+        email: fields.email.trim().toLowerCase(),
+        role: 'client',
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      }, { merge: true });
+    } catch {
+      profileSaved = false;
+    }
     onAccountCreated?.(userCredential.user);
 
     let verificationSent = true;
@@ -107,12 +123,12 @@ export default function AccountRequestForm({ contactEmail, onAccountCreated }) {
       });
 
       if (!response.ok) throw new Error('Request form submission failed');
-      setStatusType(verificationSent ? 'success' : 'warning');
-      setStatus(`Your account has been created. ${verificationSent ? 'A verification link has been sent to your email.' : `We could not send a verification email; please contact ${contactEmail} before signing in.`} Your account request has been sent to our team.`);
+      setStatusType(verificationSent && profileSaved ? 'success' : 'warning');
+      setStatus(`Your account has been created. ${verificationSent ? 'A verification link has been sent to your email.' : `We could not send a verification email; please contact ${contactEmail} before signing in.`} ${profileSaved ? 'Your Firestore profile and account request have been saved.' : `We could not save your profile to Firestore; please contact ${contactEmail}.`}`);
       setFields({ name: '', email: '', password: '', confirmPassword: '', consent: false });
     } catch {
       setStatusType('warning');
-      setStatus(`Your Firebase account was created${verificationSent ? ' and a verification link was sent' : ''}, but we could not send your account request to the team. Please contact ${contactEmail} and include your name and email. Your password was not sent.`);
+      setStatus(`Your Firebase account was created${verificationSent ? ' and a verification link was sent' : ''}, but we could not send your account request to the team. ${profileSaved ? '' : 'The Firestore profile could not be saved. '}Please contact ${contactEmail} and include your name and email. Your password was not sent.`);
       setFields((current) => ({ ...current, password: '', confirmPassword: '' }));
     } finally {
       setBusy(false);
@@ -139,7 +155,7 @@ export default function AccountRequestForm({ contactEmail, onAccountCreated }) {
      
       <div className="f">
         <label htmlFor="account-password">Create password</label>
-        <input id="account-password" name="password" type="password" autoComplete="new-password" maxLength={128} value={fields.password} onChange={updateField} aria-invalid={Boolean(errors.password)} aria-describedby="password-requirements" />
+        <PasswordInput id="account-password" name="password" autoComplete="new-password" maxLength={128} value={fields.password} onChange={updateField} aria-invalid={Boolean(errors.password)} aria-describedby="password-requirements" />
         <ul className="password-requirements" id="password-requirements" aria-live="polite">
           {PASSWORD_RULES.map((rule) => <li key={rule.label} className={rule.test(fields.password) ? 'requirement-met' : ''}>{rule.label}</li>)}
         </ul>
@@ -147,7 +163,7 @@ export default function AccountRequestForm({ contactEmail, onAccountCreated }) {
       </div>
       <div className="f">
         <label htmlFor="account-confirm-password">Confirm password</label>
-        <input id="account-confirm-password" name="confirmPassword" type="password" autoComplete="new-password" maxLength={128} value={fields.confirmPassword} onChange={updateField} aria-invalid={Boolean(errors.confirmPassword)} aria-describedby={errors.confirmPassword ? 'account-confirm-error' : undefined} />
+        <PasswordInput id="account-confirm-password" name="confirmPassword" autoComplete="new-password" maxLength={128} value={fields.confirmPassword} onChange={updateField} aria-invalid={Boolean(errors.confirmPassword)} aria-describedby={errors.confirmPassword ? 'account-confirm-error' : undefined} />
         {errors.confirmPassword && <span className="field-error" id="account-confirm-error">{errors.confirmPassword}</span>}
       </div>
       <div className="f">

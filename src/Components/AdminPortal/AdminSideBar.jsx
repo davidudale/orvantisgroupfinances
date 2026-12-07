@@ -1,6 +1,7 @@
 const ADMIN_SECTIONS = [
   { id: 'overview', label: 'Overview' },
   { id: 'loans', label: 'Loan applications' },
+  { id: 'users', label: 'User management' },
   { id: 'profile', label: 'Admin profile' },
   { id: 'security', label: 'Security' },
 ]
@@ -14,6 +15,9 @@ function SectionIcon({ name }) {
   }
   if (name === 'loans') {
     return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h9l5 5V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3.5Z" /><path d="M14 3.5v5h5M8 13h8M8 16.5h8" /></svg>
+  }
+  if (name === 'users') {
+    return <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.25" /><path d="M2.75 20c.5-3.2 2.6-5 6.25-5s5.75 1.8 6.25 5M16 5.25a3.25 3.25 0 0 1 0 6.25M17 15c2.4.5 3.75 2.15 4.25 5" /></svg>
   }
   return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5.5c0 4.4-2.7 7.6-7 9.5-4.3-1.9-7-5.1-7-9.5V6l7-3Z" /><path d="m9 12 2 2 4-4" /></svg>
 }

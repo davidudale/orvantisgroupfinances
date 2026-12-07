@@ -128,10 +128,45 @@ export default function LandingViews({
         <section className="mist">
           <div className="wrap">
             <span className="eyebrow">Who We Serve</span>
-            <h2>Solutions for Every Investor Type</h2>
-            <div className="divs" id="homeWho">
-              {WHO.map(divCard)}
+            <h2>Built Around the People We Serve</h2>
+            <div className="home-client-grid" id="homeWho">
+              {CLIENTS.map((client) => (
+                <article className="home-client-card" key={client.title}>
+                  <img src={client.image} alt={client.imageAlt} loading="lazy" />
+                  <div className="home-client-card-copy">
+                    <h3>{client.title}</h3>
+                    <p>{client.blurb}</p>
+                  </div>
+                </article>
+              ))}
             </div>
+          </div>
+        </section>
+        <section className="home-engagement-section">
+          <div className="wrap">
+            <div className="home-engagement-heading">
+              <div>
+                <span className="eyebrow">How We Engage</span>
+                <h2>Thoughtful work. Lasting partnerships.</h2>
+              </div>
+              <p>We bring together careful analysis, practical advice and responsive service to help clients and partners move forward with clarity.</p>
+            </div>
+            <div className="home-engagement-grid">
+              {[
+                { title: 'Strategy & planning', description: 'We work with clients to understand their objectives and shape a considered path forward.', image: siteImages.projects[0] },
+                { title: 'Investment collaboration', description: 'We assess opportunities with disciplined research, risk awareness and a long-term view.', image: siteImages.about[1] },
+                { title: 'Responsive client support', description: 'We aim to make complex financial discussions clearer through direct communication and ongoing support.', image: siteImages.about[2] },
+              ].map((engagement) => (
+                <article className="home-engagement-card" key={engagement.title}>
+                  <img src={engagement.image.src} alt={engagement.image.alt} loading="lazy" />
+                  <div>
+                    <h3>{engagement.title}</h3>
+                    <p>{engagement.description}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <a className="home-engagement-link" href="#clients" onClick={(event) => { event.preventDefault(); go('clients'); }}>Clients &amp; engagements <span aria-hidden="true">→</span></a>
           </div>
         </section>
         <section className="stats-section" aria-label="Orvantis at a glance">

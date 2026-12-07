@@ -70,7 +70,7 @@ const ClientMain = ({ user, onSignOut }) => {
 
   return (
     <main className="client-portal">
-      <ClientHeader user={user} signingOut={signingOut} onSignOut={handleSignOut} />
+      <ClientHeader user={user} activeSection={activeSection} signingOut={signingOut} onSignOut={handleSignOut} />
       <div className="client-portal-layout">
         <ClientSidebar activeSection={activeSection} onNavigate={setActiveSection} />
         <section className="client-portal-content" aria-live="polite">

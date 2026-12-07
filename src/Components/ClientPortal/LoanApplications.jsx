@@ -377,7 +377,7 @@ export default function LoanApplications({ user }) {
                 {fieldErrors.email && <span className="field-error">{fieldErrors.email}</span>}
               </div>
               <div className="f">
-                <label htmlFor="loan-applicant-phone">Phone number</label>
+                <label htmlFor="loan-applicant-phone">Contact</label>
                 <input id="loan-applicant-phone" name="phone" type="tel" autoComplete="tel" inputMode="tel" maxLength="22" value={draft.phone} onChange={updateDraft} aria-invalid={Boolean(fieldErrors.phone)} />
                 {fieldErrors.phone && <span className="field-error">{fieldErrors.phone}</span>}
               </div>

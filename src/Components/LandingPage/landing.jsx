@@ -39,9 +39,6 @@ const C = {
     ['Date to be added', 'Growth across regions', 'Add the branches and partnerships established across Europe, Asia, the Middle East, Canada and the United States.'],
   ],
   engagements: [
-    ['Engagement title to be added', 'Sector | Region', 'A short description of the engagement and its outcome.'],
-    ['Engagement title to be added', 'Sector | Region', 'A short description of the engagement and its outcome.'],
-    ['Engagement title to be added', 'Sector | Region', 'A short description of the engagement and its outcome.'],
   ],
 };
 
@@ -102,10 +99,10 @@ const LEADERS = [
 ];
 
 const CLIENTS = [
-  { title: 'Institutional Investors', blurb: 'Pension funds, insurers, sovereign entities, and endowments.' },
-  { title: 'Corporate Clients', blurb: 'Listed and private businesses across sectors and geographies.' },
-  { title: 'Private Clients', blurb: 'High-net-worth individuals and family offices.' },
-  { title: 'Partners', blurb: 'Co-investors, intermediaries, and technology providers.' },
+  { title: 'Institutional Investors', blurb: 'Pension funds, insurers, foundations and endowments seeking disciplined strategies, careful risk oversight and clear reporting.', image: boardroomImage, imageAlt: 'Business leaders meeting in a modern boardroom' },
+  { title: 'Corporate Clients', blurb: 'Established companies and growing businesses looking for financing, financial advice and long-term investment partners.', image: officeImage, imageAlt: 'Professionals working in a modern office' },
+  { title: 'Private Clients', blurb: 'Individuals, families and professionals seeking thoughtful planning and wealth solutions shaped around their goals.', image: serviceImage, imageAlt: 'Client service team supporting customers in an office' },
+  { title: 'Strategic Partners', blurb: 'Co-investors, intermediaries and organizations exploring responsible opportunities to work together.', image: projectsImage, imageAlt: 'Team reviewing project and financial information together' },
 ];
 
 const REGIONS = [

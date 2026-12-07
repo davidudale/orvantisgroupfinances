@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { signInWithEmailAndPassword, signOut } from 'firebase/auth'
 import { doc, getDoc } from 'firebase/firestore'
 import { auth, db } from '../Auth/firebase.js'
+import PasswordInput from '../Basics/PasswordInput.jsx'
 
 const ADMIN_EMAIL = 'egomajoy0@gmail.com'
 
@@ -63,7 +64,7 @@ export default function AdminLogin({ user, adminCheckReady, adminAccess }) {
           <label htmlFor="admin-email">Email address</label>
           <input id="admin-email" type="email" autoComplete="username" required value={email} onChange={(event) => setEmail(event.target.value)} />
           <label htmlFor="admin-password">Password</label>
-          <input id="admin-password" type="password" autoComplete="current-password" required value={password} onChange={(event) => setPassword(event.target.value)} />
+          <PasswordInput id="admin-password" autoComplete="current-password" required value={password} onChange={(event) => setPassword(event.target.value)} />
           {error && <p className="login-message login-error" role="alert">{error}</p>}
           <button className="btn" type="submit" disabled={busy}>{busy ? 'Signing in…' : 'Sign in to admin portal'}</button>
         </form>

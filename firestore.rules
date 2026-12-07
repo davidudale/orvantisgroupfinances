@@ -73,6 +73,37 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
+    match /userProfiles/{profileId} {
+      allow read, create, update, delete: if isAdmin();
+    }
+
+    match /users/{userId} {
+      allow read: if ownsUser(userId) || isAdmin();
+      allow create: if (
+          ownsUser(userId)
+          && request.resource.data.keys().hasAll(['uid', 'fullName', 'email', 'role', 'createdAt', 'updatedAt'])
+          && request.resource.data.keys().hasOnly(['uid', 'fullName', 'email', 'role', 'createdAt', 'updatedAt'])
+          && request.resource.data.uid == userId
+          && request.resource.data.fullName is string
+          && request.resource.data.fullName.size() >= 2
+          && request.resource.data.fullName.size() <= 100
+          && request.resource.data.email == request.auth.token.email
+          && request.resource.data.role == 'client'
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.updatedAt == request.time
+        ) || isAdmin();
+      allow update: if (
+          ownsUser(userId)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['fullName', 'updatedAt'])
+          && request.resource.data.uid == resource.data.uid
+          && request.resource.data.email == resource.data.email
+          && request.resource.data.role == resource.data.role
+          && request.resource.data.createdAt == resource.data.createdAt
+          && request.resource.data.updatedAt == request.time
+        ) || isAdmin();
+      allow delete: if isAdmin();
+    }
+
     match /loanApplications/{applicationId} {
       allow read: if ownsUser(resource.data.userId) || isAdmin();
 

@@ -2,6 +2,8 @@ import { useState } from 'react'
 import AdminSideBar from './AdminSideBar.jsx'
 import AdminLoanApplications from './AdminLoanApplications.jsx'
 import AdminOverview from './AdminOverview.jsx'
+import AdminUsers from './AdminUsers.jsx'
+import AdminHeader from './AdminHeader.jsx'
 
 export default function AdminMain({ user, onSignOut }) {
   const [activeSection, setActiveSection] = useState('overview')
@@ -9,6 +11,7 @@ export default function AdminMain({ user, onSignOut }) {
   const renderSection = () => {
     if (activeSection === 'overview') return <AdminOverview onViewApplications={() => setActiveSection('loans')} />
     if (activeSection === 'loans') return <AdminLoanApplications />
+    if (activeSection === 'users') return <AdminUsers />
 
     if (activeSection === 'profile') {
       return (
@@ -55,13 +58,7 @@ export default function AdminMain({ user, onSignOut }) {
 
   return (
     <main className="admin-portal">
-      <header className="admin-portal-header">
-        <a className="admin-portal-brand" href="#home">ORVANTIS <span>ADMIN PORTAL</span></a>
-        <div className="admin-portal-account">
-          <span>{user.displayName || user.email}</span>
-          <button type="button" className="logout-button" onClick={onSignOut}>Log out</button>
-        </div>
-      </header>
+      <AdminHeader user={user} activeSection={activeSection} onSignOut={onSignOut} />
       <div className="admin-portal-layout">
         <AdminSideBar activeSection={activeSection} onNavigate={setActiveSection} />
         <section className="admin-portal-content" aria-live="polite" aria-labelledby="admin-title">

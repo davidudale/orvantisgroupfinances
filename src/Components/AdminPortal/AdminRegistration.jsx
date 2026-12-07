@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { createUserWithEmailAndPassword, reload, sendEmailVerification, updateProfile } from 'firebase/auth'
 import { doc, getDoc, serverTimestamp, setDoc } from 'firebase/firestore'
 import { auth, db } from '../Auth/firebase.js'
+import PasswordInput from '../Basics/PasswordInput.jsx'
 
 const ADMIN_EMAIL = 'egomajoy0@gmail.com'
 
@@ -43,6 +44,13 @@ export default function AdminRegistration({ user }) {
     } else if (existing.data().active !== true) {
       throw new Error('An inactive admin record already exists. Contact the project administrator.')
     }
+    await setDoc(doc(db, 'users', account.uid), {
+      uid: account.uid,
+      fullName: account.displayName || 'Administrator',
+      email: ADMIN_EMAIL,
+      role: 'admin',
+      updatedAt: serverTimestamp(),
+    }, { merge: true })
     await account.getIdToken(true)
     setActivated(true)
     setMessage('Administrator privileges are active. You can now open the admin portal.')
@@ -69,6 +77,14 @@ export default function AdminRegistration({ user }) {
         if (name.trim()) {
           try { await updateProfile(credential.user, { displayName: name.trim() }) } catch { /* Name is optional profile metadata. */ }
         }
+        await setDoc(doc(db, 'users', credential.user.uid), {
+          uid: credential.user.uid,
+          fullName: name.trim() || credential.user.displayName || 'Administrator',
+          email: ADMIN_EMAIL,
+          role: 'client',
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp(),
+        }, { merge: true })
         await sendEmailVerification(credential.user)
         setMessage(`A verification email was sent to ${ADMIN_EMAIL}. Verify it, then return to this page to activate administrator access.`)
       }
@@ -127,9 +143,9 @@ export default function AdminRegistration({ user }) {
               <label htmlFor="admin-register-email">Admin email address</label>
               <input id="admin-register-email" type="email" value={ADMIN_EMAIL} readOnly />
               <label htmlFor="admin-register-password">Password</label>
-              <input id="admin-register-password" type="password" autoComplete="new-password" required minLength="6" value={password} onChange={(event) => setPassword(event.target.value)} />
+              <PasswordInput id="admin-register-password" autoComplete="new-password" required minLength="6" value={password} onChange={(event) => setPassword(event.target.value)} />
               <label htmlFor="admin-register-confirm">Confirm password</label>
-              <input id="admin-register-confirm" type="password" autoComplete="new-password" required minLength="6" value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} />
+              <PasswordInput id="admin-register-confirm" autoComplete="new-password" required minLength="6" value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} />
               {error && <p className="login-message login-error" role="alert">{error}</p>}
               {message && <p className="login-message login-notice" role="status">{message}</p>}
               <button className="btn" type="submit" disabled={busy}>{busy ? 'Creating account…' : 'Create admin account'}</button>
