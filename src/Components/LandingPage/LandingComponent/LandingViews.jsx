@@ -320,12 +320,12 @@ export default function LandingViews({
           </div>
         </div>
         <section>
-          <div className="wrap split">
-            <div>
+          <div className="wrap split about-intro-grid">
+            <div className="about-intro-heading">
               <span className="eyebrow">Who We Are</span>
               <h2>Driven by Integrity. Built for the Long Term.</h2>
             </div>
-            <div>
+            <div className="about-intro-copy">
               <p id="aboutP">{C.aboutP}</p>
             </div>
           </div>
@@ -1186,7 +1186,7 @@ export default function LandingViews({
               </div>
             </div>
           </section>
-          <section className="mist">
+          <section className={`mist ${division.id === "loans" ? "loan-capabilities" : division.id === "private-equity" ? "private-equity-capabilities" : ""}`}>
             <div className="wrap">
               <span className="eyebrow">Capabilities</span>
               <h2>What we offer</h2>

@@ -28,7 +28,7 @@ const EMPTY_DRAFT = {
 };
 
 const LOAN_TYPES = ['Humanitarian Loan', 'Business Loan'];
-const CURRENCIES = ['USD', 'NGN', 'GBP', 'EUR'];
+const CURRENCIES = ['USD',  'GBP', 'EUR'];
 const MAX_ID_SIZE = 5 * 1024 * 1024;
 const ALLOWED_ID_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
 
@@ -462,7 +462,7 @@ export default function LoanApplications({ user }) {
               <th scope="col">Term</th>
               <th scope="col">Date submitted</th>
               <th scope="col">Status</th>
-              <th scope="col">ID</th>
+              {/*<th scope="col">ID</th>*/}
               <th scope="col"><span className="sr-only">Actions</span></th>
             </tr>
           </thead>
@@ -479,7 +479,7 @@ export default function LoanApplications({ user }) {
                 <td data-label="Term">{application.termMonths} months</td>
                 <td data-label="Date submitted">{formatDate(application.createdAt)}</td>
                 <td data-label="Status"><span className={`loan-status ${application.status === 'Pending' ? 'pending' : 'reviewed'}`}>{application.status || 'Pending'}</span></td>
-                <td data-label="ID">{application.idDocumentPath ? <button type="button" className="loan-row-button" onClick={() => downloadIdentity(application)} disabled={downloadingId === application.id}>{downloadingId === application.id ? 'Loading…' : 'Download'}</button> : '—'}</td>
+               {/* <td data-label="ID">{application.idDocumentPath ? <button type="button" className="loan-row-button" onClick={() => downloadIdentity(application)} disabled={downloadingId === application.id}>{downloadingId === application.id ? 'Loading…' : 'Download'}</button> : '—'}</td>*/}
                 <td data-label="Actions" className="loan-row-actions">
                   {application.status === 'Pending' ? (
                     <>
