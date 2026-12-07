@@ -108,7 +108,10 @@ export default function ClientLogin({ children }) {
           ) : user ? (
             <div className="login-authenticated">
               <p className="login-user-email">{user.email}</p>
-              <p className="login-portal-note">Client portal features will appear here as they become available.</p>
+              <p className="login-portal-note">Your Orvantis client portal is ready.</p>
+              <button className="btn" type="button" onClick={() => { window.location.hash = '#clientmain'; }}>
+                Open Portal
+              </button>
               <button className="btn" type="button" onClick={handleSignOut} disabled={busy}>
                 {busy ? 'Signing out…' : 'Sign out'}
               </button>
