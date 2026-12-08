@@ -1,6 +1,7 @@
 export default function Header({
   MAIN_NAV,
   NAV_CHILD_LABELS,
+  NAV_NESTED_CHILDREN = {},
   activeView,
   go,
   showMobileMenu,
@@ -15,12 +16,13 @@ authActionError,
   const renderNavItems = () => MAIN_NAV.map((item) => {
     const childItems = (item.dropdown || item.sub || []).filter((id) => id !== item.id);
     const hasDropdown = childItems.length > 0;
+    const activeNestedChild = childItems.some((id) => NAV_NESTED_CHILDREN[id]?.some((nestedItem) => nestedItem.id === activeView));
 
     return (
       <li className={hasDropdown ? 'has-dropdown' : undefined} key={item.id}>
         <a
           href={`#${item.id}`}
-          aria-current={item.id === activeView || item.sub?.includes(activeView) || item.dropdown?.includes(activeView) || (item.id === 'who-we-serve' && activeView.startsWith('who-')) ? 'page' : undefined}
+          aria-current={item.id === activeView || item.sub?.includes(activeView) || item.dropdown?.includes(activeView) || activeNestedChild || (item.id === 'who-we-serve' && activeView.startsWith('who-')) ? 'page' : undefined}
           aria-haspopup={hasDropdown ? 'true' : undefined}
           onClick={(event) => {
             event.preventDefault();
@@ -33,17 +35,37 @@ authActionError,
         {hasDropdown && (
           <ul className="nav-dropdown">
             {childItems.map((id) => (
-              <li key={id}>
+              <li className={NAV_NESTED_CHILDREN[id]?.length ? 'nav-dropdown-has-submenu' : undefined} key={id}>
                 <a
                   href={`#${id}`}
-                  aria-current={activeView === id ? 'page' : undefined}
+                  aria-current={activeView === id || NAV_NESTED_CHILDREN[id]?.some((nestedItem) => nestedItem.id === activeView) ? 'page' : undefined}
+                  aria-haspopup={NAV_NESTED_CHILDREN[id]?.length ? 'true' : undefined}
                   onClick={(event) => {
                     event.preventDefault();
                     go(id);
                   }}
                 >
                   {NAV_CHILD_LABELS[id] || id}
+                  {NAV_NESTED_CHILDREN[id]?.length > 0 && <span className="submenu-chevron" aria-hidden="true">›</span>}
                 </a>
+                {NAV_NESTED_CHILDREN[id]?.length > 0 && (
+                  <ul className="nav-submenu">
+                    {NAV_NESTED_CHILDREN[id].map((nestedItem) => (
+                      <li key={nestedItem.id}>
+                        <a
+                          href={`#${nestedItem.id}`}
+                          aria-current={activeView === nestedItem.id ? 'page' : undefined}
+                          onClick={(event) => {
+                            event.preventDefault();
+                            go(nestedItem.id);
+                          }}
+                        >
+                          {nestedItem.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </li>
             ))}
           </ul>

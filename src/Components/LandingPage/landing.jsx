@@ -50,8 +50,8 @@ We aim to combine technology with experienced professionals and careful industry
 
 const DIV = [
   { id: 'loans', title: 'Loan Services', department: 'Loan Services', img: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1200&q=80', blurb: 'Responsible lending for individuals, entrepreneurs and businesses.', lead: 'Responsible lending designed to help individuals, entrepreneurs and businesses grow with confidence.', headline: 'Accessible, responsibly structured financing', overview: 'Orvantis Loan Services provides accessible, responsibly structured financing. We assess each request carefully, explain terms clearly and support clients throughout the life of a loan.', loanPrograms: [
-    ['Humanitarian Aid', 'Through our collaboration with the European Commission, the United Nations Development Programme (UNDP) and other international development organisations, we aim to support economic recovery, small-scale businesses, agricultural enterprises, poverty reduction and sustainable community development. To advance these objectives, the organising committee has allocated substantial financial resources, mobilised through international funding, investments, development loans and donations, to support eligible individuals and organisations.'],
-    ['Business Loans', 'Business loan options include working capital, investment and project finance. We also provide financing for entrepreneurs and personal needs.'],
+    ['humanitarian-loan', 'Humanitarian Aid', 'Through our collaboration with the European Commission, the United Nations Development Programme (UNDP) and other international development organisations, we aim to support economic recovery, small-scale businesses, agricultural enterprises, poverty reduction and sustainable community development. To advance these objectives, the organising committee has allocated substantial financial resources, mobilised through international funding, investments, development loans and donations, to support eligible individuals and organisations.'],
+    ['business-loan', 'Business Loans', 'Business loan options include working capital, investment and project finance. We also provide financing for entrepreneurs and personal needs.'],
   ], focus: ['Clear terms explained in plain language', 'Responsible lending and affordability checks', 'Fair, transparent and accountable practices'], services: [['Business Loans', 'Financing for growth, equipment and expansion.'], ['Working Capital', 'Flexible funding to support day-to-day operations.'], ['Investment & Project Finance', 'Funding structured around specific projects and assets.'], ['Entrepreneur & Personal Finance', 'Tailored financing for individuals and founders.']], steps: [['Enquire', 'Tell us what you need and why.'], ['Assessment', 'We review your request and circumstances carefully.'], ['Proposal', 'You receive clear terms in writing before any commitment.'], ['Support', 'Ongoing help throughout the life of your loan.']], served: ['Businesses and entrepreneurs', 'Individuals and families', 'Partners and intermediaries'], note: 'All lending is subject to credit assessment, approval and applicable law. Terms, rates and eligibility will be confirmed in writing. Borrow only what you can afford to repay.' },
   { id: 'asset-management', title: 'Asset Management', department: 'Investment Management', img: 'https://images.unsplash.com/photo-1590283603030-2c4f37c5e5c3?w=1200&q=80', blurb: 'Disciplined investment management and portfolio strategies for institutions, intermediaries and private clients.', lead: 'Integrated investment solutions designed to help clients pursue their long-term financial goals.', headline: 'Investment solutions built around your objectives', overview: 'Orvantis Asset Management is the group’s investment management arm, designed to deliver disciplined portfolio strategies for institutions, intermediaries and private clients.', focus: ['Diversified portfolio construction across asset classes', 'Risk-aware allocation and ongoing monitoring', 'Transparent reporting and clear communication'], services: [['Public Markets Investing', 'Diversified strategies across equities, fixed income and multi-asset portfolios, built around client objectives.'], ['Alternative Investments', 'Access to private-market opportunities that can complement traditional portfolios.'], ['Portfolio Solutions', 'Customized allocation and risk frameworks for institutions and private clients.'], ['Real Estate Investment', 'Income-focused property investment designed to diversify portfolios and build long-term value.'], ['Responsible Investing', 'Governance and risk awareness integrated into every stage of the investment process.']], steps: [['Research', 'Independent analysis of markets, sectors and individual opportunities.'], ['Construction', 'Portfolios shaped around goals, time horizon and risk tolerance.'], ['Risk Management', 'Continuous monitoring of exposures, liquidity and downside risk.'], ['Review & Reporting', 'Regular, clear reporting and reviews as objectives evolve.']], served: ['Institutional investors', 'Financial intermediaries', 'Private clients'], note: 'Capital is at risk. Nothing here is an offer or investment advice.' },
   { id: 'private-equity', title: 'Private Equity', department: 'Private Equity', img: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1200&q=80', blurb: 'Private-market investment and strategic business opportunities.', lead: 'Long-term private-market investing alongside management teams building lasting businesses.', headline: 'Patient capital for businesses with potential', overview: 'Orvantis Private Equity pursues private-market investments and strategic business opportunities, working alongside management teams to build lasting value.', focus: ['Selective, long-term investments', 'Active partnership with management', 'Disciplined entry and exit planning'], services: [['Growth Capital', 'Funding for established businesses with clear expansion plans.'], ['Strategic Investments', 'Partnerships that bring capital and long-term support to promising enterprises.'], ['Value Creation', 'Operational and strategic guidance to strengthen performance.']], served: ['Institutional investors', 'Founders and business owners', 'Strategic partners'], note: 'Capital is at risk.' },
@@ -137,6 +137,7 @@ const MAIN_NAV = [
 ];
 
 const UTILITY_VIEWS = ['login', 'register', 'legal'];
+const LOAN_CATEGORY_VIEWS = ['humanitarian-loan', 'business-loan'];
 const NAV_CHILD_LABELS = {
   'asset-management': 'Asset Management',
   'private-equity': 'Private Equity',
@@ -149,8 +150,14 @@ const NAV_CHILD_LABELS = {
   clients: 'Clients & Engagements',
   locations: 'Locations',
 };
+const NAV_NESTED_CHILDREN = {
+  loans: [
+    { id: 'humanitarian-loan', label: 'Humanitarian Loan' },
+    { id: 'business-loan', label: 'Business Loan' },
+  ],
+};
 
-const isValidView = (id) => MAIN_NAV.some((item) => item.id === id || item.sub?.includes(id)) || DIV.some((item) => item.id === id) || WHO.some((item) => `who-${item.id}` === id) || UTILITY_VIEWS.includes(id);
+const isValidView = (id) => MAIN_NAV.some((item) => item.id === id || item.sub?.includes(id)) || DIV.some((item) => item.id === id) || WHO.some((item) => `who-${item.id}` === id) || UTILITY_VIEWS.includes(id) || LOAN_CATEGORY_VIEWS.includes(id);
 
 function icon(path) {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d={path} /></svg>;
@@ -367,6 +374,7 @@ export default function LandingPage() {
       <Header
         MAIN_NAV={MAIN_NAV}
         NAV_CHILD_LABELS={NAV_CHILD_LABELS}
+        NAV_NESTED_CHILDREN={NAV_NESTED_CHILDREN}
         activeView={activeView}
         go={go}
         showMobileMenu={showMobileMenu}

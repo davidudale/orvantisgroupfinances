@@ -275,6 +275,50 @@ img {
   color: #fff;
   background: #10243a;
 }
+#hd .nav-dropdown > li {
+  position: relative;
+}
+#hd .nav-dropdown-has-submenu > a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.submenu-chevron {
+  color: #8fa3c4;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+.nav-submenu {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 100%;
+  z-index: 121;
+  min-width: 230px;
+  margin: 0;
+  padding: 0.55rem 0;
+  list-style: none;
+  background: #081a2d;
+  border-top: 2px solid var(--blue);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.28);
+}
+.nav-dropdown-has-submenu:hover > .nav-submenu,
+.nav-dropdown-has-submenu:focus-within > .nav-submenu {
+  display: block;
+}
+.nav-submenu a {
+  display: block;
+  padding: 0.8rem 1rem;
+  color: #e2e8f0;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+.nav-submenu a:hover,
+.nav-submenu a:focus-visible {
+  color: #fff;
+  background: #10243a;
+}
 .header-actions {
   display: flex;
   flex: 0 0 auto;
@@ -1639,6 +1683,23 @@ dialog .pf h2 {
     padding: 0.65rem 0;
     color: #9fb1c8;
     font-size: 0.92rem;
+  }
+  #menu .nav-dropdown-has-submenu > a {
+    justify-content: space-between;
+  }
+  #menu .nav-submenu {
+    display: block;
+    position: static;
+    min-width: 0;
+    padding: 0 0 0.25rem 0.85rem;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+  #menu .nav-submenu a {
+    padding: 0.55rem 0;
+    color: #8fa3c4;
+    font-size: 0.88rem;
   }
   #menu .nav-chevron {
     display: inline;
@@ -4164,6 +4225,40 @@ body {
   font-size: 1rem;
   line-height: 1.85 !important;
 }
+.loan-category-copy {
+  margin: 0;
+  line-height: 1.85 !important;
+}
+.loan-category-focus {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.view > section .loan-category-focus li {
+  padding: 1rem 1.1rem;
+  border: 1px solid #d8e0ea;
+  border-left: 3px solid #087fe5;
+  border-radius: 8px;
+  background: #fff;
+  color: #243247 !important;
+  line-height: 1.6;
+}
+.loan-category-services .loan-category-service-number {
+  display: flex;
+  align-items: center;
+  color: #087fe5 !important;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.loan-category-cta > div > p {
+  margin: 0 0 1.25rem;
+  color: #e8edf5 !important;
+  line-height: 1.75;
+}
 .view > section.home-services .divCard,
 .view > section.home-services .divCard:hover {
   background: transparent;
@@ -4272,6 +4367,87 @@ body {
 .home-engagement-link:hover span {
   transform: translateX(4px);
 }
+.view > section.home-loan-section {
+  background: #0b172b !important;
+  color: #fff;
+}
+.view > section.home-loan-section h2 {
+  color: #fff !important;
+}
+.home-loan-intro {
+  max-width: 66ch;
+  margin: 0.75rem 0 1.75rem;
+  color: #d5deeb !important;
+}
+.home-loan-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.home-loan-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1.35rem, 3vw, 2rem);
+  border: 1px solid #34445d;
+  border-radius: 12px;
+  background: #11203a;
+}
+.home-loan-card-label {
+  margin-bottom: 0.65rem;
+  color: #8ccaff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.home-loan-card h3 {
+  margin: 0 0 0.65rem;
+  color: #fff !important;
+}
+.home-loan-card p {
+  margin: 0;
+  color: #d5deeb !important;
+  line-height: 1.8;
+}
+.home-loan-card a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: auto;
+  padding-top: 1.1rem;
+  color: #8ccaff !important;
+  font-weight: 700;
+  text-decoration: none;
+}
+.home-loan-card a span {
+  transition: transform 160ms ease;
+}
+.home-loan-card a:hover span {
+  transform: translateX(4px);
+}
+.view > section.home-company-section {
+  background: #fff !important;
+  color: #172033;
+}
+.home-company-layout {
+  align-items: start;
+}
+.home-company-layout h2 {
+  max-width: 18ch;
+  margin: 0 0 1.25rem;
+  color: #111827 !important;
+}
+.home-company-copy {
+  display: grid;
+  gap: 1rem;
+}
+.home-company-copy p {
+  margin: 0;
+  color: #334155 !important;
+  line-height: 1.85 !important;
+}
 .engagement-gallery-item {
   min-width: 0;
   margin: 0;
@@ -4297,6 +4473,12 @@ body {
   font-weight: 600;
 }
 @media (max-width: 960px) {
+  .loan-category-focus {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .home-loan-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .loan-program-grid {
     grid-template-columns: minmax(0, 1fr);
   }

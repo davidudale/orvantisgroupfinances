@@ -1,5 +1,6 @@
 import ClientLogin from "./ClientLogin.jsx";
 import AccountRequestForm from "./AccountRequestForm.jsx";
+import LoanCategoryPages from "./LoanCategoryPages.jsx";
 
 export default function LandingViews({
   activeView,
@@ -39,6 +40,8 @@ export default function LandingViews({
   go,
   onAccountCreated,
 }) {
+  const loanDivision = DIV.find((division) => division.id === 'loans');
+
   return (
     <main id="main">
       {/* HOME */}
@@ -139,6 +142,39 @@ export default function LandingViews({
                   </div>
                 </article>
               ))}
+            </div>
+          </div>
+        </section>
+        <section className="home-loan-section">
+          <div className="wrap">
+            <span className="eyebrow">Loan Services</span>
+            <h2>Explore our loan categories</h2>
+            <p className="home-loan-intro">Learn about humanitarian support and business financing, including the areas each category is intended to serve.</p>
+            <div className="home-loan-grid">
+              {(loanDivision?.loanPrograms || []).map(([id, title, description]) => (
+                <article className="home-loan-card" key={id}>
+                  <span className="home-loan-card-label">{id === 'humanitarian-loan' ? 'Humanitarian Loan' : 'Business Loan'}</span>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                  <a href={`#${id}`} onClick={(event) => { event.preventDefault(); go(id); }}>
+                    Learn more <span aria-hidden="true">→</span>
+                  </a>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+        <section className="home-company-section">
+          <div className="wrap split home-company-layout">
+            <div>
+              <span className="eyebrow">About the Company</span>
+              <h2>Driven by integrity. Built for the long term.</h2>
+              <a className="btn" href="#about" onClick={(event) => { event.preventDefault(); go('about'); }}>
+                About Orvantis
+              </a>
+            </div>
+            <div className="home-company-copy">
+              {C.aboutP.split('\n\n').map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             </div>
           </div>
         </section>
@@ -1224,8 +1260,8 @@ export default function LandingViews({
               <div className="wrap loan-programs-block">
                 <span className="eyebrow">Loan categories</span>
                 <div className="loan-program-grid">
-                  {division.loanPrograms.map(([title, description]) => (
-                    <article className="loan-program-card" key={title}>
+                  {division.loanPrograms.map(([id, title, description]) => (
+                    <article className="loan-program-card" id={id} key={id}>
                       <h3>{title}</h3>
                       <p>{description}</p>
                     </article>
@@ -1378,6 +1414,12 @@ export default function LandingViews({
           </section>
         </div>
       ))}
+      <LoanCategoryPages
+        activeView={activeView}
+        DIV={DIV}
+        setEnquiryDepartment={setEnquiryDepartment}
+        go={go}
+      />
     </main>
   );
 }
