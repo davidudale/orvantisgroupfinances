@@ -179,8 +179,8 @@ const SITE_IMAGES = {
     { src: serviceImage, alt: 'Orvantis client service team' },
   ],
   projects: [
-    { src: urbanDevelopmentImage, alt: 'Urban development model displayed with Orvantis Financial Group branding', caption: 'Urban development planning' },
-    { src: residentialDevelopmentImage, alt: 'Residential high-rise development displayed with Orvantis Financial Group branding', caption: 'Residential property development' },
+    { src: urbanDevelopmentImage, alt: 'Urban development model displayed with Orvantis Financial Group branding', caption: 'Urban development planning', objectPosition: 'center 25%' },
+    { src: residentialDevelopmentImage, alt: 'Residential high-rise development displayed with Orvantis Financial Group branding', caption: 'Residential property development', objectPosition: 'center 42%' },
     { src: projectsImage, alt: 'Project team reviewing financial performance', caption: 'Project and investment analysis' },
     { src: officeImage, alt: 'Professionals working together in a modern office', caption: 'Business collaboration' },
   ],

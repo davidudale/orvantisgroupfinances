@@ -644,7 +644,7 @@ export default function LandingViews({
             <div className="gal" id="gal2">
               {siteImages.projects.map((image) => (
                 <figure className="engagement-gallery-item" key={image.src}>
-                  <img src={image.src} alt={image.alt} loading="lazy" />
+                  <img src={image.src} alt={image.alt} loading="lazy" style={{ objectPosition: image.objectPosition || 'center' }} />
                   {image.caption && <figcaption>{image.caption}</figcaption>}
                 </figure>
               ))}
