@@ -42,7 +42,9 @@ export default function LoanCategoryPages({ activeView, DIV, setEnquiryDepartmen
                 <h2>{program?.[1] || 'Humanitarian Aid'}</h2>
               </div>
               <div>
-                <p className="loan-category-copy">{program?.[2]}</p>
+                <div className="loan-category-copy">
+                  {(program?.[2] || '').split('\n\n').map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                </div>
               </div>
             </div>
           </section>
@@ -65,7 +67,9 @@ export default function LoanCategoryPages({ activeView, DIV, setEnquiryDepartmen
                 <h2>Funding shaped around your plans</h2>
               </div>
               <div>
-                <p className="loan-category-copy">{program?.[2]}</p>
+                <div className="loan-category-copy">
+                  {(program?.[2] || '').split('\n\n').map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                </div>
                 <ul className="list">
                   {loans.focus.map((item) => <li key={item}>{item}</li>)}
                 </ul>

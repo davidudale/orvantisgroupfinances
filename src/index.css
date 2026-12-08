@@ -145,7 +145,7 @@ img {
 .btn.ghost {
   background: transparent;
   border-color: var(--line);
-  color: var(--ink);
+  color: white;
 }
 .btn.ghost:hover {
   border-color: var(--blue);
@@ -4266,6 +4266,11 @@ body {
   line-height: 1.85 !important;
 }
 .loan-category-copy {
+  display: grid;
+  gap: 1.1rem;
+  margin: 0;
+}
+.loan-category-copy p {
   margin: 0;
   line-height: 1.85 !important;
 }
@@ -4450,6 +4455,11 @@ body {
   margin: 0;
   color: #d5deeb !important;
   line-height: 1.8;
+}
+.home-loan-card-copy {
+  display: grid;
+  gap: 1rem;
+  flex: 1;
 }
 .home-loan-card a {
   display: inline-flex;

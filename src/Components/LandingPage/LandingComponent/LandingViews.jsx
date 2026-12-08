@@ -155,7 +155,9 @@ export default function LandingViews({
                 <article className="home-loan-card" key={id}>
                   <span className="home-loan-card-label">{id === 'humanitarian-loan' ? 'Humanitarian Loan' : 'Business Loan'}</span>
                   <h3>{title}</h3>
-                  <p>{description}</p>
+                  <div className="home-loan-card-copy">
+                    {description.split('\n\n').map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                  </div>
                   <a href={`#${id}`} onClick={(event) => { event.preventDefault(); go(id); }}>
                     Learn more <span aria-hidden="true">→</span>
                   </a>
@@ -358,6 +360,17 @@ export default function LandingViews({
             <div className="arts" id="arts" style={{ marginTop: 0 }}>
               {ART.map(artCard)}
             </div>
+            <article className="insight-development-feature">
+              <div>
+                <span className="eyebrow">Development Perspective</span>
+                <h2>From construction to completion</h2>
+                <p>A before-and-after visualization of a commercial building development.</p>
+              </div>
+              <figure className="engagement-gallery-item">
+                <img src={siteImages.development.src} alt={siteImages.development.alt} loading="lazy" />
+                <figcaption>{siteImages.development.caption}</figcaption>
+              </figure>
+            </article>
           </div>
         </section>
       </div>
@@ -624,7 +637,6 @@ export default function LandingViews({
         </section>
         <section className="mist">
           <div className="wrap">
-            <span className="badge">Draft: engagements to be supplied</span>
             <span className="eyebrow" style={{ display: "block" }}>
               Past Engagements
             </span>
@@ -643,7 +655,7 @@ export default function LandingViews({
             </div>
             <div className="gal" id="gal2">
               {siteImages.projects.map((image) => (
-                <figure className="engagement-gallery-item" key={image.src}>
+                <figure className={`engagement-gallery-item${image.fit === 'contain' ? ' contain-image' : ''}`} key={image.src}>
                   <img src={image.src} alt={image.alt} loading="lazy" style={{ objectPosition: image.objectPosition || 'center' }} />
                   {image.caption && <figcaption>{image.caption}</figcaption>}
                 </figure>
