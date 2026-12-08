@@ -1215,7 +1215,7 @@ export default function LandingViews({
           hidden={activeView !== division.id}
           key={division.id}
         >
-          <div className="band">
+          <div className="band" style={{ backgroundImage: `linear-gradient(90deg, rgba(5, 18, 34, .84), rgba(5, 18, 34, .56)), url(${division.img})` }}>
             <div className="wrap">
               <span className="eyebrow">What We Do</span>
               <h1>{division.title}</h1>
@@ -1345,7 +1345,7 @@ export default function LandingViews({
           hidden={activeView !== `who-${audience.id}`}
           key={audience.id}
         >
-          <div className="band">
+          <div className="band" style={{ backgroundImage: `linear-gradient(90deg, rgba(5, 18, 34, .84), rgba(5, 18, 34, .56)), url(${audience.img})` }}>
             <div className="wrap">
               <span className="eyebrow">Who We Serve</span>
               <h1>{audience.title}</h1>

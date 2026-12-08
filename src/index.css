@@ -549,6 +549,46 @@ section {
   background: var(--paper-2);
   border-bottom: 1px solid var(--line);
 }
+.view:not([data-v="home"]) > .band {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: #081a2d;
+  background-image: linear-gradient(90deg, rgba(5, 18, 34, 0.86), rgba(5, 18, 34, 0.56)), url("./assets/hero-building.jpg");
+  background-position: center 45%;
+  background-size: cover;
+  border-bottom: 0;
+  color: #fff;
+}
+.view:not([data-v="home"]) > .band h1,
+.view:not([data-v="home"]) > .band h2 {
+  color: #fff !important;
+}
+.view:not([data-v="home"]) > .band p {
+  max-width: 72ch;
+  color: #e8edf5 !important;
+  line-height: 1.75;
+}
+.view:not([data-v="home"]) > .band .eyebrow {
+  color: #8ccaff !important;
+}
+.view[data-v="insights"] > .band {
+  background-image: linear-gradient(90deg, rgba(5, 18, 34, 0.86), rgba(5, 18, 34, 0.56)), url("./assets/projects.jpg");
+}
+.view[data-v="enquiries"] > .band,
+.view[data-v="careers"] > .band {
+  background-image: linear-gradient(90deg, rgba(5, 18, 34, 0.86), rgba(5, 18, 34, 0.56)), url("./assets/office.jpg");
+}
+.view[data-v="clients"] > .band,
+.view[data-v="leadership"] > .band,
+.view[data-v="faq"] > .band {
+  background-image: linear-gradient(90deg, rgba(5, 18, 34, 0.86), rgba(5, 18, 34, 0.56)), url("./assets/boardroom.jpg");
+}
+.view[data-v="register"] > .band,
+.view[data-v="login"] > .band,
+.view[data-v="who-we-serve"] > .band {
+  background-image: linear-gradient(90deg, rgba(5, 18, 34, 0.86), rgba(5, 18, 34, 0.56)), url("./assets/service.jpg");
+}
 .eyebrow {
   display: inline-block;
   font-size: 0.8rem;
