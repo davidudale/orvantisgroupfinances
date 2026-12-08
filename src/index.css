@@ -4522,6 +4522,42 @@ body {
   font-size: 0.94rem;
   font-weight: 600;
 }
+.gal .engagement-gallery-item.contain-image img {
+  object-fit: contain;
+}
+.insight-development-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 3rem);
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid #d8e0ea;
+  border-radius: 14px;
+  background: #f7fafc;
+}
+.insight-development-feature h2 {
+  color: #142238 !important;
+}
+.insight-development-feature p {
+  color: #45556c !important;
+  line-height: 1.75;
+}
+.insight-development-feature .engagement-gallery-item {
+  width: 100%;
+}
+.insight-development-feature .engagement-gallery-item img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background: #eef2f6;
+}
+@media (max-width: 760px) {
+  .insight-development-feature {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 @media (max-width: 960px) {
   .loan-category-focus {
     grid-template-columns: minmax(0, 1fr);
