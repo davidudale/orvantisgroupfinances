@@ -30,7 +30,7 @@ export default function AdminRegistration({ user }) {
     }
     await reload(account)
     if (!account.emailVerified) {
-      setError('Verify your email from the Firebase message, then return here and select “I have verified my email”.')
+      setError('Verify your email from the message, then return here and select “I have verified my email”.')
       return
     }
     const adminRef = doc(db, 'admins', account.uid)

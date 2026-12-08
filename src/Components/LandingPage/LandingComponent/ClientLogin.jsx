@@ -151,7 +151,7 @@ export default function ClientLogin({ children }) {
               <button className="btn login-submit" type="submit" disabled={busy}>
                 {busy ? 'Signing in…' : 'Sign in'}
               </button>
-              <p className="login-security-note">Your password is sent securely to Firebase Authentication and is never emailed to Orvantis.</p>
+              <p className="login-security-note">Your password is sent securely is never emailed to Orvantis.</p>
             </form>
           )}
           {user && (error || notice) && (

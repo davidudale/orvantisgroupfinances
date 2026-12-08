@@ -51,9 +51,9 @@ function firestoreMessage(error) {
   }
   if (error?.code === 'storage/unauthorized') return 'The ID upload was rejected. Confirm that Cloud Storage is enabled and the current storage.rules have been deployed.';
   if (error?.code === 'storage/bucket-not-found' || error?.code === 'storage/project-not-found') {
-    return 'The ID upload service is not set up yet. Create or enable the Firebase Storage bucket for this project.';
+    return 'The ID upload service is not set up yet. Create or enable the Storage bucket for this project.';
   }
-  if (error?.code === 'storage/quota-exceeded') return 'Firebase Storage has reached its quota. Please contact support.';
+  if (error?.code === 'storage/quota-exceeded') return 'Storage has reached its quota. Please contact support.';
   if (error?.code === 'storage/object-not-found') return 'The ID file could not be found. Edit the application and upload it again.';
   if (error?.code === 'unavailable') return 'The loan service is temporarily unavailable. Check your connection and try again.';
   const code = error?.code ? ` (${error.code})` : '';
@@ -363,8 +363,8 @@ export default function LoanApplications({ user }) {
             <h2>{editingId ? 'Edit application' : 'New loan application'}</h2>
             <button className="loan-cancel-button" type="button" onClick={() => setFormOpen(false)}>Cancel</button>
           </div>
-          <fieldset className="loan-form-section">
-            <legend>Personal information</legend>
+          
+            <legend className='Legend-heading'>Personal information</legend>
             <div className="loan-form-grid">
               <div className="f">
                 <label htmlFor="loan-applicant-name">Full name</label>
@@ -412,10 +412,10 @@ export default function LoanApplications({ user }) {
                 {fieldErrors.identityFile && <span className="field-error">{fieldErrors.identityFile}</span>}
               </div>*/}
             </div>
-          </fieldset>
+          
 
-          <fieldset className="loan-form-section">
-            <legend>Loan details</legend>
+          
+            <legend className='Legend-heading'>Loan details</legend>
           <div className="loan-form-grid">
             <div className="f">
               <label htmlFor="loan-type">Loan type</label>
@@ -447,7 +447,7 @@ export default function LoanApplications({ user }) {
               {fieldErrors.purpose && <span className="field-error">{fieldErrors.purpose}</span>}
             </div>
           </div>
-          </fieldset>
+          
           <button className="btn" type="submit" disabled={saving}>{saving ? 'Saving…' : editingId ? 'Save changes' : 'Submit application'}</button>
         </form>
       )}

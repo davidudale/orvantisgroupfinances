@@ -128,7 +128,7 @@ export default function AccountRequestForm({ contactEmail, onAccountCreated }) {
       setFields({ name: '', email: '', password: '', confirmPassword: '', consent: false });
     } catch {
       setStatusType('warning');
-      setStatus(`Your Firebase account was created${verificationSent ? ' and a verification link was sent' : ''}, but we could not send your account request to the team. ${profileSaved ? '' : 'The Firestore profile could not be saved. '}Please contact ${contactEmail} and include your name and email. Your password was not sent.`);
+      setStatus(`Your account was created${verificationSent ? ' and a verification link was sent' : ''}, but we could not send your account request to the team. ${profileSaved ? '' : 'The Firestore profile could not be saved. '}Please contact ${contactEmail} and include your name and email. Your password was not sent.`);
       setFields((current) => ({ ...current, password: '', confirmPassword: '' }));
     } finally {
       setBusy(false);

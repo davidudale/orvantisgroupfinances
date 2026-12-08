@@ -341,6 +341,11 @@ img {
   color: #ffc4c4;
   font-size: 0.76rem;
 }
+
+.Legend-heading {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
 .mobile-user-name {
   display: none;
 }
@@ -666,6 +671,7 @@ section {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
+  margin-top: 2rem;
 }
 .detail {
   display: grid;
@@ -4118,6 +4124,45 @@ body {
   max-width: 68ch;
   margin: 0;
   overflow-wrap: anywhere;
+  line-height: 1.85;
+}
+.about-intro-copy {
+  display: grid;
+  gap: 1.15rem;
+}
+.division-overview-copy {
+  margin: 0 0 1.15rem;
+  line-height: 1.85 !important;
+}
+.loan-programs-block {
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+.loan-program-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 0.75rem;
+}
+.loan-program-card {
+  min-width: 0;
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  border: 1px solid #d8e0ea;
+  border-top: 3px solid #087fe5;
+  border-radius: 12px;
+  background: #f7fafc;
+}
+.view > section .loan-program-card h3 {
+  margin: 0 0 0.75rem;
+  color: #142238 !important;
+  font-family: var(--font-editorial);
+  font-size: 1.4rem;
+  line-height: 1.25;
+}
+.view > section .loan-program-card p {
+  margin: 0;
+  color: #334155 !important;
+  font-size: 1rem;
+  line-height: 1.85 !important;
 }
 .view > section.home-services .divCard,
 .view > section.home-services .divCard:hover {
@@ -4227,7 +4272,34 @@ body {
 .home-engagement-link:hover span {
   transform: translateX(4px);
 }
+.engagement-gallery-item {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #d8e0ea;
+  border-radius: 12px;
+  background: #fff;
+}
+.gal .engagement-gallery-item img {
+  width: 100%;
+  height: clamp(320px, 48vw, 560px);
+  aspect-ratio: auto;
+  object-fit: contain;
+  object-position: center;
+  border: 0;
+  border-radius: 0;
+  background: #eef2f6;
+}
+.engagement-gallery-item figcaption {
+  padding: 0.8rem 1rem;
+  color: #243247;
+  font-size: 0.94rem;
+  font-weight: 600;
+}
 @media (max-width: 960px) {
+  .loan-program-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .home-client-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

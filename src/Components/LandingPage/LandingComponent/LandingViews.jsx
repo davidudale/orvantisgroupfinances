@@ -361,7 +361,9 @@ export default function LandingViews({
               <h2>Driven by Integrity. Built for the Long Term.</h2>
             </div>
             <div className="about-intro-copy">
-              <p id="aboutP">{C.aboutP}</p>
+              {C.aboutP.split('\n\n').map((paragraph, index) => (
+                <p id={index === 0 ? 'aboutP' : undefined} key={paragraph}>{paragraph}</p>
+              ))}
             </div>
           </div>
         </section>
@@ -605,12 +607,10 @@ export default function LandingViews({
             </div>
             <div className="gal" id="gal2">
               {siteImages.projects.map((image) => (
-                <img
-                  key={image.src}
-                  src={image.src}
-                  alt={image.alt}
-                  loading="lazy"
-                />
+                <figure className="engagement-gallery-item" key={image.src}>
+                  <img src={image.src} alt={image.alt} loading="lazy" />
+                  {image.caption && <figcaption>{image.caption}</figcaption>}
+                </figure>
               ))}
             </div>
           </div>
@@ -1212,7 +1212,7 @@ export default function LandingViews({
                 <h2>{division.headline}</h2>
               </div>
               <div>
-                <p>{division.overview}</p>
+                <p className="division-overview-copy">{division.overview}</p>
                 <ul className="list">
                   {division.focus.map((point) => (
                     <li key={point}>{point}</li>
@@ -1220,6 +1220,19 @@ export default function LandingViews({
                 </ul>
               </div>
             </div>
+            {division.loanPrograms && (
+              <div className="wrap loan-programs-block">
+                <span className="eyebrow">Loan categories</span>
+                <div className="loan-program-grid">
+                  {division.loanPrograms.map(([title, description]) => (
+                    <article className="loan-program-card" key={title}>
+                      <h3>{title}</h3>
+                      <p>{description}</p>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            )}
           </section>
           <section className={`mist ${division.id === "loans" ? "loan-capabilities" : division.id === "private-equity" ? "private-equity-capabilities" : ""}`}>
             <div className="wrap">
