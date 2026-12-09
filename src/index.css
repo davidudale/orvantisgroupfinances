@@ -779,6 +779,58 @@ section {
 .detail a:hover {
   color: var(--blue);
 }
+.office-directory {
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+.office-directory > h2 {
+  margin-bottom: 1rem;
+  font-size: clamp(1.4rem, 2vw, 1.8rem);
+}
+.office-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 1rem;
+}
+.office-card {
+  display: grid;
+  align-content: start;
+  gap: 0.45rem;
+  min-width: 0;
+  padding: 1.25rem;
+  color: var(--ink);
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.office-card h3 {
+  font-size: 1.1rem;
+}
+.office-country {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.office-card address {
+  font-style: normal;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.office-card a {
+  width: fit-content;
+  color: var(--blue);
+  font-weight: 600;
+}
+.dark .office-directory--contact .office-card {
+  color: #f3f7ff;
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+.dark .office-directory--contact .office-card h3,
+.dark .office-directory--contact .office-card address {
+  color: #f3f7ff;
+}
+.dark .office-directory--contact .office-country {
+  color: #b8c7dc;
+}
 .ok {
   font-size: 0.95rem;
   color: var(--ok);

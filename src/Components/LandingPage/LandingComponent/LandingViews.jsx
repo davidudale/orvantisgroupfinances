@@ -712,7 +712,6 @@ export default function LandingViews({
         </div>
         <section>
           <div className="wrap">
-            
             <div className="divs" id="regs" style={{ marginTop: "" }}>
               {REGIONS.map((x, i) => (
                 <div key={x.id} className="divCard">
@@ -721,6 +720,21 @@ export default function LandingViews({
                   <p>{x.blurb}</p>
                 </div>
               ))}
+            </div>
+            <div className="office-directory">
+              <h2>Our Offices</h2>
+              <div className="office-grid">
+                {C.offices.map((office) => (
+                  <article className="office-card" key={office.city}>
+                    <h3>{office.city}</h3>
+                    <p className="office-country">{office.country}</p>
+                    <address>{office.address}</address>
+                    <a href={`tel:${office.phone.replace(/[^+\d]/g, "")}`}>
+                      {office.phone}
+                    </a>
+                  </article>
+                ))}
+              </div>
             </div>
           </div>
         </section>
@@ -792,17 +806,20 @@ export default function LandingViews({
                     {C.email}
                   </a>
                 </div>
-                <div>
-                  <b>Headquarters</b>
-                  <span id="hq2">{C.hq}</span>
-                </div>
-                <div>
-                  <b>Presence</b>
-                  <span id="pres">{C.presence}</span>
-                </div>
-                <div>
-                  <b>Telephone</b>
-                  <span id="tel">{C.phone}</span>
+              </div>
+              <div className="office-directory office-directory--contact">
+                <h2>Our Offices</h2>
+                <div className="office-grid office-grid--dark">
+                  {C.offices.map((office) => (
+                    <article className="office-card" key={office.city}>
+                      <h3>{office.city}</h3>
+                      <p className="office-country">{office.country}</p>
+                      <address>{office.address}</address>
+                      <a href={`tel:${office.phone.replace(/[^+\d]/g, "")}`}>
+                        {office.phone}
+                      </a>
+                    </article>
+                  ))}
                 </div>
               </div>
               <p style={{ marginTop: "2rem" }}>

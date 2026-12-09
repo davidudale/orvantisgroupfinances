@@ -25,8 +25,11 @@ import COUNTRIES_BY_REGION from './countriesByRegion.js';
 
 const C = {
   email: 'Finance@orvantisfinancialgroup.com',
-  phone: 'To be confirmed',
-  hq: 'Orvantis Financial Group is a diversified financial holding company.',
+  offices: [
+    { city: 'New York', country: 'United States', address: '1 Bryant Park, New York, NY 10036 USA', phone: '+1 (305) 697-3447' },
+    { city: 'London', country: 'United Kingdom', address: 'Queen Victoria St, London EC4N 4TQ, United Kingdom', phone: '+44 7847 110180' },
+    { city: 'Sydney', country: 'Australia', address: '2 Chifley Square, Sydney NSW 2000, Australia', phone: '+60 1480 895661' },
+  ],
   presence: 'Branches and partners across Europe, Asia, the Middle East, Canada and the United States',
   heroP: 'Building a diversified financial group focused on strategic investments, responsible financial practices, and sustainable long-term value creation.',
   introP: 'Orvantis Financial Group is a diversified financial holding company with specialized businesses across investment management, private equity, wealth management, financial advisory, capital partnerships and responsible lending.',
