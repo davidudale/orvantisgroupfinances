@@ -18,7 +18,7 @@ export default function LoanCategoryPages({ activeView, DIV, setEnquiryDepartmen
       <div className="band" style={{ backgroundImage: `linear-gradient(90deg, rgba(5, 18, 34, .84), rgba(5, 18, 34, .56)), url(${loans.img})` }}>
         <div className="wrap">
           <span className="eyebrow">Loan Services</span>
-          <h1>{humanitarian ? 'Humanitarian Loan' : 'Business Loan'}</h1>
+          <h1>{humanitarian ? 'Humanitarian Aid' : 'Business Loan'}</h1>
           <p>{humanitarian
             ? 'Financing initiatives intended to support recovery, livelihoods and sustainable community development.'
             : 'Financing options for businesses, projects, entrepreneurs and personal needs.'}</p>

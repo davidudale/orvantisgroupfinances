@@ -154,7 +154,7 @@ const NAV_CHILD_LABELS = {
 };
 const NAV_NESTED_CHILDREN = {
   loans: [
-    { id: 'humanitarian-loan', label: 'Humanitarian Loan' },
+    { id: 'humanitarian-loan', label: 'Humanitarian Aid' },
     { id: 'business-loan', label: 'Business Loan' },
   ],
 };
