@@ -79,7 +79,7 @@ export default function AdminUsers() {
       occupation: profile.occupation.trim(),
     }
     if (!cleanProfile.uid || cleanProfile.fullName.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanProfile.email)) {
-      setError('Enter a user ID, full name, and valid email address.')
+      setError('Enter a User ID, full name, and valid email address.')
       return
     }
     setSaving(true)
@@ -141,8 +141,7 @@ export default function AdminUsers() {
           <button className="admin-user-create-button" type="button" onClick={beginCreate}>Add client profile</button>
         </div>
       </div>
-      <p className="admin-user-directory-note">This table reads Firestore users. Registration creates a profile at users/{'{uid}'}. </p>
-      {error && <p className="login-message login-error" role="alert">{error}</p>}
+       {error && <p className="login-message login-error" role="alert">{error}</p>}
       {notice && <p className="login-message login-notice" role="status">{notice}</p>}
 
       {formOpen && (
@@ -152,7 +151,7 @@ export default function AdminUsers() {
             <button className="admin-refresh-button" type="button" onClick={() => setFormOpen(false)}>Cancel</button>
           </div>
           <div className="admin-user-form-grid">
-            <label>user ID<input name="uid" required disabled={Boolean(editingUser)} value={profile.uid} onChange={updateField} /></label>
+            <label>User ID<input name="uid" required disabled={Boolean(editingUser)} value={profile.uid} onChange={updateField} /></label>
             <label>Full name<input name="fullName" required minLength="2" maxLength="100" value={profile.fullName} onChange={updateField} /></label>
             <label>Email<input name="email" required type="email" maxLength="254" value={profile.email} onChange={updateField} /></label>
             <label>Contact<input name="contact" type="tel" maxLength="30" value={profile.contact} onChange={updateField} /></label>

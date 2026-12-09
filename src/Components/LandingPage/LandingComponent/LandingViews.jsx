@@ -753,28 +753,62 @@ export default function LandingViews({
           </div>
         </div>
         <section>
-          <div className="wrap split">
-            <div>
-              <h2>Build a Career for Us</h2>
+          <div className="wrap">
+            <div className="split careers-intro">
+              <div>
+                <h2>Build a Career with Orvantis</h2>
+              </div>
+              <div>
+                <p>
+                  Our workplace philosophy centers on responsibility,
+                  collaboration and long-term development, with room to grow
+                  professionally alongside the group.
+                </p>
+                <p>
+                  Explore the current opportunities below. Select a role to
+                  contact our team about applying.
+                </p>
+              </div>
             </div>
-            <div>
-              <p>
-                Our workplace philosophy centers on responsibility,
-                collaboration and long-term development, with room to grow
-                professionally alongside the group.
-              </p>
-              <h3 className="landing-subsection-title">Open vacancies</h3>
-              <p style={{ color: "#566174" }}>
-                No vacancies are currently listed. To be considered for future
-                roles, send your CV and a short introduction.
-              </p>
-              <a
-                className="btn line"
-                id="cvLink"
-                href={`mailto:${C.email}?subject=${encodeURIComponent("CV Submission")}`}
-              >
-                Send Your CV
-              </a>
+            <div className="careers-vacancies">
+              <div className="careers-vacancies-heading">
+                <div>
+                  <span className="eyebrow">Opportunities</span>
+                  <h2>Current Vacancies</h2>
+                </div>
+                <a
+                  className="btn line"
+                  id="cvLink"
+                  href={`mailto:${C.email}?subject=${encodeURIComponent("CV Submission")}`}
+                >
+                  Send Your CV
+                </a>
+              </div>
+              <div className="careers-vacancy-grid">
+                {[
+                  "Security Officer",
+                  "Office Manager",
+                  "Human Resources Officer",
+                  "Recruitment Officer",
+                  "Administrative Assistant",
+                  "Humanitarian Aid Coordinator",
+                  "Field Operations Officer",
+                  "Relief Distribution Officer",
+                  "Food Security Officer",
+                  "Logistics Coordinator",
+                  "Refugee Support Officer",
+                ].map((role) => (
+                  <article className="careers-vacancy" key={role}>
+                    <h3>{role}</h3>
+                    <a
+                      href={`mailto:${C.email}?subject=${encodeURIComponent(`Application: ${role}`)}`}
+                      aria-label={`Apply for ${role}`}
+                    >
+                      Apply <span aria-hidden="true">→</span>
+                    </a>
+                  </article>
+                ))}
+              </div>
             </div>
           </div>
         </section>
