@@ -24,14 +24,14 @@ import developmentTransformationImage from '../../assets/3.jpeg';
 import COUNTRIES_BY_REGION from './countriesByRegion.js';
 
 const C = {
-  email: 'Info.orvantisgroup@gmail.com',
+  email: 'Finance@orvantisfinancialgroup.com',
   phone: 'To be confirmed',
-  hq: 'Headquarters in Turkey (city and street address to be confirmed).',
+  hq: 'Orvantis Financial Group is a diversified financial holding company.',
   presence: 'Branches and partners across Europe, Asia, the Middle East, Canada and the United States',
   heroP: 'Building a diversified financial group focused on strategic investments, responsible financial practices, and sustainable long-term value creation.',
   introP: 'Orvantis Financial Group is a diversified financial holding company with specialized businesses across investment management, private equity, wealth management, financial advisory, capital partnerships and responsible lending.',
   philP: 'We believe lasting value comes from disciplined financial thinking, responsible business practices, innovation and partnerships built to last.',
-  aboutP: `Orvantis Financial Group is a diversified financial holding company headquartered in Turkey, with branches and partners across Europe, Asia, the Middle East, Canada and the United States. We are building a group with an international outlook, a disciplined approach to capital and a commitment to responsible, transparent business.
+  aboutP: `Orvantis Financial Group is a diversified financial holding company, with branches and partners across Europe, Asia, the Middle East, Canada and the United States. We are building a group with an international outlook, a disciplined approach to capital and a commitment to responsible, transparent business.
 
 Orvantis Financial Group provides financial solutions for individuals and businesses through increased access to funding, portfolio management expertise and investment opportunities. We are dedicated to making financing more accessible through a customer-focused approach tailored to different needs.
 
@@ -79,7 +79,6 @@ const ART = [
 const FAQ = [
   { category: 'About Orvantis', items: [
     { q: 'What is Orvantis Financial Group?', a: 'A diversified financial holding company with specialized businesses in investment management, private equity, wealth management, financial advisory, capital partnerships and loan services.' },
-    { q: 'Where is Orvantis headquartered?', a: 'Our headquarters are in Turkey, with branches and partners across Europe, Asia, the Middle East, Canada and the United States.' },
     { q: 'How can I contact the company?', a: `Email ${C.email} or use the form on the Enquiries page.` },
   ] },
   { category: 'Loans', items: [

@@ -27,7 +27,7 @@ const EMPTY_DRAFT = {
   termMonths: '',
 };
 
-const LOAN_TYPES = ['Humanitarian Loan', 'Business Loan'];
+const LOAN_TYPES = ['Humanitarian Aid', 'Business Loan'];
 const CURRENCIES = ['USD',  'GBP', 'EUR'];
 const MAX_ID_SIZE = 5 * 1024 * 1024;
 const ALLOWED_ID_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
@@ -47,7 +47,7 @@ function formatAmount(amount, currency) {
 
 function firestoreMessage(error) {
   if (error?.code === 'permission-denied') {
-    return 'Firestore rejected the loan record. Confirm that Cloud Firestore is enabled and the current firestore.rules have been deployed.';
+    return 'Storage rejected the loan record. Confirm that Cloud Firestore is enabled and the current firestore.rules have been deployed.';
   }
   if (error?.code === 'storage/unauthorized') return 'The ID upload was rejected. Confirm that Cloud Storage is enabled and the current storage.rules have been deployed.';
   if (error?.code === 'storage/bucket-not-found' || error?.code === 'storage/project-not-found') {
@@ -204,10 +204,10 @@ export default function LoanApplications({ user }) {
     if (!/^\+?[0-9 ()-]{7,22}$/.test(draft.phone.trim()) || phoneDigits < 7) nextErrors.phone = 'Enter a valid phone number with at least 7 digits.';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(draft.email.trim())) nextErrors.email = 'Enter a valid email address.';
     if (draft.occupation.trim().length < 2 || draft.occupation.trim().length > 100) nextErrors.occupation = 'Enter your occupation.';
-    if (!LOAN_TYPES.includes(draft.loanType)) nextErrors.loanType = 'Choose a loan type.';
+    if (!LOAN_TYPES.includes(draft.loanType)) nextErrors.loanType = 'Choose a loan type/Aid.';
     if (!Number.isFinite(amount) || amount <= 0 || amount > 1000000000000) nextErrors.amount = 'Enter an amount greater than zero.';
     if (!CURRENCIES.includes(draft.currency)) nextErrors.currency = 'Choose a supported currency.';
-    if (draft.purpose.trim().length < 10) nextErrors.purpose = 'Describe the loan purpose in at least 10 characters.';
+    if (draft.purpose.trim().length < 10) nextErrors.purpose = 'Describe the loan/Aid purpose in at least 10 characters.';
     if (!Number.isInteger(termMonths) || termMonths < 1 || termMonths > 360) nextErrors.termMonths = 'Enter a term from 1 to 360 months.';
     if (identityFile && !ALLOWED_ID_TYPES.includes(identityFile.type)) nextErrors.identityFile = 'Upload a JPG, PNG, WebP image, or PDF.';
     if (identityFile && identityFile.size > MAX_ID_SIZE) nextErrors.identityFile = 'The ID file must be 5 MB or smaller.';
@@ -280,7 +280,7 @@ export default function LoanApplications({ user }) {
           if (attachmentUploaded) {
             try { await deleteObject(ref(storage, uploadedPath)); } catch { /* Best-effort cleanup if file metadata could not be saved. */ }
           }
-          attachmentWarning = `The loan application was saved, but the optional ID upload failed. ${firestoreMessage(attachmentError)}`;
+          attachmentWarning = `The loan/Aid application was saved, but the optional ID upload failed. ${firestoreMessage(attachmentError)}`;
         }
       }
 
@@ -348,8 +348,8 @@ export default function LoanApplications({ user }) {
       <div className="loan-page-heading">
         <div>
           <span className="client-page-kicker">Financing</span>
-          <h1>Loan Applications</h1>
-          <p className="client-page-intro">Review and manage your loan requests.</p>
+          <h1>Loan/Aid Applications</h1>
+          <p className="client-page-intro">Review and manage your loan/Aid requests.</p>
         </div>
         {!formOpen && <button className="btn loan-add-button" type="button" onClick={openCreateForm}>New application</button>}
       </div>
@@ -418,9 +418,9 @@ export default function LoanApplications({ user }) {
             <legend className='Legend-heading'>Loan details</legend>
           <div className="loan-form-grid">
             <div className="f">
-              <label htmlFor="loan-type">Loan type</label>
+              <label htmlFor="loan-type">Loan type/Aid</label>
               <select id="loan-type" name="loanType" value={draft.loanType} onChange={updateDraft} aria-invalid={Boolean(fieldErrors.loanType)}>
-                <option value="">Select loan type</option>
+                <option value="">Select loan type/Aid</option>
                 {LOAN_TYPES.map((type) => <option key={type} value={type}>{type}</option>)}
               </select>
               {fieldErrors.loanType && <span className="field-error">{fieldErrors.loanType}</span>}
@@ -441,7 +441,7 @@ export default function LoanApplications({ user }) {
               {fieldErrors.termMonths && <span className="field-error">{fieldErrors.termMonths}</span>}
             </div>
             <div className="f loan-purpose-field">
-              <label htmlFor="loan-purpose">Purpose of loan</label>
+              <label htmlFor="loan-purpose">Purpose of loan/Aid</label>
               <textarea id="loan-purpose" name="purpose" rows="3" maxLength="600" value={draft.purpose} onChange={updateDraft} aria-invalid={Boolean(fieldErrors.purpose)} />
               <span className="loan-character-count">{draft.purpose.length}/600</span>
               {fieldErrors.purpose && <span className="field-error">{fieldErrors.purpose}</span>}

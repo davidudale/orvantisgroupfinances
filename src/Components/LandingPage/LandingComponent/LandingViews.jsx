@@ -1,6 +1,8 @@
 import ClientLogin from "./ClientLogin.jsx";
 import AccountRequestForm from "./AccountRequestForm.jsx";
 import LoanCategoryPages from "./LoanCategoryPages.jsx";
+import humanitarianImageOne from "../../../assets/4.jpeg";
+import humanitarianImageTwo from "../../../assets/5.jpeg";
 
 export default function LandingViews({
   activeView,
@@ -382,7 +384,7 @@ export default function LandingViews({
             <span className="eyebrow">About Us</span>
             <h1>About Us</h1>
             <p>
-              A diversified financial holding company headquartered in Turkey,
+              Orvantis Financial Group is a diversified financial holding company,
               with branches and partners across Europe, Asia, the Middle East,
               Canada and the United States.
             </p>
@@ -408,6 +410,18 @@ export default function LandingViews({
             <div className="about-intro-heading">
               <span className="eyebrow">Who We Are</span>
               <h2>Driven by Integrity. Built for the Long Term.</h2>
+              <div className="about-intro-images">
+                <img
+                  src={humanitarianImageOne}
+                  alt="Humanitarian relief volunteers supporting a local community"
+                  loading="lazy"
+                />
+                <img
+                  src={humanitarianImageTwo}
+                  alt="Relief workers delivering humanitarian aid to families"
+                  loading="lazy"
+                />
+              </div>
             </div>
             <div className="about-intro-copy">
               {C.aboutP.split('\n\n').map((paragraph, index) => (
@@ -676,7 +690,7 @@ export default function LandingViews({
             <span className="eyebrow">About Us</span>
             <h1>Global Locations</h1>
             <p>
-              Headquartered in Turkey, with branches and partners across five
+              Orvantis Financial Group is a diversified financial holding company, with branches and partners across five
               regions.
             </p>
           </div>
@@ -698,34 +712,8 @@ export default function LandingViews({
         </div>
         <section>
           <div className="wrap">
-            <div className="split">
-              <div>
-                <span className="eyebrow">Headquarters</span>
-                <h2>Turkey</h2>
-              </div>
-              <div>
-                <p id="hq">{C.hq}</p>
-                <p>
-                  Email:{" "}
-                  <a
-                    id="mail1"
-                    href={`mailto:${C.email}`}
-                    style={{ color: "var(--blue)" }}
-                  >
-                    {C.email}
-                  </a>
-                </p>
-                <button
-                  className="btn line"
-                  type="button"
-                  data-rg
-                  onClick={() => setShowRegionDialog(true)}
-                >
-                  Select Your Region
-                </button>
-              </div>
-            </div>
-            <div className="divs" id="regs" style={{ marginTop: "3rem" }}>
+            
+            <div className="divs" id="regs" style={{ marginTop: "" }}>
               {REGIONS.map((x, i) => (
                 <div key={x.id} className="divCard">
                   <div className="ic">{ICONS[ICON_ORDER[i % 6]]}</div>
@@ -919,6 +907,17 @@ export default function LandingViews({
                   <div className="err" />
                 </div>
               </div>
+              {enquiryDepartment === "Loan Services" && (
+                <div className="f">
+                  <label htmlFor="loan-category">Loan category</label>
+                  <select id="loan-category" name="loan_category" required>
+                    <option value="">Select a loan category</option>
+                    <option value="Humanitarian Loan">Humanitarian Aid</option>
+                    <option value="Business Loan">Business Loan</option>
+                  </select>
+                  <div className="err" />
+                </div>
+              )}
               <div className="f">
                 <label htmlFor="q6">Subject of Enquiry</label>
                 <input id="q6" name="subject" type="text" required />
