@@ -123,11 +123,13 @@ img {
   transition:
     background var(--trans),
     border-color var(--trans),
+    color var(--trans),
     transform var(--trans),
     box-shadow var(--trans);
 }
 .btn:hover {
   background: var(--blue-2);
+  color: #fff;
   transform: translateY(-1px);
   box-shadow: var(--shadow);
 }
