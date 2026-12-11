@@ -137,6 +137,7 @@ img {
 }
 .btn:hover {
   background: var(--blue-2);
+  color: #fff;
   transform: translateY(-1px);
   box-shadow: var(--shadow);
 }

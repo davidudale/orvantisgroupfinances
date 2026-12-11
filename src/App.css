@@ -122,6 +122,7 @@ img {
   cursor: pointer;
   transition:
     background var(--trans),
+    color: #fff;
     border-color var(--trans),
     transform var(--trans),
     box-shadow var(--trans);
@@ -129,6 +130,7 @@ img {
 .btn:hover {
   background: var(--blue-2);
   transform: translateY(-1px);
+  color: #fff;
   box-shadow: var(--shadow);
 }
 .btn:active {
