@@ -132,6 +132,7 @@ img {
   transition:
     background var(--trans),
     border-color var(--trans),
+    color var(--trans),
     transform var(--trans),
     box-shadow var(--trans);
 }

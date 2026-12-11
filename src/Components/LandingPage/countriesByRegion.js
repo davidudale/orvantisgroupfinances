@@ -6,7 +6,7 @@ const COUNTRIES_BY_REGION = {
     'Liechtenstein', 'Lithuania', 'Luxembourg', 'Malta', 'Moldova', 'Monaco',
     'Montenegro', 'Netherlands', 'North Macedonia', 'Norway', 'Poland', 'Portugal',
     'Romania', 'Russia', 'San Marino', 'Serbia', 'Slovakia', 'Slovenia', 'Spain',
-    'Sweden', 'Switzerland', 'Ukraine', 'Vatican City',
+    'Sweden', 'Switzerland', 'Ukraine',
   ],
   UK: ['United Kingdom'],
   'North America': [
