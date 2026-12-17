@@ -35,7 +35,7 @@ const COUNTRIES_BY_REGION = {
   Pacific: [
     'Australia', 'Fiji', 'Kiribati', 'Marshall Islands', 'Micronesia', 'Nauru',
     'New Zealand', 'Palau', 'Papua New Guinea', 'Samoa', 'Solomon Islands', 'Tonga',
-    'Tuvalu', 'Vanuatu',
+    'Tuvalu',
   ],
   Africa: [
     'Algeria', 'Angola', 'Benin', 'Botswana', 'Burkina Faso', 'Burundi', 'Cabo Verde',
