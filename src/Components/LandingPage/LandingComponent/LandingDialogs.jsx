@@ -2,18 +2,26 @@ export default function LandingDialogs({ profile, setProfile, showRegionDialog, 
   return (
     <>
           {profile && (
-            <dialog id="pd" open aria-label="Executive profile" onClick={e => { if (e.target === e.currentTarget) setProfile(null); }}>
+            <dialog id="pd" ref={node => { if (node && !node.open) node.showModal(); }} onCancel={() => setProfile(null)} aria-labelledby="profile-name" onClick={e => { if (e.target === e.currentTarget) setProfile(null); }}>
               <button className="x" aria-label="Close profile" onClick={() => setProfile(null)}>&times;</button>
               <div className="pf" id="pb">
                 <img src={profile.img} alt={profile.name} loading="lazy" />
                 <div style={{ marginTop: '1rem' }}>
                   <span className="dept">{profile.dept}</span>
-                  <h3>{profile.name}</h3>
+                  <h3 id="profile-name">{profile.name}</h3>
                 <p style={{ fontWeight: 500 }}>{profile.role}</p>
                 {profile.focus && <p style={{ color: 'var(--muted)' }}>{profile.focus}</p>}
                 <h4>Biography</h4>
-                  <p>{profile.bio}</p>
+                {profile.bio.map(text => <p key={text}>{text}</p>)}
                 {profile.responsibilities?.length > 0 && <><h4>Leadership Responsibilities</h4><ul>{profile.responsibilities.map(item => <li key={item}>{item}</li>)}</ul></>}
+                {profile.philosophy && <><h4>Leadership Philosophy</h4>{profile.philosophy.map(text => <p key={text}>{text}</p>)}</>}
+                {profile.vision && <><h4>Vision &amp; Mission</h4>{profile.vision.map(text => <p key={text}>{text}</p>)}</>}
+                <h4>Professional Details</h4>
+                <dl>
+                  {Object.entries(profile.details).map(([label, value]) => (
+                    <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+                  ))}
+                </dl>
                 {profile.tag && <p className="tag">{profile.tag}</p>}
                 </div>
               </div>

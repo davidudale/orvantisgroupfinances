@@ -104,12 +104,148 @@ const FAQ = [
 ];
 
 const LEADERS = [
-  { id: 'l1', name: 'Mr. Gabriel Noah', role: 'Co-Founder & Chief Executive Officer', dept: 'Executive Leadership', img: gabrielNoah, bio: 'Co-Founder and Chief Executive Officer of Orvantis Financial Group, focused on investment, responsible financial services and international business development. He guides the group’s corporate vision, strategic priorities and long-term development.', focus: 'Investment | Financial Services | Strategic Business Development', responsibilities: ['Providing strategic direction and executive leadership.', 'Overseeing corporate operations and business development.', 'Identifying investment opportunities and potential partnerships.', 'Promoting transparency, accountability and sustainable growth.'], tag: 'Executive Leadership | Corporate Governance | Sustainable Financial Growth' },
-  { id: 'l2', name: 'Mr. Tony Aksel', role: 'Managing Director', dept: 'Corporate Management', img: tonyAksel, bio: 'Managing Director overseeing strategic operations, directing business activities and strengthening corporate partnerships for long-term growth.', focus: 'Corporate Leadership | Investment Management | Business Development', responsibilities: ['Directing the group’s business operations.', 'Implementing corporate strategies and development plans.', 'Supporting business partnerships and sustainable growth.'], tag: 'Strategic Leadership | Business Excellence | Sustainable Growth' },
-  { id: 'l3', name: 'Mr. Christopher Everett', role: 'Chief Financial Officer (CFO)', dept: 'Investment and Finance', img: christopherEverett, bio: 'Chief Financial Officer overseeing financial operations, planning and budgeting, and promoting financial accountability and sustainable growth.', focus: 'Financial Management | Corporate Finance | Investment Strategy', responsibilities: ['Overseeing corporate financial operations.', 'Managing financial planning and budgeting.', 'Supporting investment strategy and financial reporting.', 'Promoting accountability and compliance.'], tag: 'Financial Integrity | Strategic Planning | Sustainable Growth' },
-  { id: 'l4', name: 'Mr. Alain Lee Wang', role: 'Investment Director', dept: 'Investment and Finance', img: alainLeeWang, bio: 'Investment Director guiding investment strategies, evaluating opportunities and overseeing investment activities in support of long-term financial objectives.', focus: 'Investment Strategy | Portfolio Management | Financial Development', responsibilities: ['Developing and overseeing investment strategies.', 'Evaluating opportunities and monitoring portfolio performance.', 'Supporting capital allocation and risk assessment.'], tag: 'Investment Excellence | Strategic Vision | Sustainable Financial Growth' },
-  { id: 'l5', name: 'Ms. Sarah Wilson', role: 'Operations Manager', dept: 'Operations', img: sarahWilson, bio: 'Operations Manager coordinating daily business operations, improving organizational efficiency and upholding company procedures.', focus: 'Operations Management | Business Administration | Corporate Strategy', responsibilities: ['Managing daily company operations.', 'Coordinating departments and administrative activities.', 'Monitoring operational performance and efficiency.'], tag: 'Professional Excellence | Operational Efficiency | Corporate Growth' },
-  { id: 'l6', name: 'Ms. Sophia Harris', role: 'Administrative Officer', dept: 'Administration', img: sophiaHarris, bio: 'Administrative Officer supporting daily administrative operations, coordinating office activities and ensuring smooth communication across departments.', focus: 'Office Administration | Corporate Support | Business Coordination', responsibilities: ['Managing daily administrative activities.', 'Maintaining company documents and records.', 'Coordinating internal communications and supporting teams.'], tag: 'Professionalism | Organization | Operational Excellence' },
+  { id: 'l1', name: 'Mr. Gabriel Noah', role: 'Co-Founder & Chief Executive Officer', dept: 'Executive Leadership', img: gabrielNoah,
+    focus: "Investment | Financial Services | Strategic Business Development",
+    bio: [
+      "Mr. Gabriel Noah is a Turkish business executive born in 1969 and serves as Co-Founder and Chief Executive Officer of an investment and financial services company.",
+      "As one of the company's founding leaders, Mr. Noah plays an important role in defining its corporate vision, establishing strategic priorities, and guiding its long-term development. His professional interests center on investment opportunities, financial solutions, responsible lending, and international business development.",
+      "He is passionate about creating financial opportunities for individuals, entrepreneurs, and businesses through responsible investment strategies and accessible financial services."
+    ],
+    responsibilities: [
+      "Providing strategic direction and executive leadership.",
+      "Overseeing corporate operations and business development.",
+      "Identifying investment opportunities and potential partnerships.",
+      "Supporting responsible lending and financial service initiatives.",
+      "Building relationships with international business partners.",
+      "Promoting transparency, accountability, and sustainable growth."
+    ],
+    philosophy: [
+      "Mr. Noah believes that successful financial institutions are built on trust, integrity, professionalism, and responsible financial management.",
+      "His leadership philosophy emphasizes long-term relationships, innovative thinking, effective management, and a commitment to delivering meaningful value to clients and business partners."
+    ],
+    vision: [
+      "His vision is to contribute to a modern and accessible financial services industry by supporting responsible investment opportunities and developing financial solutions that serve individuals and businesses.",
+      "Through his role as Co-Founder and CEO, he remains focused on strengthening the company's position, expanding its business network, and building a sustainable foundation for future growth."
+    ],
+    details: {
+      "Nationality": "Turkish",
+      "Year of Birth": "1969",
+      "Industry": "Investment & Financial Services",
+      "Areas of Focus": "Investment, Loan Services, Financial Solutions, Corporate Strategy, and International Business Development."
+    },
+    tag: "Executive Leadership | Corporate Governance | Sustainable Financial Growth",
+  },
+  { id: 'l2', name: 'Mr. Tony Aksel', role: 'Managing Director', dept: 'Corporate Management', img: tonyAksel,
+    focus: "Corporate Leadership | Investment Management | Business Development",
+    bio: [
+      "Mr. Tony Aksel is a Polish business executive born in 1971, serving as Managing Director of an investment and financial services company.",
+      "In his leadership role, he is responsible for overseeing the company's strategic operations, directing business activities, strengthening corporate partnerships, and supporting long-term organizational growth.",
+      "He is committed to effective management, strategic planning, and maintaining high standards of professionalism and accountability. His leadership approach emphasizes business development, operational excellence, and sustainable financial growth."
+    ],
+    responsibilities: [
+      "Directing the company's overall business operations.",
+      "Implementing corporate strategies and development plans.",
+      "Supervising management teams and departmental performance.",
+      "Establishing and maintaining business partnerships.",
+      "Identifying opportunities for expansion and growth.",
+      "Supporting corporate governance and operational efficiency."
+    ],
+    details: {
+      "Nationality": "Polish",
+      "Year of Birth": "1971",
+      "Industry": "Investment & Financial Services",
+      "Areas of Focus": "Corporate Management, Strategic Planning, Business Development, and Investment Operations."
+    },
+    tag: "Strategic Leadership | Business Excellence | Sustainable Growth",
+  },
+  { id: 'l3', name: 'Mr. Christopher Everett', role: 'Chief Financial Officer (CFO)', dept: 'Investment and Finance', img: christopherEverett,
+    focus: "Financial Management | Corporate Finance | Investment Strategy",
+    bio: [
+      "Mr. Christopher Everett is an American business professional born in 1967, serving as Chief Financial Officer (CFO) of an investment and financial services company.",
+      "In his executive role, he is responsible for overseeing the company's financial operations, managing financial planning, monitoring budgets, and supporting strategic financial decisions. He plays an important role in promoting financial accountability, transparency, and sustainable business growth.",
+      "His professional approach emphasizes sound financial management, effective risk assessment, responsible resource allocation, and strong corporate financial governance."
+    ],
+    responsibilities: [
+      "Overseeing corporate financial operations.",
+      "Managing financial planning and budgeting.",
+      "Monitoring financial performance and reporting.",
+      "Supporting investment and financial strategies.",
+      "Evaluating financial risks and opportunities.",
+      "Promoting financial accountability and compliance."
+    ],
+    details: {
+      "Nationality": "American",
+      "Year of Birth": "1967",
+      "Industry": "Investment & Financial Services",
+      "Areas of Focus": "Financial Management, Corporate Finance, Budgeting, Financial Planning, and Risk Management."
+    },
+    tag: "Financial Integrity | Strategic Planning | Sustainable Growth",
+  },
+  { id: 'l4', name: 'Mr. Alain Lee Wang', role: 'Investment Director', dept: 'Investment and Finance', img: alainLeeWang,
+    focus: "Investment Strategy | Portfolio Management | Financial Development",
+    bio: [
+      "Mr. Alain Lee Wang is a Hong Kong business professional born in 1967, serving as Investment Director at an investment and financial services company.",
+      "In his executive role, he focuses on guiding investment strategies, evaluating potential investment opportunities, overseeing investment activities, and supporting the company's long-term financial objectives.",
+      "He is committed to strategic investment planning, responsible capital allocation, and identifying opportunities that contribute to sustainable business growth. His professional approach emphasizes informed decision-making, financial discipline, and effective investment management."
+    ],
+    responsibilities: [
+      "Developing and overseeing investment strategies.",
+      "Evaluating potential investment opportunities.",
+      "Monitoring investment performance and portfolios.",
+      "Assessing financial risks and market opportunities.",
+      "Supporting capital allocation decisions.",
+      "Building strategic relationships with investment partners."
+    ],
+    details: {
+      "Nationality": "Hong Kong",
+      "Year of Birth": "1967",
+      "Industry": "Investment & Financial Services",
+      "Areas of Focus": "Investment Strategy, Portfolio Management, Capital Allocation, Financial Analysis, and Risk Assessment."
+    },
+    tag: "Investment Excellence | Strategic Vision | Sustainable Financial Growth",
+  },
+  { id: 'l5', name: 'Ms. Sarah Wilson', role: 'Operations Manager', dept: 'Operations', img: sarahWilson,
+    focus: "Operations Management | Business Administration | Corporate Strategy",
+    bio: [
+      "Sarah Wilson is a Malaysian business professional born in 1990, serving as Operations Manager at an investment and financial services company.",
+      "She is responsible for coordinating daily business operations, improving organizational efficiency, supervising operational activities, and ensuring that company procedures are carried out effectively.",
+      "With a strong commitment to professionalism, teamwork, and organizational excellence, Sarah focuses on maintaining operational standards, supporting departmental collaboration, and contributing to the company's overall business objectives."
+    ],
+    responsibilities: [
+      "Managing daily company operations.",
+      "Coordinating departments and administrative activities.",
+      "Monitoring operational performance and efficiency.",
+      "Supporting management decisions and business strategies.",
+      "Maintaining professional standards and internal procedures."
+    ],
+    details: {
+      "Nationality": "Malaysian",
+      "Year of Birth": "1990",
+      "Industry": "Investment & Financial Services",
+      "Areas of Focus": "Operations Management, Administration, Business Coordination, and Organizational Development."
+    },
+    tag: "Professional Excellence | Operational Efficiency | Corporate Growth",
+  },
+  { id: 'l6', name: 'Ms. Sophia Harris', role: 'Administrative Officer', dept: 'Administration', img: sophiaHarris,
+    focus: "Office Administration | Corporate Support | Business Coordination",
+    bio: [
+      "Ms. Sophia Harris serves as Administrative Officer at an investment and financial services company. She plays an important role in supporting daily administrative operations, coordinating office activities, maintaining company records, and ensuring smooth communication across departments.",
+      "She is committed to professionalism, organization, confidentiality, and effective administrative support. Her responsibilities contribute to maintaining an efficient working environment and supporting the company's overall operational objectives."
+    ],
+    responsibilities: [
+      "Managing daily administrative activities.",
+      "Maintaining company documents and records.",
+      "Coordinating internal communications and correspondence.",
+      "Supporting meetings and business arrangements.",
+      "Assisting management and departmental teams.",
+      "Ensuring efficient office organization and administration."
+    ],
+    details: {
+      "Industry": "Investment & Financial Services",
+      "Areas of Focus": "Office Administration, Documentation, Business Coordination, and Corporate Support."
+    },
+    tag: "Professionalism | Organization | Operational Excellence",
+  },
 ];
 
 const CLIENTS = [

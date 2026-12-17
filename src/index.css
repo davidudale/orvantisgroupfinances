@@ -1644,8 +1644,39 @@ dialog .pf {
   padding: 1.5rem;
 }
 dialog#pd {
+  margin: auto;
+  overscroll-behavior: contain;
   width: min(calc(100% - 32px), 860px);
   max-width: 860px;
+}
+dialog#pd .x {
+  position: sticky;
+  z-index: 1;
+  margin: 0 1rem -36px auto;
+}
+dialog#pd h3 {
+  padding-right: 2.5rem;
+}
+dialog#pd h4 {
+  margin: 1.5rem 0 0.5rem;
+}
+dialog#pd p, dialog#pd dl > div {
+  margin-bottom: 0.75rem;
+}
+dialog#pd ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+dialog#pd dt {
+  font-weight: 600;
+}
+dialog#pd dd {
+  margin: 0;
+}
+dialog#pd .tag {
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+  color: var(--muted);
 }
 dialog#pd .pf {
   display: grid;
