@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { useState } from 'react'
 import { createUserWithEmailAndPassword, reload, sendEmailVerification, updateProfile } from 'firebase/auth'
 import { doc, getDoc, serverTimestamp, setDoc } from 'firebase/firestore'
@@ -15,6 +16,7 @@ function registrationErrorMessage(error) {
 }
 
 export default function AdminRegistration({ user }) {
+  const { t } = useTranslation()
   const [name, setName] = useState('')
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
@@ -138,11 +140,11 @@ export default function AdminRegistration({ user }) {
           <>
             <p>This registration is restricted to the designated admin email. Verify mailbox ownership before administrator access is activated.</p>
             <form className="admin-login-form" onSubmit={handleSubmit}>
-              <label htmlFor="admin-register-name">Full name</label>
+              <label htmlFor="admin-register-name">{t("Full name")}</label>
               <input id="admin-register-name" type="text" autoComplete="name" maxLength="100" value={name} onChange={(event) => setName(event.target.value)} />
               <label htmlFor="admin-register-email">Admin email address</label>
               <input id="admin-register-email" type="email" value={ADMIN_EMAIL} readOnly />
-              <label htmlFor="admin-register-password">Password</label>
+              <label htmlFor="admin-register-password">{t("Password")}</label>
               <PasswordInput id="admin-register-password" autoComplete="new-password" required minLength="6" value={password} onChange={(event) => setPassword(event.target.value)} />
               <label htmlFor="admin-register-confirm">Confirm password</label>
               <PasswordInput id="admin-register-confirm" autoComplete="new-password" required minLength="6" value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} />

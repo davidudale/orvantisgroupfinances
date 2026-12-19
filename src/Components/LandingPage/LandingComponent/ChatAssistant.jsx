@@ -1,3 +1,4 @@
+import Copy from '../../../i18n/Copy.jsx'
 import { useEffect, useRef, useState } from 'react';
 
 const SUGGESTIONS = ['Our businesses', 'Loans', 'Contact us', 'Register', 'Careers', 'Locations'];
@@ -75,11 +76,11 @@ export default function ChatAssistant({ email, go }) {
       {open && (
         <section className="chat-panel" role="dialog" aria-label="Orvantis assistant">
           <header className="chat-header">
-            <div><strong>Orvantis Assistant</strong><small>Automated assistant, not a live agent</small></div>
+            <div><strong><Copy>{"Orvantis Assistant"}</Copy></strong><small><Copy>{"Automated assistant, not a live agent"}</Copy></small></div>
             <button type="button" aria-label="Close chat" onClick={() => setOpen(false)}>×</button>
           </header>
           <div className="chat-log" role="log" aria-live="polite" ref={logRef}>
-            {messages.length === 0 && <p className="chat-message bot">Hello! I can answer common questions about our businesses, loans, locations, accounts and careers. What would you like to know?</p>}
+            {messages.length === 0 && <p className="chat-message bot"><Copy>{"Hello! I can answer common questions about our businesses, loans, locations, accounts and careers. What would you like to know?"}</Copy></p>}
             {messages.map((message, index) => (
               <div className={`chat-message ${message.sender}`} key={`${message.sender}-${index}`}>
                 <p>{message.text}</p>

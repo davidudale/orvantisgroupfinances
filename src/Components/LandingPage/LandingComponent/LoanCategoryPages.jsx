@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next'
+import Copy from '../../../i18n/Copy.jsx'
 const HUMANITARIAN_FOCUS = [
   'Economic recovery',
   'Small-scale businesses and agricultural enterprises',
@@ -6,6 +8,7 @@ const HUMANITARIAN_FOCUS = [
 ]
 
 export default function LoanCategoryPages({ activeView, DIV, setEnquiryDepartment, go }) {
+  const { t } = useTranslation()
   const loans = DIV.find((division) => division.id === 'loans')
   if (!loans || !['humanitarian-loan', 'business-loan'].includes(activeView)) return null
 
@@ -17,17 +20,17 @@ export default function LoanCategoryPages({ activeView, DIV, setEnquiryDepartmen
     <div className="view loan-category-view" data-v={activeView}>
       <div className="band" style={{ backgroundImage: `linear-gradient(90deg, rgba(5, 18, 34, .84), rgba(5, 18, 34, .56)), url(${loans.img})` }}>
         <div className="wrap">
-          <span className="eyebrow">Loan Services</span>
+          <span className="eyebrow">{t("Loan Services")}</span>
           <h1>{humanitarian ? 'Humanitarian Aid' : 'Business Loan'}</h1>
           <p>{humanitarian
             ? 'Financing initiatives intended to support recovery, livelihoods and sustainable community development.'
             : 'Financing options for businesses, projects, entrepreneurs and personal needs.'}</p>
           <div className="btns">
             <button className="btn" type="button" onClick={() => { setEnquiryDepartment('Loan Services'); go('enquiries'); }}>
-              Enquire Now
+              <Copy>{"Enquire Now"}</Copy>
             </button>
             <button className="btn ghost" type="button" onClick={() => go('loans')}>
-              All Loan Services
+              <Copy>{"All Loan Services"}</Copy>
             </button>
           </div>
         </div>
@@ -38,22 +41,22 @@ export default function LoanCategoryPages({ activeView, DIV, setEnquiryDepartmen
           <section>
             <div className="wrap split loan-category-overview">
               <div>
-                <span className="eyebrow">Programme Overview</span>
+                <span className="eyebrow"><Copy>{"Programme Overview"}</Copy></span>
                 <h2>{program?.[1] || 'Humanitarian Aid'}</h2>
               </div>
               <div>
                 <div className="loan-category-copy">
-                  {(program?.[2] || '').split('\n\n').map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                  {(program?.[2] || '').split('\n\n').map((paragraph) => <p key={paragraph}><Copy>{paragraph}</Copy></p>)}
                 </div>
               </div>
             </div>
           </section>
           <section className="mist">
             <div className="wrap">
-              <span className="eyebrow">Areas of Focus</span>
-              <h2>Supporting sustainable outcomes</h2>
+              <span className="eyebrow"><Copy>{"Areas of Focus"}</Copy></span>
+              <h2><Copy>{"Supporting sustainable outcomes"}</Copy></h2>
               <ul className="loan-category-focus">
-                {HUMANITARIAN_FOCUS.map((item) => <li key={item}>{item}</li>)}
+                {HUMANITARIAN_FOCUS.map((item) => <li key={item}><Copy>{item}</Copy></li>)}
               </ul>
             </div>
           </section>
@@ -63,29 +66,29 @@ export default function LoanCategoryPages({ activeView, DIV, setEnquiryDepartmen
           <section>
             <div className="wrap split loan-category-overview">
               <div>
-                <span className="eyebrow">Business Financing</span>
-                <h2>Funding shaped around your plans</h2>
+                <span className="eyebrow"><Copy>{"Business Financing"}</Copy></span>
+                <h2><Copy>{"Funding shaped around your plans"}</Copy></h2>
               </div>
               <div>
                 <div className="loan-category-copy">
-                  {(program?.[2] || '').split('\n\n').map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                  {(program?.[2] || '').split('\n\n').map((paragraph) => <p key={paragraph}><Copy>{paragraph}</Copy></p>)}
                 </div>
                 <ul className="list">
-                  {loans.focus.map((item) => <li key={item}>{item}</li>)}
+                  {loans.focus.map((item) => <li key={item}><Copy>{item}</Copy></li>)}
                 </ul>
               </div>
             </div>
           </section>
           <section className="mist">
             <div className="wrap">
-              <span className="eyebrow">Financing Options</span>
-              <h2>Explore business and personal finance</h2>
+              <span className="eyebrow"><Copy>{"Financing Options"}</Copy></span>
+              <h2><Copy>{"Explore business and personal finance"}</Copy></h2>
               <div className="divs loan-category-services">
                 {services.map(([title, description], index) => (
                   <article className="divCard" key={title}>
                     <div className="ic loan-category-service-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</div>
-                    <h3>{title}</h3>
-                    <p>{description}</p>
+                    <h3><Copy>{title}</Copy></h3>
+                    <p><Copy>{description}</Copy></p>
                   </article>
                 ))}
               </div>
@@ -96,14 +99,14 @@ export default function LoanCategoryPages({ activeView, DIV, setEnquiryDepartmen
 
       <section className="process-section">
         <div className="wrap">
-          <span className="eyebrow">How It Works</span>
-          <h2>A simple, transparent process</h2>
+          <span className="eyebrow"><Copy>{"How It Works"}</Copy></span>
+          <h2><Copy>{"A simple, transparent process"}</Copy></h2>
           <div className="steps process-grid">
             {loans.steps.map(([title, description], index) => (
               <article key={title}>
                 <i>{String(index + 1).padStart(2, '0')}</i>
-                <h3>{title}</h3>
-                <p>{description}</p>
+                <h3><Copy>{title}</Copy></h3>
+                <p><Copy>{description}</Copy></p>
               </article>
             ))}
           </div>
@@ -112,13 +115,13 @@ export default function LoanCategoryPages({ activeView, DIV, setEnquiryDepartmen
       <section className="navy">
         <div className="wrap split loan-category-cta">
           <div>
-            <span className="eyebrow">Talk to Our Team</span>
-            <h2>Discuss your financing needs</h2>
+            <span className="eyebrow"><Copy>{"Talk to Our Team"}</Copy></span>
+            <h2><Copy>{"Discuss your financing needs"}</Copy></h2>
           </div>
           <div>
-            <p>{loans.note}</p>
+            <p><Copy>{loans.note}</Copy></p>
             <button className="btn" type="button" onClick={() => { setEnquiryDepartment('Loan Services'); go('enquiries'); }}>
-              Make an Enquiry
+              <Copy>{"Make an Enquiry"}</Copy>
             </button>
           </div>
         </div>

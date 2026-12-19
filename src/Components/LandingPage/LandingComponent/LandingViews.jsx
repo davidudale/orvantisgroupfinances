@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next'
+import Copy from '../../../i18n/Copy.jsx'
 import { useRef } from "react";
 import descriptions from "../jobDescriptions.json";
 import ClientLogin from "./ClientLogin.jsx";
@@ -7,6 +9,7 @@ import humanitarianImageOne from "../../../assets/4.jpeg";
 import humanitarianImageTwo from "../../../assets/5.jpeg";
 
 function JobDescription({ role, email }) {
+  const { t } = useTranslation()
   const dialog = useRef(null);
   const job = descriptions[role];
   if (!job) return null;
@@ -15,36 +18,36 @@ function JobDescription({ role, email }) {
     <>
       <button
         className="job-link"
-        aria-label={`View job description for ${role}`}
+        aria-label={t('View job description') + ' - ' + t(role)}
         aria-haspopup="dialog"
         onClick={() => {
           dialog.current.showModal();
           dialog.current.scrollTop = 0;
         }}
       >
-        View job description
+        {t("View job description")}
       </button>
-      <dialog ref={dialog} className="job-description" aria-label={role}>
+      <dialog ref={dialog} className="job-description" aria-label={t(role)}>
         <header>
-          <h2>{role}</h2>
-          <button aria-label="Close job description" onClick={() => dialog.current.close()}>&times;</button>
+          <h2>{t(role)}</h2>
+          <button aria-label={t('Close')} onClick={() => dialog.current.close()}>&times;</button>
         </header>
         <dl>
           {Object.entries(job.details).map(([label, value]) => (
-            <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+            <div key={label}><dt>{t(label)}</dt><dd><Copy>{value}</Copy></dd></div>
           ))}
         </dl>
         {job.sections.map(({ title, blocks }) => (
           <div key={title}>
             {title === "Essential Requirements" || title === "Desirable Requirements"
-              ? <h4>{title}</h4> : <h3>{title}</h3>}
+              ? <h4><Copy>{title}</Copy></h4> : <h3><Copy>{title}</Copy></h3>}
             {blocks.map((block, index) => Array.isArray(block)
-              ? <ul key={index}>{block.map(item => <li key={item}>{item}</li>)}</ul>
-              : <p key={index}>{block}</p>)}
+              ? <ul key={index}>{block.map(item => <li key={item}><Copy>{item}</Copy></li>)}</ul>
+              : <p key={index}><Copy>{block}</Copy></p>)}
           </div>
         ))}
         <a className="btn primary" href={`mailto:${email}?subject=${encodeURIComponent(`Application: ${role}`)}`}>
-          Apply for {role}
+          {t('Apply')} - {t(role)}
         </a>
       </dialog>
     </>
@@ -88,6 +91,7 @@ export default function LandingViews({
   go,
   onAccountCreated,
 }) {
+  const { t } = useTranslation()
   const loanDivision = DIV.find((division) => division.id === 'loans');
 
   return (
@@ -110,9 +114,9 @@ export default function LandingViews({
             >
               <use href="#logo" />
             </svg>
-            <h1 className="in">CAPITAL. STRATEGY. OPPORTUNITY.</h1>
+            <h1 className="in">{t("CAPITAL. STRATEGY. OPPORTUNITY.")}</h1>
             <p className="in" id="heroP">
-              {C.heroP}
+              {t(C.heroP)}
             </p>
             <div className="btns in">
               <a
@@ -123,7 +127,7 @@ export default function LandingViews({
                   go("about");
                 }}
               >
-                Discover Orvantis
+                {t("Discover Orvantis")}
               </a>
               <a
                 className="btn ghost"
@@ -133,17 +137,17 @@ export default function LandingViews({
                   go("what-we-do");
                 }}
               >
-                Explore What We Do
+                {t("Explore What We Do")}
               </a>
             </div>
           </div>
         </div>
         <section className="mist home-services">
           <div className="wrap">
-            <span className="eyebrow">What We Do</span>
-            <h2>A Different Perspective on Financial Growth.</h2>
+            <span className="eyebrow">{t("What We Do")}</span>
+            <h2>{t("A Different Perspective on Financial Growth.")}</h2>
             <p className="landing-intro-copy" id="introP">
-              {C.introP}
+              <Copy>{C.introP}</Copy>
             </p>
             <div className="posters" id="posters">
               {DIV.slice(0, 3).map(poster)}
@@ -156,12 +160,12 @@ export default function LandingViews({
         <section className="dark">
           <div className="wrap split reveal">
             <div>
-              <span className="eyebrow">Our Approach</span>
-              <h2>Creating Value Beyond Capital.</h2>
+              <span className="eyebrow">{t("Our Approach")}</span>
+              <h2>{t("Creating Value Beyond Capital.")}</h2>
             </div>
             <div>
               <p className="landing-feature-copy" id="philP">
-                {C.philP}
+                <Copy>{C.philP}</Copy>
               </p>
               <a
                 className="btn ghost"
@@ -178,15 +182,15 @@ export default function LandingViews({
         </section>
         <section className="mist">
           <div className="wrap">
-            <span className="eyebrow">Who We Serve</span>
-            <h2>Built Around the People We Serve</h2>
+            <span className="eyebrow">{t("Who We Serve")}</span>
+            <h2><Copy>{"Built Around the People We Serve"}</Copy></h2>
             <div className="home-client-grid" id="homeWho">
               {CLIENTS.map((client) => (
                 <article className="home-client-card" key={client.title}>
                   <img src={client.image} alt={client.imageAlt} loading="lazy" />
                   <div className="home-client-card-copy">
-                    <h3>{client.title}</h3>
-                    <p>{client.blurb}</p>
+                    <h3><Copy>{client.title}</Copy></h3>
+                    <p><Copy>{client.blurb}</Copy></p>
                   </div>
                 </article>
               ))}
@@ -195,16 +199,16 @@ export default function LandingViews({
         </section>
         <section className="home-loan-section">
           <div className="wrap">
-            <span className="eyebrow">Loan Services</span>
-            <h2>Explore our loan categories</h2>
-            <p className="home-loan-intro">Learn about humanitarian support and business financing, including the areas each category is intended to serve.</p>
+            <span className="eyebrow">{t("Loan Services")}</span>
+            <h2><Copy>{"Explore our loan categories"}</Copy></h2>
+            <p className="home-loan-intro"><Copy>{"Learn about humanitarian support and business financing, including the areas each category is intended to serve."}</Copy></p>
             <div className="home-loan-grid">
               {(loanDivision?.loanPrograms || []).map(([id, title, description]) => (
                 <article className="home-loan-card" key={id}>
                   <span className="home-loan-card-label">{id === 'humanitarian-loan' ? 'Humanitarian Loan' : 'Business Loan'}</span>
-                  <h3>{title}</h3>
+                  <h3><Copy>{title}</Copy></h3>
                   <div className="home-loan-card-copy">
-                    {description.split('\n\n').map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                    {description.split('\n\n').map((paragraph) => <p key={paragraph}><Copy>{paragraph}</Copy></p>)}
                   </div>
                   <a href={`#${id}`} onClick={(event) => { event.preventDefault(); go(id); }}>
                     Learn more <span aria-hidden="true">→</span>
@@ -217,14 +221,14 @@ export default function LandingViews({
         <section className="home-company-section">
           <div className="wrap split home-company-layout">
             <div>
-              <span className="eyebrow">About the Company</span>
-              <h2>Driven by integrity. Built for the long term.</h2>
+              <span className="eyebrow"><Copy>{"About the Company"}</Copy></span>
+              <h2><Copy>{"Driven by integrity. Built for the long term."}</Copy></h2>
               <a className="btn" href="#about" onClick={(event) => { event.preventDefault(); go('about'); }}>
-                About Orvantis
+                <Copy>{"About Orvantis"}</Copy>
               </a>
             </div>
             <div className="home-company-copy">
-              {C.aboutP.split('\n\n').map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              {C.aboutP.split('\n\n').map((paragraph) => <p key={paragraph}><Copy>{paragraph}</Copy></p>)}
             </div>
           </div>
         </section>
@@ -232,10 +236,10 @@ export default function LandingViews({
           <div className="wrap">
             <div className="home-engagement-heading">
               <div>
-                <span className="eyebrow">How We Engage</span>
-                <h2>Thoughtful work. Lasting partnerships.</h2>
+                <span className="eyebrow"><Copy>{"How We Engage"}</Copy></span>
+                <h2><Copy>{"Thoughtful work. Lasting partnerships."}</Copy></h2>
               </div>
-              <p>We bring together careful analysis, practical advice and responsive service to help clients and partners move forward with clarity.</p>
+              <p><Copy>{"We bring together careful analysis, practical advice and responsive service to help clients and partners move forward with clarity."}</Copy></p>
             </div>
             <div className="home-engagement-grid">
               {[
@@ -246,13 +250,13 @@ export default function LandingViews({
                 <article className="home-engagement-card" key={engagement.title}>
                   <img src={engagement.image.src} alt={engagement.image.alt} loading="lazy" />
                   <div>
-                    <h3>{engagement.title}</h3>
+                    <h3><Copy>{engagement.title}</Copy></h3>
                     <p>{engagement.description}</p>
                   </div>
                 </article>
               ))}
             </div>
-            <a className="home-engagement-link" href="#clients" onClick={(event) => { event.preventDefault(); go('clients'); }}>Clients &amp; engagements <span aria-hidden="true">→</span></a>
+            <a className="home-engagement-link" href="#clients" onClick={(event) => { event.preventDefault(); go('clients'); }}>{t("Clients & Engagements")} <span aria-hidden="true">→</span></a>
           </div>
         </section>
         <section className="stats-section" aria-label="Orvantis at a glance">
@@ -277,7 +281,7 @@ export default function LandingViews({
                 </g>
               </svg>
               <p className="stat-number">10+</p>
-              <h3>Professional Consultants</h3>
+              <h3><Copy>{"Professional Consultants"}</Copy></h3>
             </article>
             <article className="stat-item">
               <svg viewBox="0 0 120 120" role="img" aria-label="Awards">
@@ -310,16 +314,15 @@ export default function LandingViews({
                 </g>
               </svg>
               <p className="stat-number">2,000+</p>
-              <h3>Happy Clients</h3>
+              <h3><Copy>{"Happy Clients"}</Copy></h3>
             </article>
           </div>
         </section>
         <section className="navy">
           <div className="wrap" style={{ textAlign: "center" }}>
-            <h2>Let’s Build What Comes Next.</h2>
+            <h2><Copy>{"Let’s Build What Comes Next."}</Copy></h2>
             <p className="landing-cta-copy">
-              Contact Orvantis Financial Group for a detailed discussion of your
-              needs, strategic partnerships, and business opportunities.
+              <Copy>{"Contact Orvantis Financial Group for a detailed discussion of your needs, strategic partnerships, and business opportunities."}</Copy>
             </p>
             <div className="btns" style={{ justifyContent: "center" }}>
               <a
@@ -330,7 +333,7 @@ export default function LandingViews({
                   go("enquiries");
                 }}
               >
-                Make an Enquiry
+                <Copy>{"Make an Enquiry"}</Copy>
               </a>
             </div>
           </div>
@@ -345,11 +348,10 @@ export default function LandingViews({
       >
         <div className="band">
           <div className="wrap">
-            <span className="eyebrow">What We Do</span>
-            <h1>What We Do</h1>
+            <span className="eyebrow">{t("What We Do")}</span>
+            <h1>{t("What We Do")}</h1>
             <p>
-              Six businesses, one disciplined approach to capital, strategy and
-              opportunity.
+              <Copy>{"Six businesses, one disciplined approach to capital, strategy and opportunity."}</Copy>
             </p>
           </div>
         </div>
@@ -370,11 +372,10 @@ export default function LandingViews({
       >
         <div className="band">
           <div className="wrap">
-            <span className="eyebrow">Who We Serve</span>
-            <h1>Select Your Investor Type</h1>
+            <span className="eyebrow">{t("Who We Serve")}</span>
+            <h1><Copy>{"Select Your Investor Type"}</Copy></h1>
             <p>
-              Tell us who you are and we will point you to the right team and
-              solutions.
+              <Copy>{"Tell us who you are and we will point you to the right team and solutions."}</Copy>
             </p>
           </div>
         </div>
@@ -395,11 +396,10 @@ export default function LandingViews({
       >
         <div className="band">
           <div className="wrap">
-            <span className="eyebrow">Insights</span>
-            <h1>Perspectives That Shape Tomorrow.</h1>
+            <span className="eyebrow">{t("Insights")}</span>
+            <h1><Copy>{"Perspectives That Shape Tomorrow."}</Copy></h1>
             <p>
-              Financial insights, investment perspectives, corporate
-              announcements and research.
+              <Copy>{"Financial insights, investment perspectives, corporate announcements and research."}</Copy>
             </p>
           </div>
         </div>
@@ -410,9 +410,9 @@ export default function LandingViews({
             </div>
             <article className="insight-development-feature">
               <div>
-                <span className="eyebrow">Development Perspective</span>
-                <h2>From construction to completion</h2>
-                <p>A before-and-after visualization of a commercial building development.</p>
+                <span className="eyebrow"><Copy>{"Development Perspective"}</Copy></span>
+                <h2><Copy>{"From construction to completion"}</Copy></h2>
+                <p><Copy>{"A before-and-after visualization of a commercial building development."}</Copy></p>
               </div>
               <figure className="engagement-gallery-item">
                 <img src={siteImages.development.src} alt={siteImages.development.alt} loading="lazy" />
@@ -427,12 +427,10 @@ export default function LandingViews({
       <div className="view" data-v="about" hidden={activeView !== "about"}>
         <div className="band">
           <div className="wrap">
-            <span className="eyebrow">About Us</span>
-            <h1>About Us</h1>
+            <span className="eyebrow">{t("About Us")}</span>
+            <h1>{t("About Us")}</h1>
             <p>
-              Orvantis Financial Group is a diversified financial holding company,
-              with branches and partners across Europe, Asia, the Middle East,
-              Canada and the United States.
+              <Copy>{"Orvantis Financial Group is a diversified financial holding company, with branches and partners across Europe, Asia, the Middle East, Canada and the United States."}</Copy>
             </p>
           </div>
         </div>
@@ -446,7 +444,7 @@ export default function LandingViews({
               ["locations", "Locations"],
             ].map(([id, label]) => (
               <button key={id} onClick={() => go(id)}>
-                {label}
+                {t(label)}
               </button>
             ))}
           </div>
@@ -455,7 +453,7 @@ export default function LandingViews({
           <div className="wrap split about-intro-grid">
             <div className="about-intro-heading">
               <span className="eyebrow">Who We Are</span>
-              <h2>Driven by Integrity. Built for the Long Term.</h2>
+              <h2><Copy>{"Driven by Integrity. Built for the Long Term."}</Copy></h2>
               <div className="about-intro-images">
                 <img
                   src={humanitarianImageOne}
@@ -471,36 +469,36 @@ export default function LandingViews({
             </div>
             <div className="about-intro-copy">
               {C.aboutP.split('\n\n').map((paragraph, index) => (
-                <p id={index === 0 ? 'aboutP' : undefined} key={paragraph}>{paragraph}</p>
+                <p id={index === 0 ? 'aboutP' : undefined} key={paragraph}><Copy>{paragraph}</Copy></p>
               ))}
             </div>
           </div>
         </section>
         <section className="navy">
           <div className="wrap">
-            <span className="eyebrow">Vision &amp; Mission</span>
-            <h2>Where We Are Heading</h2>
+            <span className="eyebrow">{t("Vision & Mission")}</span>
+            <h2><Copy>{"Where We Are Heading"}</Copy></h2>
             <div className="vm">
               <div>
                 <h3>Our Vision</h3>
-                <p id="vis">{C.vis}</p>
+                <p id="vis"><Copy>{C.vis}</Copy></p>
               </div>
               <div>
-                <h3>Our Mission</h3>
-                <p id="mis">{C.mis}</p>
+                <h3><Copy>{"Our Mission"}</Copy></h3>
+                <p id="mis"><Copy>{C.mis}</Copy></p>
               </div>
             </div>
           </div>
         </section>
         <section className="dark">
           <div className="wrap">
-            <span className="eyebrow">Corporate Values</span>
-            <h2>What We Stand For</h2>
+            <span className="eyebrow"><Copy>{"Corporate Values"}</Copy></span>
+            <h2><Copy>{"What We Stand For"}</Copy></h2>
             <div className="vals" id="vals">
               {C.values.map((title, i) => (
                 <div key={title} className="val">
                   <div className="ic">{ICONS[ICON_ORDER[i % 6]]}</div>
-                  <h3>{title}</h3>
+                  <h3><Copy>{title}</Copy></h3>
                 </div>
               ))}
             </div>
@@ -509,7 +507,7 @@ export default function LandingViews({
         <section>
           <div className="wrap">
             <span className="eyebrow">Our Teams</span>
-            <h2>People at Work</h2>
+            <h2><Copy>{"People at Work"}</Copy></h2>
           </div>
         </section>
         <div className="gal" id="gal1">
@@ -532,11 +530,10 @@ export default function LandingViews({
       >
         <div className="band">
           <div className="wrap">
-            <span className="eyebrow">About Us</span>
-            <h1>Leadership</h1>
+            <span className="eyebrow">{t("About Us")}</span>
+            <h1>{t("Leadership")}</h1>
             <p>
-              Driven by people. Defined by excellence. Meet the leaders guiding
-              Orvantis Financial Group.
+              <Copy>{"Driven by people. Defined by excellence. Meet the leaders guiding Orvantis Financial Group."}</Copy>
             </p>
           </div>
         </div>
@@ -550,7 +547,7 @@ export default function LandingViews({
               ["locations", "Locations"],
             ].map(([id, label]) => (
               <button key={id} onClick={() => go(id)}>
-                {label}
+                {t(label)}
               </button>
             ))}
           </div>
@@ -602,15 +599,15 @@ export default function LandingViews({
                 >
                   <img src={l.img} alt={l.name} loading="lazy" />
                   <div className="c">
-                    <span className="dept">{l.dept}</span>
+                    <span className="dept"><Copy>{l.dept}</Copy></span>
                     <h3>{l.name}</h3>
-                    <p>{l.role}</p>
+                    <p><Copy>{l.role}</Copy></p>
                   </div>
                 </article>
               ))}
             </div>
             <p id="none" className={filteredLeaders.length === 0 ? "show" : ""}>
-              No profiles match your search.
+              <Copy>{"No profiles match your search."}</Copy>
             </p>
           </div>
         </section>
@@ -620,9 +617,9 @@ export default function LandingViews({
       <div className="view" data-v="history" hidden={activeView !== "history"}>
         <div className="band">
           <div className="wrap">
-            <span className="eyebrow">About Us</span>
-            <h1>Our History</h1>
-            <p>The story of how Orvantis Financial Group is being built.</p>
+            <span className="eyebrow">{t("About Us")}</span>
+            <h1>{t("Our History")}</h1>
+            <p><Copy>{"The story of how Orvantis Financial Group is being built."}</Copy></p>
           </div>
         </div>
         <div className="wrap" data-tabs>
@@ -635,20 +632,20 @@ export default function LandingViews({
               ["locations", "Locations"],
             ].map(([id, label]) => (
               <button key={id} onClick={() => go(id)}>
-                {label}
+                {t(label)}
               </button>
             ))}
           </div>
         </div>
         <section>
           <div className="wrap" style={{ maxWidth: 820 }}>
-            <span className="badge">Draft: milestones to be supplied</span>
+            <span className="badge"><Copy>{"Draft: milestones to be supplied"}</Copy></span>
             <div className="tl" id="tl">
               {C.history.map(([date, title, description]) => (
                 <article className="tl-item" key={title}>
                   <b>{date}</b>
-                  <h3>{title}</h3>
-                  <p>{description}</p>
+                  <h3><Copy>{title}</Copy></h3>
+                  <p><Copy>{description}</Copy></p>
                 </article>
               ))}
             </div>
@@ -660,9 +657,9 @@ export default function LandingViews({
       <div className="view" data-v="clients" hidden={activeView !== "clients"}>
         <div className="band">
           <div className="wrap">
-            <span className="eyebrow">About Us</span>
-            <h1>Clients &amp; Past Engagements</h1>
-            <p>The clients we serve and the work we have delivered.</p>
+            <span className="eyebrow">{t("About Us")}</span>
+            <h1>{t("Clients & Engagements")}</h1>
+            <p><Copy>{"The clients we serve and the work we have delivered."}</Copy></p>
           </div>
         </div>
         <div className="wrap" data-tabs>
@@ -675,21 +672,21 @@ export default function LandingViews({
               ["locations", "Locations"],
             ].map(([id, label]) => (
               <button key={id} onClick={() => go(id)}>
-                {label}
+                {t(label)}
               </button>
             ))}
           </div>
         </div>
         <section>
           <div className="wrap">
-            <span className="eyebrow">Clients We Serve</span>
-            <h2>Who We Work With</h2>
+            <span className="eyebrow"><Copy>{"Clients We Serve"}</Copy></span>
+            <h2><Copy>{"Who We Work With"}</Copy></h2>
             <div className="divs" id="cl">
               {CLIENTS.map((x, i) => (
                 <div key={x.title} className="divCard">
                   <div className="ic">{ICONS[ICON_ORDER[i % 6]]}</div>
-                  <h3>{x.title}</h3>
-                  <p>{x.blurb}</p>
+                  <h3><Copy>{x.title}</Copy></h3>
+                  <p><Copy>{x.blurb}</Copy></p>
                 </div>
               ))}
             </div>
@@ -698,9 +695,9 @@ export default function LandingViews({
         <section className="mist">
           <div className="wrap">
             <span className="eyebrow" style={{ display: "block" }}>
-              Past Engagements
+              <Copy>{"Past Engagements"}</Copy>
             </span>
-            <h2>Selected Projects</h2>
+            <h2><Copy>{"Selected Projects"}</Copy></h2>
             <div className="divs" id="eng">
               {C.engagements.map(([title, sector, description], index) => (
                 <article className="divCard" key={`${title}-${index}`}>
@@ -708,8 +705,8 @@ export default function LandingViews({
                     {ICONS[ICON_ORDER[index % ICON_ORDER.length]]}
                   </div>
                   <span className="badge">{sector}</span>
-                  <h3>{title}</h3>
-                  <p>{description}</p>
+                  <h3><Copy>{title}</Copy></h3>
+                  <p><Copy>{description}</Copy></p>
                 </article>
               ))}
             </div>
@@ -733,11 +730,10 @@ export default function LandingViews({
       >
         <div className="band">
           <div className="wrap">
-            <span className="eyebrow">About Us</span>
-            <h1>Global Locations</h1>
+            <span className="eyebrow">{t("About Us")}</span>
+            <h1>{t("Locations")}</h1>
             <p>
-              Orvantis Financial Group is a diversified financial holding company, with branches and partners across five
-              regions.
+              <Copy>{"Orvantis Financial Group is a diversified financial holding company, with branches and partners across five regions."}</Copy>
             </p>
           </div>
         </div>
@@ -751,7 +747,7 @@ export default function LandingViews({
               ["locations", "Locations"],
             ].map(([id, label]) => (
               <button key={id} onClick={() => go(id)}>
-                {label}
+                {t(label)}
               </button>
             ))}
           </div>
@@ -762,13 +758,13 @@ export default function LandingViews({
               {REGIONS.map((x, i) => (
                 <div key={x.id} className="divCard">
                   <div className="ic">{ICONS[ICON_ORDER[i % 6]]}</div>
-                  <h3>{x.title}</h3>
-                  <p>{x.blurb}</p>
+                  <h3><Copy>{x.title}</Copy></h3>
+                  <p><Copy>{x.blurb}</Copy></p>
                 </div>
               ))}
             </div>
             <div className="office-directory">
-              <h2>Our Offices</h2>
+              <h2><Copy>{"Our Offices"}</Copy></h2>
               <div className="office-grid">
                 {C.offices.map((office) => (
                   <article className="office-card" key={office.city}>
@@ -790,11 +786,10 @@ export default function LandingViews({
       <div className="view" data-v="careers" hidden={activeView !== "careers"}>
         <div className="band">
           <div className="wrap">
-            <span className="eyebrow">Careers</span>
-            <h1>Working at Orvantis</h1>
+            <span className="eyebrow">{t("Careers")}</span>
+            <h1>{t("Working at Orvantis")}</h1>
             <p>
-              Rigorous thinking, integrity and professional growth go together
-              here.
+              <Copy>{"Rigorous thinking, integrity and professional growth go together here."}</Copy>
             </p>
           </div>
         </div>
@@ -802,32 +797,29 @@ export default function LandingViews({
           <div className="wrap">
             <div className="split careers-intro">
               <div>
-                <h2>Build a Career with Orvantis</h2>
+                <h2>{t("Build a Career with Orvantis")}</h2>
               </div>
               <div>
                 <p>
-                  Our workplace philosophy centers on responsibility,
-                  collaboration and long-term development, with room to grow
-                  professionally alongside the group.
+                  <Copy>{"Our workplace philosophy centers on responsibility, collaboration and long-term development, with room to grow professionally alongside the group."}</Copy>
                 </p>
                 <p>
-                  Explore the current opportunities below. Select a role to
-                  contact our team about applying.
+                  <Copy>{"Explore the current opportunities below. Select a role to contact our team about applying."}</Copy>
                 </p>
               </div>
             </div>
             <div className="careers-vacancies">
               <div className="careers-vacancies-heading">
                 <div>
-                  <span className="eyebrow">Opportunities</span>
-                  <h2>Current Vacancies</h2>
+                  <span className="eyebrow">{t("Opportunities")}</span>
+                  <h2>{t("Current Vacancies")}</h2>
                 </div>
                 <a
                   className="btn line"
                   id="cvLink"
                   href={`mailto:${C.email}?subject=${encodeURIComponent("CV Submission")}`}
                 >
-                  Send Your CV
+                  {t("Send Your CV")}
                 </a>
               </div>
               <div className="careers-vacancy-grid">
@@ -847,14 +839,14 @@ export default function LandingViews({
                 ].map((role) => (
                   <article className="careers-vacancy" key={role}>
                     <div>
-                      <h3>{role}</h3>
+                      <h3>{t(role)}</h3>
                       <JobDescription role={role} email={C.email} />
                     </div>
                     <a
                       href={`mailto:${C.email}?subject=${encodeURIComponent(`Application: ${role}`)}`}
-                      aria-label={`Apply for ${role}`}
+                      aria-label={t('Apply') + ' - ' + t(role)}
                     >
-                      Apply <span aria-hidden="true">→</span>
+                      {t("Apply")} <span aria-hidden="true">→</span>
                     </a>
                   </article>
                 ))}
@@ -872,11 +864,10 @@ export default function LandingViews({
       >
         <div className="band">
           <div className="wrap">
-            <span className="eyebrow">Enquiries</span>
-            <h1>Connect With ORVANTIS.</h1>
+            <span className="eyebrow">{t("Enquiries")}</span>
+            <h1><Copy>{"Connect With ORVANTIS."}</Copy></h1>
             <p>
-              We welcome enquiries from businesses, institutions, prospective
-              partners, professionals, and other interested parties.
+              <Copy>{"We welcome enquiries from businesses, institutions, prospective partners, professionals, and other interested parties."}</Copy>
             </p>
           </div>
         </div>
@@ -885,14 +876,14 @@ export default function LandingViews({
             <div>
               <div className="detail" style={{ marginTop: 0 }}>
                 <div>
-                  <b>Email</b>
+                  <b>{t("Email address")}</b>
                   <a id="mail" href={`mailto:${C.email}`}>
                     {C.email}
                   </a>
                 </div>
               </div>
               <div className="office-directory office-directory--contact">
-                <h2>Our Offices</h2>
+                <h2><Copy>{"Our Offices"}</Copy></h2>
                 <div className="office-grid office-grid--dark">
                   {C.offices.map((office) => (
                     <article className="office-card" key={office.city}>
@@ -915,7 +906,7 @@ export default function LandingViews({
                     go("faq");
                   }}
                 >
-                  Read our FAQ
+                  <Copy>{"Read our FAQ"}</Copy>
                 </a>
               </p>
             </div>
@@ -938,7 +929,7 @@ export default function LandingViews({
               />
               <div className="two">
                 <div className="f">
-                  <label htmlFor="q1">Full Name</label>
+                  <label htmlFor="q1">{t("Full name")}</label>
                   <input
                     id="q1"
                     name="name"
@@ -949,7 +940,7 @@ export default function LandingViews({
                   <div className="err" />
                 </div>
                 <div className="f">
-                  <label htmlFor="q2">Company or Organization</label>
+                  <label htmlFor="q2"><Copy>{"Company or Organization"}</Copy></label>
                   <input
                     id="q2"
                     name="company"
@@ -961,7 +952,7 @@ export default function LandingViews({
               </div>
               <div className="two">
                 <div className="f">
-                  <label htmlFor="q3">Business Email</label>
+                  <label htmlFor="q3"><Copy>{"Business Email"}</Copy></label>
                   <input
                     id="q3"
                     name="email"
@@ -972,14 +963,14 @@ export default function LandingViews({
                   <div className="err" />
                 </div>
                 <div className="f">
-                  <label htmlFor="q4">Phone Number</label>
+                  <label htmlFor="q4">{t("Phone number")}</label>
                   <input id="q4" name="phone" type="tel" autoComplete="tel" />
                   <div className="err" />
                 </div>
               </div>
               <div className="two">
                 <div className="f">
-                  <label htmlFor="q5">Country</label>
+                  <label htmlFor="q5">{t("Country")}</label>
                   <input
                     id="q5"
                     name="country"
@@ -989,7 +980,7 @@ export default function LandingViews({
                   <div className="err" />
                 </div>
                 <div className="f">
-                  <label htmlFor="dp">Department of Interest</label>
+                  <label htmlFor="dp"><Copy>{"Department of Interest"}</Copy></label>
                   <select
                     id="dp"
                     name="department"
@@ -998,10 +989,10 @@ export default function LandingViews({
                       setEnquiryDepartment(event.target.value)
                     }
                   >
-                    <option value="">Select a department</option>
+                    <option value="">{t("Select a department")}</option>
                     {C.departments.map((department) => (
                       <option key={department} value={department}>
-                        {department}
+                        {t(department)}
                       </option>
                     ))}
                   </select>
@@ -1010,22 +1001,22 @@ export default function LandingViews({
               </div>
               {enquiryDepartment === "Loan Services" && (
                 <div className="f">
-                  <label htmlFor="loan-category">Loan category</label>
+                  <label htmlFor="loan-category"><Copy>{"Loan category"}</Copy></label>
                   <select id="loan-category" name="loan_category" required>
-                    <option value="">Select a loan category</option>
-                    <option value="Humanitarian Loan">Humanitarian Aid</option>
-                    <option value="Business Loan">Business Loan</option>
+                    <option value="">{t("Select a loan category")}</option>
+                    <option value="Humanitarian Loan">{t("Humanitarian Aid")}</option>
+                    <option value="Business Loan">{t("Business Loan")}</option>
                   </select>
                   <div className="err" />
                 </div>
               )}
               <div className="f">
-                <label htmlFor="q6">Subject of Enquiry</label>
+                <label htmlFor="q6"><Copy>{"Subject of Enquiry"}</Copy></label>
                 <input id="q6" name="subject" type="text" required />
                 <div className="err" />
               </div>
               <div className="f">
-                <label htmlFor="q7">Message</label>
+                <label htmlFor="q7">{t("Message")}</label>
                 <textarea id="q7" name="message" required />
                 <div className="err" />
               </div>
@@ -1033,15 +1024,14 @@ export default function LandingViews({
                 <label className="chk">
                   <input type="checkbox" name="consent" required />
                   <span>
-                    I consent to Orvantis Financial Group using my details to
-                    respond to this request, in line with the Privacy Policy.
+                    <Copy>{"I consent to Orvantis Financial Group using my details to respond to this request, in line with the Privacy Policy."}</Copy>
                   </span>
                 </label>
                 <div className="err" />
               </div>
               <div>
                 <button className="btn" type="submit">
-                  Send Enquiry
+                  <Copy>{"Send Enquiry"}</Copy>
                 </button>
               </div>
               <div className="ok" role="status">
@@ -1056,8 +1046,8 @@ export default function LandingViews({
       <div className="view" data-v="faq" hidden={activeView !== "faq"}>
         <div className="band">
           <div className="wrap">
-            <span className="eyebrow">FAQ</span>
-            <h1>Frequently Asked Questions</h1>
+            <span className="eyebrow">{t("FAQ")}</span>
+            <h1>{t("FAQ")}</h1>
           </div>
         </div>
         <section>
@@ -1065,18 +1055,18 @@ export default function LandingViews({
             <div id="faqs">
               {FAQ.map((group) => (
                 <section className="faq-group" key={group.category}>
-                  <h2>{group.category}</h2>
+                  <h2><Copy>{group.category}</Copy></h2>
                   {group.items.map((item) => (
                     <details key={item.q} className="faq-item">
-                      <summary>{item.q}</summary>
-                      <p>{item.a}</p>
+                      <summary><Copy>{item.q}</Copy></summary>
+                      <p><Copy>{item.a}</Copy></p>
                     </details>
                   ))}
                 </section>
               ))}
             </div>
             <p style={{ marginTop: "2.5rem" }}>
-              Didn’t find the answer you were looking for?{" "}
+              <Copy>{"Didn’t find the answer you were looking for?"}</Copy>{" "}
               <a
                 href="#enquiries"
                 style={{ color: "var(--blue)" }}
@@ -1085,7 +1075,7 @@ export default function LandingViews({
                   go("enquiries");
                 }}
               >
-                Contact our team.
+                <Copy>{"Contact our team."}</Copy>
               </a>
             </p>
           </div>
@@ -1100,11 +1090,10 @@ export default function LandingViews({
       >
         <div className="band">
           <div className="wrap">
-            <span className="eyebrow">Register</span>
-            <h1>Register Your Interest</h1>
+            <span className="eyebrow">{t("Register")}</span>
+            <h1><Copy>{"Register Your Interest"}</Copy></h1>
             <p>
-              Tell us about yourself and the team will be in touch about the
-              solutions that fit you.
+              <Copy>{"Tell us about yourself and the team will be in touch about the solutions that fit you."}</Copy>
             </p>
           </div>
         </div>
@@ -1129,7 +1118,7 @@ export default function LandingViews({
               />
               <div className="two">
                 <div className="f">
-                  <label htmlFor="r1">Full Name</label>
+                  <label htmlFor="r1">{t("Full name")}</label>
                   <input
                     id="r1"
                     name="name"
@@ -1140,7 +1129,7 @@ export default function LandingViews({
                   <div className="err" />
                 </div>
                 <div className="f">
-                  <label htmlFor="r2">Email</label>
+                  <label htmlFor="r2">{t("Email address")}</label>
                   <input
                     id="r2"
                     name="email"
@@ -1153,7 +1142,7 @@ export default function LandingViews({
               </div>
               <div className="two">
                 <div className="f">
-                  <label htmlFor="r3">Organization</label>
+                  <label htmlFor="r3"><Copy>{"Organization"}</Copy></label>
                   <input
                     id="r3"
                     name="organization"
@@ -1163,14 +1152,14 @@ export default function LandingViews({
                   <div className="err" />
                 </div>
                 <div className="f">
-                  <label htmlFor="rt">Investor Type</label>
+                  <label htmlFor="rt"><Copy>{"Investor Type"}</Copy></label>
                   <select
                     id="rt"
                     name="investor_type"
                     value={investorType}
                     onChange={(event) => setInvestorType(event.target.value)}
                   >
-                    <option value="">Select an investor type</option>
+                    <option value="">{t("Select an investor type")}</option>
                     {WHO.map((d) => (
                       <option key={d.id} value={d.investorType}>
                         {d.title}
@@ -1182,7 +1171,7 @@ export default function LandingViews({
               </div>
               <div className="two">
                 <div className="f">
-                  <label htmlFor="rr">Region</label>
+                  <label htmlFor="rr">{t("Region")}</label>
                   <select
                     id="rr"
                     name="region"
@@ -1192,7 +1181,7 @@ export default function LandingViews({
                       setRegistrationCountry("");
                     }}
                   >
-                    <option value="">Select a region</option>
+                    <option value="">{t("Select a region")}</option>
                     {REGIONS.map((d) => (
                       <option key={d.id} value={d.title}>
                         {d.title}
@@ -1202,7 +1191,7 @@ export default function LandingViews({
                   <div className="err" />
                 </div>
                 <div className="f">
-                  <label htmlFor="r4">Country</label>
+                  <label htmlFor="r4">{t("Country")}</label>
                   <select
                     id="r4"
                     name="country"
@@ -1215,8 +1204,8 @@ export default function LandingViews({
                   >
                     <option value="">
                       {registrationRegion
-                        ? "Select a country"
-                        : "Select a region first"}
+                        ? t("Select a country")
+                        : t("Select a region first")}
                     </option>
                     {[...(COUNTRIES_BY_REGION[registrationRegion] || [])]
                       .sort((left, right) => left.localeCompare(right))
@@ -1230,7 +1219,7 @@ export default function LandingViews({
                 </div>
               </div>
               <div className="f">
-                <label htmlFor="ri">Area of Interest</label>
+                <label htmlFor="ri"><Copy>{"Area of Interest"}</Copy></label>
                 <select id="ri" name="interest" defaultValue="">
                   {DIV.map((d) => (
                     <option key={d.id} value={d.title}>
@@ -1244,15 +1233,14 @@ export default function LandingViews({
                 <label className="chk">
                   <input type="checkbox" name="consent" required />
                   <span>
-                    I consent to Orvantis Financial Group using my details to
-                    respond to this request, in line with the Privacy Policy.
+                    <Copy>{"I consent to Orvantis Financial Group using my details to respond to this request, in line with the Privacy Policy."}</Copy>
                   </span>
                 </label>
                 <div className="err" />
               </div>
               <div>
                 <button className="btn" type="submit">
-                  Register
+                  {t("Register")}
                 </button>
               </div>
               <div className="ok" role="status">
@@ -1267,17 +1255,16 @@ export default function LandingViews({
       <div className="view" data-v="login" hidden={activeView !== "login"}>
         <div className="band">
           <div className="wrap">
-            <span className="eyebrow">Client Portal</span>
-            <h1>Login &amp; Create Account</h1>
-            <p>Secure access to your Orvantis account.</p>
+            <span className="eyebrow">{t("Client Portal")}</span>
+            <h1>{t("Login & Create Account")}</h1>
+            <p><Copy>{"Secure access to your Orvantis account."}</Copy></p>
           </div>
         </div>
         <ClientLogin>
-          <span className="login-kicker">New to Orvantis?</span>
-          <h2>Request an account</h2>
+          <span className="login-kicker"><Copy>{"New to Orvantis?"}</Copy></span>
+          <h2><Copy>{"Request an account"}</Copy></h2>
           <p className="login-intro">
-            Share your details and our team will contact you about secure
-            account access.
+            <Copy>{"Share your details and our team will contact you about secure account access."}</Copy>
           </p>
           <AccountRequestForm
             WHO={WHO}
@@ -1287,8 +1274,7 @@ export default function LandingViews({
             onAccountCreated={onAccountCreated}
           />
           <p className="login-portal-note">
-            After your account is created, you will be taken to the client
-            portal.
+            <Copy>{"After your account is created, you will be taken to the client portal."}</Copy>
           </p>
         </ClientLogin>
       </div>
@@ -1297,25 +1283,24 @@ export default function LandingViews({
       <div className="view" data-v="legal" hidden={activeView !== "legal"}>
         <div className="band">
           <div className="wrap">
-            <span className="eyebrow">Legal</span>
-            <h1>Legal &amp; Disclosures</h1>
+            <span className="eyebrow">{t("Legal")}</span>
+            <h1><Copy>{"Legal & Disclosures"}</Copy></h1>
           </div>
         </div>
         <section>
           <div className="wrap legalv" style={{ maxWidth: 820 }}>
             <p>
-              Placeholders: the final documents below are to be supplied before
-              launch.
+              <Copy>{"Placeholders: the final documents below are to be supplied before launch."}</Copy>
             </p>
-            <h3>Privacy Policy</h3>
-            <p>To be provided.</p>
-            <h3>Terms of Use</h3>
-            <p>To be provided.</p>
-            <h3>Cookie Policy</h3>
-            <p>To be provided.</p>
-            <h3>Regulatory Disclosures</h3>
+            <h3>{t("Privacy Policy")}</h3>
+            <p><Copy>{"To be provided."}</Copy></p>
+            <h3>{t("Terms of Use")}</h3>
+            <p><Copy>{"To be provided."}</Copy></p>
+            <h3>{t("Cookie Policy")}</h3>
+            <p><Copy>{"To be provided."}</Copy></p>
+            <h3>{t("Regulatory Disclosures")}</h3>
             <p>
-              Regulatory and region-specific disclosures will be published here.
+              <Copy>{"Regulatory and region-specific disclosures will be published here."}</Copy>
             </p>
           </div>
         </section>
@@ -1329,8 +1314,8 @@ export default function LandingViews({
         >
           <div className="band" style={{ backgroundImage: `linear-gradient(90deg, rgba(5, 18, 34, .84), rgba(5, 18, 34, .56)), url(${division.img})` }}>
             <div className="wrap">
-              <span className="eyebrow">What We Do</span>
-              <h1>{division.title}</h1>
+              <span className="eyebrow">{t("What We Do")}</span>
+              <h1><Copy>{division.title}</Copy></h1>
               <p>{division.lead}</p>
               <div className="btns">
                 <button
@@ -1341,14 +1326,14 @@ export default function LandingViews({
                     go("enquiries");
                   }}
                 >
-                  Enquire Now
+                  <Copy>{"Enquire Now"}</Copy>
                 </button>
                 <button
                   className="btn ghost"
                   type="button"
                   onClick={() => go("login")}
                 >
-                  Register Interest
+                  <Copy>{"Register Interest"}</Copy>
                 </button>
               </div>
             </div>
@@ -1356,26 +1341,26 @@ export default function LandingViews({
           <section>
             <div className="wrap split">
               <div>
-                <span className="eyebrow">Overview</span>
-                <h2>{division.headline}</h2>
+                <span className="eyebrow">{t("Overview")}</span>
+                <h2><Copy>{division.headline}</Copy></h2>
               </div>
               <div>
-                <p className="division-overview-copy">{division.overview}</p>
+                <p className="division-overview-copy"><Copy>{division.overview}</Copy></p>
                 <ul className="list">
                   {division.focus.map((point) => (
-                    <li key={point}>{point}</li>
+                    <li key={point}><Copy>{point}</Copy></li>
                   ))}
                 </ul>
               </div>
             </div>
             {division.loanPrograms && (
               <div className="wrap loan-programs-block">
-                <span className="eyebrow">Loan categories</span>
+                <span className="eyebrow"><Copy>{"Loan categories"}</Copy></span>
                 <div className="loan-program-grid">
                   {division.loanPrograms.map(([id, title, description]) => (
                     <article className="loan-program-card" id={id} key={id}>
-                      <h3>{title}</h3>
-                      <p>{description}</p>
+                      <h3><Copy>{title}</Copy></h3>
+                      <p><Copy>{description}</Copy></p>
                     </article>
                   ))}
                 </div>
@@ -1384,16 +1369,16 @@ export default function LandingViews({
           </section>
           <section className={`mist ${division.id === "loans" ? "loan-capabilities" : division.id === "private-equity" ? "private-equity-capabilities" : ""}`}>
             <div className="wrap">
-              <span className="eyebrow">Capabilities</span>
-              <h2>What we offer</h2>
+              <span className="eyebrow"><Copy>{"Capabilities"}</Copy></span>
+              <h2><Copy>{"What we offer"}</Copy></h2>
               <div className="divs">
                 {division.services.map(([title, description], index) => (
                   <article className="divCard" key={title}>
                     <div className="ic">
                       {ICONS[ICON_ORDER[index % ICON_ORDER.length]]}
                     </div>
-                    <h3>{title}</h3>
-                    <p>{description}</p>
+                    <h3><Copy>{title}</Copy></h3>
+                    <p><Copy>{description}</Copy></p>
                   </article>
                 ))}
               </div>
@@ -1414,8 +1399,8 @@ export default function LandingViews({
                   {division.steps.map(([title, description], index) => (
                     <article key={title}>
                       <i>{String(index + 1).padStart(2, "0")}</i>
-                      <h3>{title}</h3>
-                      <p>{description}</p>
+                      <h3><Copy>{title}</Copy></h3>
+                      <p><Copy>{description}</Copy></p>
                     </article>
                   ))}
                 </div>
@@ -1425,13 +1410,13 @@ export default function LandingViews({
           <section className="navy">
             <div className="wrap split">
               <div>
-                <span className="eyebrow">Who It Serves</span>
-                <h2>Built for you</h2>
+                <span className="eyebrow"><Copy>{"Who It Serves"}</Copy></span>
+                <h2><Copy>{"Built for you"}</Copy></h2>
               </div>
               <div>
                 <ul className="list">
                   {division.served.map((group) => (
-                    <li key={group}>{group}</li>
+                    <li key={group}><Copy>{group}</Copy></li>
                   ))}
                 </ul>
                 <button
@@ -1442,7 +1427,7 @@ export default function LandingViews({
                     go("enquiries");
                   }}
                 >
-                  Speak to our team
+                  <Copy>{"Speak to our team"}</Copy>
                 </button>
                 {division.note && <p className="note">{division.note}</p>}
               </div>
@@ -1459,8 +1444,8 @@ export default function LandingViews({
         >
           <div className="band" style={{ backgroundImage: `linear-gradient(90deg, rgba(5, 18, 34, .84), rgba(5, 18, 34, .56)), url(${audience.img})` }}>
             <div className="wrap">
-              <span className="eyebrow">Who We Serve</span>
-              <h1>{audience.title}</h1>
+              <span className="eyebrow">{t("Who We Serve")}</span>
+              <h1><Copy>{audience.title}</Copy></h1>
               <p>{audience.lead}</p>
               <div className="btns">
                 <a
@@ -1468,14 +1453,14 @@ export default function LandingViews({
                   href="#login"
                   onClick={() => setInvestorType(audience.investorType)}
                 >
-                  Register Interest
+                  <Copy>{"Register Interest"}</Copy>
                 </a>
                 <button
                   className="btn ghost"
                   type="button"
                   onClick={() => go("enquiries")}
                 >
-                  Make an Enquiry
+                  <Copy>{"Make an Enquiry"}</Copy>
                 </button>
               </div>
             </div>
@@ -1483,13 +1468,13 @@ export default function LandingViews({
           <section>
             <div className="wrap split">
               <div>
-                <span className="eyebrow">You May Represent or Be</span>
-                <h2>Is this you?</h2>
+                <span className="eyebrow"><Copy>{"You May Represent or Be"}</Copy></span>
+                <h2><Copy>{"Is this you?"}</Copy></h2>
               </div>
               <div>
                 <ul className="list">
                   {audience.audience.map((item) => (
-                    <li key={item}>{item}</li>
+                    <li key={item}><Copy>{item}</Copy></li>
                   ))}
                 </ul>
               </div>
@@ -1497,8 +1482,8 @@ export default function LandingViews({
           </section>
           <section className="mist">
             <div className="wrap">
-              <span className="eyebrow">How We Can Help</span>
-              <h2>Relevant Businesses</h2>
+              <span className="eyebrow"><Copy>{"How We Can Help"}</Copy></span>
+              <h2><Copy>{"Relevant Businesses"}</Copy></h2>
               <div className="divs">
                 {audience.related.map((id, index) => {
                   const division = DIV.find((item) => item.id === id);
@@ -1507,8 +1492,8 @@ export default function LandingViews({
                       <div className="ic">
                         {ICONS[ICON_ORDER[index % ICON_ORDER.length]]}
                       </div>
-                      <h3>{division.title}</h3>
-                      <p>{division.blurb}</p>
+                      <h3><Copy>{division.title}</Copy></h3>
+                      <p><Copy>{division.blurb}</Copy></p>
                       <a
                         href={`#${id}`}
                         onClick={(event) => {
@@ -1516,7 +1501,7 @@ export default function LandingViews({
                           go(id);
                         }}
                       >
-                        Explore
+                        {t("Explore")}
                       </a>
                     </article>
                   ) : null;

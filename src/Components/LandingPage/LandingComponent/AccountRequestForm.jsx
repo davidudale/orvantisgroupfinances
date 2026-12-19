@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next'
+import Copy from '../../../i18n/Copy.jsx'
 import { useState } from 'react';
 import { browserLocalPersistence, createUserWithEmailAndPassword, sendEmailVerification, setPersistence, updateProfile } from 'firebase/auth';
 import { doc, serverTimestamp, setDoc } from 'firebase/firestore';
@@ -32,6 +34,7 @@ function getAuthError(error) {
 }
 
 export default function AccountRequestForm({ contactEmail, onAccountCreated }) {
+  const { t } = useTranslation()
   const [fields, setFields] = useState({ name: '', email: '', password: '', confirmPassword: '', consent: false });
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('');
@@ -143,40 +146,40 @@ export default function AccountRequestForm({ contactEmail, onAccountCreated }) {
       <input type="hidden" name="form-name" value="account-request" />
       <input className="hp" name="bot-field" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <div className="f">
-        <label htmlFor="account-name">Full name</label>
+        <label htmlFor="account-name">{t("Full name")}</label>
         <input id="account-name" name="name" type="text" autoComplete="name" maxLength={100} value={fields.name} onChange={updateField} aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? 'account-name-error' : undefined} />
         {errors.name && <span className="field-error" id="account-name-error">{errors.name}</span>}
       </div>
       <div className="f">
-        <label htmlFor="account-email">Email address</label>
+        <label htmlFor="account-email">{t("Email address")}</label>
         <input id="account-email" name="email" type="email" autoComplete="email" inputMode="email" maxLength={254} value={fields.email} onChange={updateField} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'account-email-error' : undefined} />
         {errors.email && <span className="field-error" id="account-email-error">{errors.email}</span>}
       </div>
      
       <div className="f">
-        <label htmlFor="account-password">Create password</label>
+        <label htmlFor="account-password"><Copy>{"Create password"}</Copy></label>
         <PasswordInput id="account-password" name="password" autoComplete="new-password" maxLength={128} value={fields.password} onChange={updateField} aria-invalid={Boolean(errors.password)} aria-describedby="password-requirements" />
         <ul className="password-requirements" id="password-requirements" aria-live="polite">
-          {PASSWORD_RULES.map((rule) => <li key={rule.label} className={rule.test(fields.password) ? 'requirement-met' : ''}>{rule.label}</li>)}
+          {PASSWORD_RULES.map((rule) => <li key={rule.label} className={rule.test(fields.password) ? 'requirement-met' : ''}><Copy>{rule.label}</Copy></li>)}
         </ul>
         {errors.password && <span className="field-error">{errors.password}</span>}
       </div>
       <div className="f">
-        <label htmlFor="account-confirm-password">Confirm password</label>
+        <label htmlFor="account-confirm-password"><Copy>{"Confirm password"}</Copy></label>
         <PasswordInput id="account-confirm-password" name="confirmPassword" autoComplete="new-password" maxLength={128} value={fields.confirmPassword} onChange={updateField} aria-invalid={Boolean(errors.confirmPassword)} aria-describedby={errors.confirmPassword ? 'account-confirm-error' : undefined} />
         {errors.confirmPassword && <span className="field-error" id="account-confirm-error">{errors.confirmPassword}</span>}
       </div>
       <div className="f">
         <label className="chk" htmlFor="account-consent">
           <input id="account-consent" name="consent" type="checkbox" checked={fields.consent} onChange={updateField} aria-invalid={Boolean(errors.consent)} />
-          <span>I consent to Orvantis Financial Group using my details to respond to this request, in line with the Privacy Policy.</span>
+          <span><Copy>{"I consent to Orvantis Financial Group using my details to respond to this request, in line with the Privacy Policy."}</Copy></span>
         </label>
         {errors.consent && <span className="field-error">{errors.consent}</span>}
       </div>
       {errors.form && <p className="login-message login-error" role="alert">{errors.form}</p>}
       {status && <p className={`login-message ${statusType === 'warning' ? 'login-warning' : 'login-notice'}`} role="status">{status}</p>}
       <button className="btn login-submit" type="submit" disabled={busy}>
-        {busy ? 'Creating account…' : 'Create account and submit request'}
+        {busy ? 'Creating account…' : t('Create account and submit request')}
       </button>
       {/*<p className="login-security-note">Your password is used only by Firebase Authentication. It is never included in the account request sent to Orvantis.</p>*/}
     </form>

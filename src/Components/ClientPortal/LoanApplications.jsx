@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   collection,
@@ -62,6 +63,7 @@ function firestoreMessage(error) {
 }
 
 export default function LoanApplications({ user }) {
+  const { t } = useTranslation()
   const [applications, setApplications] = useState([]);
   const [loading, setLoading] = useState(true);
   const [formOpen, setFormOpen] = useState(false);
@@ -367,12 +369,12 @@ export default function LoanApplications({ user }) {
             <legend className='Legend-heading'>Personal information</legend>
             <div className="loan-form-grid">
               <div className="f">
-                <label htmlFor="loan-applicant-name">Full name</label>
+                <label htmlFor="loan-applicant-name">{t("Full name")}</label>
                 <input id="loan-applicant-name" name="applicantName" type="text" autoComplete="name" maxLength="100" value={draft.applicantName} onChange={updateDraft} aria-invalid={Boolean(fieldErrors.applicantName)} />
                 {fieldErrors.applicantName && <span className="field-error">{fieldErrors.applicantName}</span>}
               </div>
               <div className="f">
-                <label htmlFor="loan-applicant-email">Email address</label>
+                <label htmlFor="loan-applicant-email">{t("Email address")}</label>
                 <input id="loan-applicant-email" name="email" type="email" autoComplete="email" inputMode="email" maxLength="254" value={draft.email} onChange={updateDraft} aria-invalid={Boolean(fieldErrors.email)} />
                 {fieldErrors.email && <span className="field-error">{fieldErrors.email}</span>}
               </div>

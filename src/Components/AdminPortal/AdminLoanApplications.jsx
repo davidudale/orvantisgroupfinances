@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { collection, collectionGroup, getDocs, limit, orderBy, query, serverTimestamp, startAfter, updateDoc } from 'firebase/firestore'
 import { db } from '../Auth/firebase.js'
@@ -18,6 +19,7 @@ function formatDate(timestamp) {
 }
 
 export default function AdminLoanApplications() {
+  const { t } = useTranslation()
   const [applications, setApplications] = useState([])
   const cursors = useRef({ root: null, nested: null })
   const [hasMore, setHasMore] = useState(false)
@@ -113,7 +115,7 @@ export default function AdminLoanApplications() {
       <div className="admin-page-heading">
         <div>
           <span className="client-page-kicker">Administration</span>
-          <h1 id="admin-title">Loan applications</h1>
+          <h1 id="admin-title">{t("Loan applications")}</h1>
           <p className="client-page-intro">Review client requests and record approval decisions.</p>
         </div>
         <button className="admin-refresh-button" type="button" onClick={() => fetchPage(false)} disabled={loading}>
@@ -163,7 +165,7 @@ export default function AdminLoanApplications() {
                         {updatingId === application.id ? 'Saving…' : 'Approve'}
                       </button>
                       <button className="admin-decision-button decline" type="button" onClick={() => changeStatus(application, 'Declined')} disabled={Boolean(updatingId)}>
-                        Decline
+                        {t("Decline")}
                       </button>
                     </>
                   ) : <span className="admin-final-note">Decision recorded</span>}

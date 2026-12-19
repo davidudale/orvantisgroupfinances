@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { useEffect, useMemo, useState } from 'react'
 import { collection, collectionGroup, onSnapshot, orderBy, query } from 'firebase/firestore'
 import { db } from '../Auth/firebase.js'
@@ -28,6 +29,7 @@ function statusBucket(status = '') {
 }
 
 export default function AdminOverview({ onViewApplications }) {
+  const { t } = useTranslation()
   const [applications, setApplications] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -124,7 +126,7 @@ export default function AdminOverview({ onViewApplications }) {
       <div className="admin-dashboard-heading">
         <div>
           <span className="client-page-kicker">Administration</span>
-          <h1 id="admin-title">Overview</h1>
+          <h1 id="admin-title">{t("Overview")}</h1>
           <p className="client-page-intro">A live summary of loan requests and review activity.</p>
         </div>
         <button type="button" className="admin-refresh-button" onClick={onViewApplications}>Review applications</button>

@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { useEffect, useMemo, useState } from 'react';
 import { collection, onSnapshot, orderBy, query, where } from 'firebase/firestore';
 import { db } from '../Auth/firebase.js';
@@ -28,6 +29,7 @@ function getStatusBucket(status = '') {
 }
 
 export default function ClientOverview({ user }) {
+  const { t } = useTranslation()
   const [applications, setApplications] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -131,9 +133,9 @@ export default function ClientOverview({ user }) {
     <div className="client-dashboard">
       <div className="client-dashboard-heading">
         <div>
-          <span className="client-page-kicker">Client portal</span>
-          <h1>Overview</h1>
-          <p>Welcome back{user.displayName ? `, ${user.displayName}` : ''}. Here’s your account activity.</p>
+          <span className="client-page-kicker">{t("Client Portal")}</span>
+          <h1>{t("Overview")}</h1>
+          <p>{t("Welcome back")}{user.displayName ? `, ${user.displayName}` : ''}. Here’s your account activity.</p>
         </div>
         <span className={`dashboard-email-status${user.emailVerified ? ' verified' : ''}`}>
           {user.emailVerified ? 'Email verified' : 'Verify your email'}
@@ -144,7 +146,7 @@ export default function ClientOverview({ user }) {
 
       <div className="dashboard-metrics">
         <article className="dashboard-metric-card">
-          <span className="dashboard-card-label">Loan applications</span>
+          <span className="dashboard-card-label">{t("Loan applications")}</span>
           <strong>{metricValue(applications.length)}</strong>
           <span className="dashboard-card-foot">All submitted requests</span>
         </article>

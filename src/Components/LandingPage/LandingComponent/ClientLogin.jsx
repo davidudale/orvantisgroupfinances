@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next'
+import Copy from '../../../i18n/Copy.jsx'
 import { useEffect, useState } from 'react';
 import {
   browserLocalPersistence,
@@ -30,6 +32,7 @@ function authErrorMessage(error) {
 }
 
 export default function ClientLogin({ children }) {
+  const { t } = useTranslation()
   const [user, setUser] = useState(null);
   const [checkingSession, setCheckingSession] = useState(true);
   const [email, setEmail] = useState('');
@@ -96,31 +99,31 @@ export default function ClientLogin({ children }) {
     <section className="login-section">
       <div className="wrap login-layout">
         <div className="login-card login-card-primary">
-          <span className="login-kicker">Client portal</span>
-          <h2>{user ? 'You’re signed in' : 'Welcome back'}</h2>
+          <span className="login-kicker">{t("Client Portal")}</span>
+          <h2>{user ? 'You’re signed in' : t('Welcome back')}</h2>
           <p className="login-intro">
-            {user
+            <Copy>{user
               ? 'Your Orvantis account is authenticated.'
-              : 'Sign in securely to access your Orvantis account.'}
+              : 'Sign in securely to access your Orvantis account.'}</Copy>
           </p>
 
           {checkingSession ? (
-            <p className="login-status" role="status">Checking your session…</p>
+            <p className="login-status" role="status"><Copy>{"Checking your session…"}</Copy></p>
           ) : user ? (
             <div className="login-authenticated">
               <p className="login-user-email">{user.email}</p>
-              <p className="login-portal-note">Your Orvantis client portal is ready.</p>
+              <p className="login-portal-note"><Copy>{"Your Orvantis client portal is ready."}</Copy></p>
               <button className="btn" type="button" onClick={() => { window.location.hash = '#clientmain'; }}>
-                Open Portal
+                <Copy>{"Open Portal"}</Copy>
               </button>
               <button className="btn" type="button" onClick={handleSignOut} disabled={busy}>
-                {busy ? 'Signing out…' : 'Sign out'}
+                {busy ? 'Signing out…' : t('Log out')}
               </button>
             </div>
           ) : (
             <form className="login-form" onSubmit={handleSignIn}>
               <div className="f">
-                <label htmlFor="client-login-email">Email address</label>
+                <label htmlFor="client-login-email">{t("Email address")}</label>
                 <input
                   id="client-login-email"
                   name="email"
@@ -133,7 +136,7 @@ export default function ClientLogin({ children }) {
                 />
               </div>
               <div className="f">
-                <label htmlFor="client-login-password">Password</label>
+                <label htmlFor="client-login-password">{t("Password")}</label>
                 <PasswordInput
                   id="client-login-password"
                   name="password"
@@ -144,14 +147,14 @@ export default function ClientLogin({ children }) {
                 />
               </div>
               <button className="login-forgot" type="button" onClick={handlePasswordReset} disabled={busy}>
-                Forgot password?
+                <Copy>{"Forgot password?"}</Copy>
               </button>
               {error && <p className="login-message login-error" role="alert">{error}</p>}
               {notice && <p className="login-message login-notice" role="status">{notice}</p>}
               <button className="btn login-submit" type="submit" disabled={busy}>
-                {busy ? 'Signing in…' : 'Sign in'}
+                {busy ? 'Signing in…' : t('Login')}
               </button>
-              <p className="login-security-note">Your password is sent securely is never emailed to Orvantis.</p>
+              <p className="login-security-note"><Copy>{"Your password is sent securely is never emailed to Orvantis."}</Copy></p>
             </form>
           )}
           {user && (error || notice) && (

@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { useState } from 'react'
 import { signInWithEmailAndPassword, signOut } from 'firebase/auth'
 import { doc, getDoc } from 'firebase/firestore'
@@ -16,6 +17,7 @@ function authErrorMessage(error) {
 }
 
 export default function AdminLogin({ user, adminCheckReady, adminAccess }) {
+  const { t } = useTranslation()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
@@ -61,9 +63,9 @@ export default function AdminLogin({ user, adminCheckReady, adminAccess }) {
         <h1 id="admin-login-title">Admin sign in</h1>
         <p>Sign in with an account authorized for the administrator portal.</p>
         <form className="admin-login-form" onSubmit={handleSubmit}>
-          <label htmlFor="admin-email">Email address</label>
+          <label htmlFor="admin-email">{t("Email address")}</label>
           <input id="admin-email" type="email" autoComplete="username" required value={email} onChange={(event) => setEmail(event.target.value)} />
-          <label htmlFor="admin-password">Password</label>
+          <label htmlFor="admin-password">{t("Password")}</label>
           <PasswordInput id="admin-password" autoComplete="current-password" required value={password} onChange={(event) => setPassword(event.target.value)} />
           {error && <p className="login-message login-error" role="alert">{error}</p>}
           <button className="btn" type="submit" disabled={busy}>{busy ? 'Signing in…' : 'Sign in to admin portal'}</button>

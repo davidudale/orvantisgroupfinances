@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 const SECTIONS = [
   { id: 'overview', label: 'Overview', icon: '◫' },
   { id: 'profile', label: 'My Profile', icon: '○' },
@@ -15,6 +16,7 @@ const SECTIONS = [
 
 
 export default function ClientSidebar({ activeSection, onNavigate }) {
+  const { t } = useTranslation()
   return (
     <aside className="client-sidebar" aria-label="Client portal sidebar">
       <p className="client-sidebar-heading">YOUR PORTAL</p>
@@ -28,7 +30,7 @@ export default function ClientSidebar({ activeSection, onNavigate }) {
             onClick={() => onNavigate(section.id)}
           >
             <span className="client-sidebar-icon" aria-hidden="true">{section.icon}</span>
-            <span>{section.label}</span>
+            <span>{t(section.label)}</span>
           </button>
         ))}
       </nav>

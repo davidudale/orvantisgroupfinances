@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { useCallback, useEffect, useState } from 'react'
 import { collection, deleteDoc, doc, getDocs, query, serverTimestamp, setDoc, updateDoc } from 'firebase/firestore'
 import { db } from '../Auth/firebase.js'
@@ -10,6 +11,7 @@ function formatDate(timestamp) {
 }
 
 export default function AdminUsers() {
+  const { t } = useTranslation()
   const [users, setUsers] = useState([])
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
@@ -133,7 +135,7 @@ export default function AdminUsers() {
       <div className="admin-page-heading">
         <div>
           <span className="client-page-kicker">Administration</span>
-          <h1 id="admin-title">User management</h1>
+          <h1 id="admin-title">{t("User management")}</h1>
           <p className="client-page-intro">Create, view, update, and remove client profile records.</p>
         </div>
         <div className="admin-user-actions">
@@ -152,8 +154,8 @@ export default function AdminUsers() {
           </div>
           <div className="admin-user-form-grid">
             <label>User ID<input name="uid" required disabled={Boolean(editingUser)} value={profile.uid} onChange={updateField} /></label>
-            <label>Full name<input name="fullName" required minLength="2" maxLength="100" value={profile.fullName} onChange={updateField} /></label>
-            <label>Email<input name="email" required type="email" maxLength="254" value={profile.email} onChange={updateField} /></label>
+            <label>{t("Full name")}<input name="fullName" required minLength="2" maxLength="100" value={profile.fullName} onChange={updateField} /></label>
+            <label>{t("Email address")}<input name="email" required type="email" maxLength="254" value={profile.email} onChange={updateField} /></label>
             <label>Contact<input name="contact" type="tel" maxLength="30" value={profile.contact} onChange={updateField} /></label>
             <label>Address<input name="address" maxLength="300" value={profile.address} onChange={updateField} /></label>
             <label>Occupation<input name="occupation" maxLength="100" value={profile.occupation} onChange={updateField} /></label>
@@ -174,7 +176,7 @@ export default function AdminUsers() {
       <div className="admin-table-wrap">
         <table className="admin-data-table">
           <thead>
-            <tr><th scope="col">Full name</th><th scope="col">Email</th><th scope="col">Contact</th><th scope="col">Address</th><th scope="col">Occupation</th><th scope="col">Updated</th><th scope="col">Actions</th></tr>
+            <tr><th scope="col">{t("Full name")}</th><th scope="col">{t("Email address")}</th><th scope="col">Contact</th><th scope="col">Address</th><th scope="col">Occupation</th><th scope="col">Updated</th><th scope="col">Actions</th></tr>
           </thead>
           <tbody>
             {loading && users.length === 0 ? (

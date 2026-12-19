@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next'
+import Copy from '../../i18n/Copy.jsx'
 import { useEffect, useState } from 'react';
 import Header from './LandingComponent/Header.jsx';
 import LandingViews from './LandingComponent/LandingViews.jsx';
@@ -337,6 +339,7 @@ const SITE_IMAGES = {
 const validEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 
 export default function LandingPage() {
+  const { t } = useTranslation()
   const [currentUser, setCurrentUser] = useState(null);
   const [signingOut, setSigningOut] = useState(false);
   const [authActionError, setAuthActionError] = useState('');
@@ -484,15 +487,15 @@ export default function LandingPage() {
   const poster = (item) => (
     <article key={item.id} className="poster" tabIndex={0} onClick={() => go('what-we-do')} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); go('what-we-do'); } }}>
       <img src={item.img} alt={item.title} loading="lazy" />
-      <div className="cap"><span className="cat">{item.title}</span><h3>{item.title}</h3><p>{item.blurb}</p></div>
+      <div className="cap"><span className="cat">{t(item.title)}</span><h3>{t(item.title)}</h3><p><Copy>{item.blurb}</Copy></p></div>
     </article>
   );
 
   const divCard = (item, index) => (
     <article key={item.id || item.title} className="divCard">
       <div className="ic">{ICONS[ICON_ORDER[index % ICON_ORDER.length]]}</div>
-      <h3>{item.title}</h3><p>{item.blurb}</p>
-      <a href={`#${DIV.some(division => division.id === item.id) ? item.id : `who-${item.id}`}`} onClick={(event) => { event.preventDefault(); go(DIV.some(division => division.id === item.id) ? item.id : `who-${item.id}`); }} aria-label={`Explore ${item.title}`}>Explore</a>
+      <h3>{t(item.title)}</h3><p><Copy>{item.blurb}</Copy></p>
+      <a href={`#${DIV.some(division => division.id === item.id) ? item.id : `who-${item.id}`}`} onClick={(event) => { event.preventDefault(); go(DIV.some(division => division.id === item.id) ? item.id : `who-${item.id}`); }} aria-label={`Explore ${item.title}`}>{t("Explore")}</a>
     </article>
   );
 

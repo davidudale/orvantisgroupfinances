@@ -1771,6 +1771,8 @@ dialog .pf h2 {
   .two .f:last-child {
     grid-column: 1;
   }
+}
+@media (max-width: 1279px) {
   .desktop-nav,
   .header-actions:not(.mobile-actions) {
     display: none;
@@ -1873,6 +1875,8 @@ dialog .pf h2 {
     border: 0;
     background: rgba(3, 12, 24, 0.55);
   }
+}
+@media (max-width: 960px) {
   .fg {
     grid-template-columns: 1fr 1fr;
   }
@@ -5345,4 +5349,52 @@ textarea {
   .admin-login-brand {
     top: 1rem;
   }
+}
+
+.language-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  position: relative;
+  flex: none;
+  padding: 0.45rem 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.4;
+  border: 1px solid currentColor;
+  border-radius: 0.5rem;
+}
+.language-picker svg { width: 17px; height: 17px; }
+.language-picker select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.language-picker:focus-within { outline: 2px solid #50afff; outline-offset: 3px; }
+.language-picker,
+.language-picker select,
+.language-picker option {
+  color: #000;
+  background-color: #fff;
+}
+#hd .bar { gap: 0.6rem; }
+#hd .desktop-nav > .nav > li > a {
+  white-space: normal;
+  padding-inline: 0.42rem;
+  line-height: 1.25;
+}
+#hd .desktop-nav .nav { min-width: 0; }
+#hd .header-actions { gap: 0.55rem; }
+.hero h1, .careers-vacancy h3 { overflow-wrap: anywhere; }
+@media (max-width: 1279px) {
+  #hd .language-picker { margin-left: auto; }
+}
+@media (max-width: 540px) {
+  #hd .bar { padding-inline: 12px; gap: 0.35rem; }
+  #hd .brand svg { width: min(45vw, 170px); }
+  #hd .mobile-user-name { display: none; }
+  .language-picker svg { display: none; }
 }

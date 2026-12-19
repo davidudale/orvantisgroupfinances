@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 const ADMIN_SECTIONS = [
   { id: 'overview', label: 'Overview' },
   { id: 'loans', label: 'Loan applications' },
@@ -23,6 +24,7 @@ function SectionIcon({ name }) {
 }
 
 export default function AdminSideBar({ activeSection, onNavigate }) {
+  const { t } = useTranslation()
   return (
     <aside className="admin-sidebar" aria-label="Administrator navigation">
       <p className="admin-sidebar-heading">ADMINISTRATION</p>
@@ -36,7 +38,7 @@ export default function AdminSideBar({ activeSection, onNavigate }) {
             onClick={() => onNavigate(section.id)}
           >
             <span className="admin-sidebar-icon"><SectionIcon name={section.id} /></span>
-            <span>{section.label}</span>
+            <span>{t(section.label)}</span>
           </button>
         ))}
       </nav>
