@@ -1,8 +1,55 @@
+import { useRef } from "react";
+import descriptions from "../jobDescriptions.json";
 import ClientLogin from "./ClientLogin.jsx";
 import AccountRequestForm from "./AccountRequestForm.jsx";
 import LoanCategoryPages from "./LoanCategoryPages.jsx";
 import humanitarianImageOne from "../../../assets/4.jpeg";
 import humanitarianImageTwo from "../../../assets/5.jpeg";
+
+function JobDescription({ role, email }) {
+  const dialog = useRef(null);
+  const job = descriptions[role];
+  if (!job) return null;
+
+  return (
+    <>
+      <button
+        className="job-link"
+        aria-label={`View job description for ${role}`}
+        aria-haspopup="dialog"
+        onClick={() => {
+          dialog.current.showModal();
+          dialog.current.scrollTop = 0;
+        }}
+      >
+        View job description
+      </button>
+      <dialog ref={dialog} className="job-description" aria-label={role}>
+        <header>
+          <h2>{role}</h2>
+          <button aria-label="Close job description" onClick={() => dialog.current.close()}>&times;</button>
+        </header>
+        <dl>
+          {Object.entries(job.details).map(([label, value]) => (
+            <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+          ))}
+        </dl>
+        {job.sections.map(({ title, blocks }) => (
+          <div key={title}>
+            {title === "Essential Requirements" || title === "Desirable Requirements"
+              ? <h4>{title}</h4> : <h3>{title}</h3>}
+            {blocks.map((block, index) => Array.isArray(block)
+              ? <ul key={index}>{block.map(item => <li key={item}>{item}</li>)}</ul>
+              : <p key={index}>{block}</p>)}
+          </div>
+        ))}
+        <a className="btn primary" href={`mailto:${email}?subject=${encodeURIComponent(`Application: ${role}`)}`}>
+          Apply for {role}
+        </a>
+      </dialog>
+    </>
+  );
+}
 
 export default function LandingViews({
   activeView,
@@ -25,7 +72,6 @@ export default function LandingViews({
   search,
   setSearch,
   setProfile,
-  setShowRegionDialog,
   enquiryDepartment,
   setEnquiryDepartment,
   investorType,
@@ -791,6 +837,7 @@ export default function LandingViews({
                   "Human Resources Officer",
                   "Recruitment Officer",
                   "Administrative Assistant",
+                  "Administrative Officer",
                   "Humanitarian Aid Coordinator",
                   "Field Operations Officer",
                   "Relief Distribution Officer",
@@ -799,7 +846,10 @@ export default function LandingViews({
                   "Refugee Support Officer",
                 ].map((role) => (
                   <article className="careers-vacancy" key={role}>
-                    <h3>{role}</h3>
+                    <div>
+                      <h3>{role}</h3>
+                      <JobDescription role={role} email={C.email} />
+                    </div>
                     <a
                       href={`mailto:${C.email}?subject=${encodeURIComponent(`Application: ${role}`)}`}
                       aria-label={`Apply for ${role}`}
